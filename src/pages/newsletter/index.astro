@@ -1,0 +1,27 @@
+---
+import Newsletter from "@/layouts/Newsletter.astro";
+---
+<Newsletter
+  title="Website Insights from Matthews Design"
+  description="Get occasional emails with industry news, important security alerts, and practical website tips. Just the useful stuff, when it matters."
+>
+  <Fragment slot="head">
+    <!-- MailerLite Universal -->
+    <script is:inline>
+        (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+        .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+        n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+        (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+        ml('account', '2876477');
+    </script>
+    <!-- End MailerLite Universal -->
+  </Fragment>
+  <Fragment slot="title">Website Insights <span class="accent-text">from Matthews Design</span></Fragment>
+  <div class="ml-embedded" data-form="ssT434"></div>
+</Newsletter>
+
+<style>
+  @layer components {
+    .ml-embedded { width: 100%; min-width: 0; }
+  }
+</style>

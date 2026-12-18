@@ -1,0 +1,51 @@
+---
+import Site from "./Site.astro";
+import Confirmation from "@/components/Confirmation.astro";
+import EntranceReveal from "@/components/EntranceReveal.astro";
+import home from "@/data/home-seo.json";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const seo = {
+  title,
+  meta: [
+    { charset: "UTF-8" },
+    { name: "viewport", content: "width=device-width, initial-scale=1" },
+    { name: "description", content: description },
+    ...(noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:type", content: "website" },
+    { property: "og:url", content: url },
+  ],
+  links: [
+    { rel: ["canonical"], href: url },
+    ...home.links.filter(link => link.rel.some(rel => rel.endsWith("icon"))),
+  ],
+  schema: [],
+};
+---
+<Site seo={seo}>
+  <slot name="head" slot="head" />
+  <Confirmation>
+    <h1 data-reveal slot="title"><slot name="title" /></h1>
+    <p data-reveal style="--enter-delay: 200ms">{description}</p>
+    <slot />
+  </Confirmation>
+  <EntranceReveal />
+</Site>
+
+<style>
+  @layer components {
+    h1[data-reveal] {
+      max-width: 22ch;
+      text-wrap: balance;
+    }
+  }
+</style>

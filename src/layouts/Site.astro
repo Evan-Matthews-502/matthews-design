@@ -38,6 +38,7 @@ const nav = [
         set:html={JSON.stringify(graph).replaceAll("<", "\\u003c")}
       />
     ))}
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#content">
