@@ -1,0 +1,178 @@
+---
+import Site from "@/layouts/Site.astro";
+import EntranceReveal from "@/components/EntranceReveal.astro";
+import Callout from "@/components/Callout.astro";
+import work from "@/data/work.json";
+import workSeo from "@/data/work-seo.json";
+
+export function getStaticPaths() {
+  return work.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+const path = `/work/${project.slug}/`;
+const seo = workSeo[path as keyof typeof workSeo];
+const url = encodeURIComponent("https://matthewsdesign.co" + path);
+const title = encodeURIComponent(project.title);
+const share = [
+  ["Facebook", "facebook", `https://www.facebook.com/sharer.php?u=${url}`],
+  ["Pinterest", "pinterest", `https://www.pinterest.com/pin/create/button/?url=${url}&media=${encodeURIComponent("https://matthewsdesign.co" + project.featured.src)}`],
+  ["X", "x-twitter", `https://x.com/intent/tweet?text=${url}`],
+  ["Email", "envelope", `mailto:?subject=${title}&body=${url}`],
+];
+---
+<Site seo={seo}>
+  <article class="project">
+    <div class="overview">
+      <div class="summary" data-reveal>
+        <h1>{project.title}</h1>
+        <div class="copy" set:html={project.intro_text} />
+      </div>
+      <div class="rule" aria-hidden="true" data-reveal></div>
+      <aside data-reveal>
+        <h2>Services Provided</h2>
+        <div class="services" set:html={project.services} />
+        <hr />
+        <h3>Share this work</h3>
+        <div class="share">
+          {share.map(([label, icon, href]) => (
+            <a
+              href={href}
+              aria-label={label === "Email" ? "Share by email" : `Share on ${label}`}
+              target={label === "Email" ? undefined : "_blank"}
+              rel={label === "Email" ? undefined : "noopener noreferrer"}
+            >
+              <span style={`--icon: url(/icons/${icon}.svg)`} aria-hidden="true"></span>
+            </a>
+          ))}
+        </div>
+      </aside>
+    </div>
+    <div class="gallery">
+      <img class="project-image featured" data-reveal {...project.featured} sizes="(max-width: 78rem) 100vw, 77.5rem" />
+      {project.project_text_images.map(row => (
+        <div class="project-row">
+          {row.project_text && <div class="copy story" data-reveal set:html={row.project_text} />}
+          <img class="project-image" data-reveal {...row.project_image} sizes="(max-width: 78rem) 100vw, 77.5rem" loading="lazy" />
+        </div>
+      ))}
+    </div>
+    <div class="testimonial-space" aria-hidden="true">{project.testimonial && <div class="testimonial-frame"></div>}</div>
+    <div class="navigation-band">
+      <nav aria-label="Adjacent projects" class="adjacent">
+        {project.navigation.map(({rel, slug}) => (
+          <a href={`/work/${slug}/`} rel={rel}>
+            <small>{rel === "prev" ? "Previous" : "Next"}</small>
+            {work.find(item => item.slug === slug)!.title}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </article>
+  <EntranceReveal />
+  <div class="project-cta"><Callout /></div>
+</Site>
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.share a[target="_blank"]')) {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const left = Math.round(window.screenX + (window.outerWidth - 640) / 2);
+      const top = Math.round(window.screenY + (window.outerHeight - 480) / 2);
+      window.open(link.href, "_blank", `noopener,noreferrer,popup,width=640,height=480,left=${left},top=${top}`);
+    });
+  }
+</script>
+<style>
+  @layer components {
+    .project { font: 500 1rem/1.7 var(--text-main-font-family); color: var(--dark-700); }
+    .project :global(:is(h1, h2, h3, p)) { text-box: normal; }
+    .overview, .adjacent, .testimonial-space {
+      width: min(calc(100% - 80px), var(--max-width-main));
+      margin-inline: auto;
+    }
+    .overview {
+      display: grid;
+      grid-template-columns: minmax(0, 586px) 2px minmax(0, 440px);
+      justify-content: space-between;
+      column-gap: 60px;
+      padding-block: 56px 60px;
+    }
+    .summary, .overview aside { align-self: center; }
+    .overview > * { --enter-x: -20px; --enter-y: 0px; }
+    .rule { background: var(--light-200); --enter-delay: 100ms; }
+    .overview aside { --enter-delay: 200ms; }
+    h1, h2 { color: var(--dark-900); }
+    h1 { font: 800 4.3rem/1 var(--primary-family); letter-spacing: -.02em; text-wrap: balance; }
+    .overview .copy { margin-top: 20px; text-wrap: balance; }
+    .copy :global(p) { text-wrap: balance; }
+    .copy :global(p + p) { margin-top: .9rem; }
+    .services:has(> :global(p)) + hr { margin-top: 20px; }
+    .copy :global(a) { color: var(--brand-500); text-decoration: none; }
+    .copy :global(a:is(:hover, :focus-visible)) { color: var(--dark-900); }
+    h2, h3 { text-transform: uppercase; }
+    h2 { font: 800 1rem/1 var(--primary-family); letter-spacing: .2em; margin-bottom: 12px; }
+    .services :global(ul) { list-style: none; margin: 0; padding: 0; }
+    .services :global(li) { padding-left: 16px; position: relative; margin-bottom: 4px; }
+    .services :global(li::before) {
+      content: ""; position: absolute; top: 50%; left: 0; translate: 0 -50%;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--brand-gradient);
+    }
+    hr { border: 0; border-top: 1.5px solid var(--light-200); margin: 24px 0 22px; }
+    h3 { font: 500 10px/17px var(--primary-family); letter-spacing: 2px; color: #64585ba1; }
+    .share { display: flex; gap: 10px; margin-top: 6px; }
+    .share a {
+      width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--light-300); color: var(--dark-900);
+    }
+    .share a:is(:hover, :focus-visible) { background: var(--brand-500); color: white; }
+    .share span { width: 14px; height: 14px; background: currentColor; mask: var(--icon) center/contain no-repeat; }
+    .gallery { max-width: var(--max-width-main); margin: auto; }
+    .project-image { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
+    .featured { --enter-delay: 600ms; }
+    .project-row { padding-block: 20px; }
+    .project-row img { --enter-delay: 400ms; }
+    .story {
+      max-width: 700px; margin: auto; padding: 40px 20px 60px; text-align: center;
+      color: var(--dark-900); font-size: 1.3rem; line-height: 1.8; text-wrap: balance; --enter-delay: 200ms;
+    }
+    .project-row + .project-row { padding-top: 0; }
+    .testimonial-space { padding-block: 60px 80px; }
+    .testimonial-frame { height: 82px; border: 1px solid var(--light-300); border-radius: 12px; margin-block: 10px; }
+    .navigation-band { padding-block: 40px; background: var(--light-200); }
+    .adjacent { display: flex; justify-content: space-between; gap: 20px; }
+    .adjacent a { text-decoration: none; color: var(--dark-900); font: 700 1.5rem/27.2px var(--primary-family); }
+    .adjacent a:is(:hover, :focus-visible) { color: var(--brand-500); }
+    .adjacent small {
+      display: flex; align-items: center; gap: 6px; text-transform: uppercase;
+      color: var(--dark-700); font-size: .8rem; letter-spacing: .3em;
+    }
+    .adjacent [rel="next"] { margin-left: auto; text-align: right; }
+    .adjacent [rel="next"] small { justify-content: flex-end; }
+    .adjacent small::before, .adjacent small::after { width: 20px; height: 20px; }
+    .adjacent [rel="prev"] small::before { content: ""; background: url("/wp-content/uploads/2024/11/Arrow-Prev.svg") center/contain no-repeat; }
+    .adjacent [rel="next"] small::after { content: ""; background: url("/wp-content/uploads/2024/11/Arrow-Next.svg") center/contain no-repeat; }
+    .project-cta { display: flow-root; margin-top: 80px; }
+    @media (max-width: 1366px) { .project-image { border-radius: 0; } }
+    @media (max-width: 1024px) {
+      .overview { grid-template-columns: 1fr; gap: 32px; padding-block: 36px 40px; }
+      .rule { height: 2px; }
+      .navigation-band { padding-block: 60px; }
+      .adjacent { flex-direction: column; }
+    }
+    @media (max-width: 767px) {
+      .overview, .adjacent, .testimonial-space { width: calc(100% - 40px); }
+      .overview { gap: 24px; padding-block: 21px 22px; }
+      .rule { display: none; }
+      h1 { font-size: 2.5rem; }
+      .overview .copy { margin-top: 12px; }
+      h2 { font-size: .875rem; margin-bottom: 10px; }
+      .story { padding-block: 20px 40px; font-size: 1.05rem; }
+      .testimonial-space { padding-block: 20px 40px; }
+      .testimonial-frame { height: 62px; }
+      .navigation-band { padding-block: 40px; }
+      .adjacent a { font-size: 1.2rem; }
+      .adjacent small { font-size: .875rem; }
+      .project-cta { margin-top: 20px; }
+    }
+  }
+</style>

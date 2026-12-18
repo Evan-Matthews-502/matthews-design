@@ -1,0 +1,103 @@
+---
+import Section from "./Section.astro";
+import Carousel from "./Carousel.astro";
+import { homepageTestimonialIds } from "../data/home.json";
+import { testimonials } from "../data/testimonials.json";
+const featured = homepageTestimonialIds.map((id) => {
+  const item = testimonials.find((testimonial) => testimonial.id === id);
+  if (!item) throw new Error("Missing homepage testimonial " + id);
+  return item;
+});
+---
+
+<Section align="center" paddingBottom="none">
+  <h2>
+    What our <span class="accent-text">clients say</span>
+  </h2>
+  <Carousel label="Client testimonials" interval={5500} count={featured.length}>
+    {featured.map((item) => (
+      <figure>
+        <div class="stars" aria-label="Five stars">
+          ★★★★★
+        </div>
+        <blockquote set:html={item.html} />
+        <figcaption>
+          <img {...item.image} loading="lazy" />
+          <span>
+            <b>{item.name}</b>
+            <br />
+            {item.company}
+          </span>
+        </figcaption>
+      </figure>
+    ))}
+  </Carousel>
+</Section>
+<style>
+  @layer components {
+    figure {
+      padding: var(--site-gutter);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-main);
+    }
+    .stars {
+      color: var(--rating-gold);
+    }
+    figcaption {
+      display: flex;
+      gap: var(--space-3);
+      align-items: center;
+      margin-top: var(--space-4);
+    }
+    img {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+    }
+  }
+  @layer components {
+    figure {
+      text-align: center;
+      padding: var(--site-margin);
+      border-radius: var(--radius-card);
+      min-height: 26rem;
+    }
+    blockquote {
+      text-wrap: balance;
+      margin-block: var(--space-4);
+      font-style: italic;
+    }
+    blockquote :global(em) {
+      font-style: normal;
+      color: var(--brand-shadow);
+      font-weight: bold;
+    }
+    figcaption {
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+    figcaption img {
+      width: 5rem;
+      height: 5rem;
+    }
+  }
+  @layer components {
+    @media (max-width: 47.99rem) {
+      md-carousel {
+        width: min(calc(100vw - 2.5rem), 100%);
+      }
+      figure {
+        padding-inline: 1.875rem;
+      }
+    }
+    blockquote :global(p) {
+      text-wrap: balance;
+      text-box: normal;
+    }
+    blockquote {
+      font: 500 1rem/1.7 var(--text-main-font-family);
+      color: var(--dark-900);
+    }
+  }
+</style>

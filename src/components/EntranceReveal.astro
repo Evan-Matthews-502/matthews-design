@@ -1,0 +1,16 @@
+<script>
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) {
+          target.setAttribute("data-entrance", "playing");
+          observer.unobserve(target);
+        }
+      }
+    });
+    for (const item of document.querySelectorAll("[data-reveal]")) {
+      item.setAttribute("data-entrance", "waiting");
+      observer.observe(item);
+    }
+  }
+</script>

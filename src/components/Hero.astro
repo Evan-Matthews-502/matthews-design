@@ -1,0 +1,275 @@
+---
+import data from "../data/home.json";
+import BookingLink from "./BookingLink.astro";
+import Carousel from "./Carousel.astro";
+const reviews = [
+  "These guys are the real deal!",
+  "Super impressed, loved the process",
+  "Very professional & high quality work",
+];
+---
+
+<section class="hero_wrap" aria-labelledby="hero-title">
+  <div class="intro">
+    <div class="reviews">
+      <div class="reviews-track">
+      {reviews.map((review, i) => (
+        <div class="review" data-active={i === 0 ? "" : undefined}>
+          <strong aria-label="Five stars">★★★★★</strong>
+          <i>“{review}”</i>
+        </div>
+      ))}
+      </div>
+    </div>
+    <p class="text-style-display">
+      Get a new website <span class="accent-text">that actually works</span>
+    </p>
+    <h1 id="hero-title">
+      Matthews Design is Louisville's best-rated website design &amp;
+      development company
+    </h1>
+    <BookingLink deepShadow />
+  </div>
+  <Carousel
+    projects
+    label="Featured projects"
+    interval={4500}
+    count={data.projects.length}
+  >
+    {data.projects.map((project, i) => (
+      <a class="project" href={project.href}>
+        <span class="project-image">
+          <img {...project.image} loading={i < 2 ? "eager" : "lazy"} />
+        </span>
+        <strong>
+          <span class="project-title">{project.title}</span>{" "}
+          <img
+            class="arrow"
+            src="/icons/project-arrow.svg"
+            alt=""
+            width="28"
+            height="26"
+          />
+        </strong>
+      </a>
+    ))}
+  </Carousel>
+</section>
+<style>
+  @layer components {
+    .hero_wrap {
+      padding-block: 1.5rem 2rem;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, #ffffff99 0%, white 73%),
+        url("/wp-content/uploads/2024/11/Grid-Lines.svg") center/cover,
+        url("/wp-content/uploads/2024/11/Noise-3.gif") center/9.2rem;
+    }
+    .intro {
+      display: grid;
+      justify-items: center;
+      gap: var(--site-gutter);
+      padding-inline: var(--site-margin);
+      margin-bottom: 3.3rem;
+    }
+    .reviews {
+      width: min(100%, 33.8125rem);
+    }
+    .reviews-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      justify-items: center;
+    }
+    .review {
+      width: min(100%, 9.708rem);
+    }
+    .reviews strong,
+    .reviews i {
+      display: block;
+    }
+    .reviews strong {
+      color: #e3a833;
+      font:
+        500 0.875rem/1.5 Arial,
+        sans-serif;
+      letter-spacing: 0.05em;
+    }
+    .reviews i {
+      margin: 0.3rem auto 0;
+      text-wrap: balance;
+      max-width: 100%;
+      color: #697882;
+      font: italic 500 0.9rem/1.3 var(--text-main-font-family);
+      line-height: 1.3;
+    }
+    .text-style-display {
+      max-width: 43.56rem;
+      text-box: normal;
+      font: var(--display-font-weight) var(--display)/0.99 var(--primary-family);
+      letter-spacing: var(--display-letter-spacing);
+    }
+
+    .intro > h1 {
+      position: relative;
+      top: -2px;
+      font-family: var(--text-main-font-family);
+      font-weight: var(--text-main-font-weight);
+      letter-spacing: normal;
+      max-width: 26.3rem;
+      text-box: normal;
+      font-size: 1.25rem;
+      line-height: 1.5;
+    }
+    .project {
+      display: block;
+      overflow: hidden;
+      text-align: left;
+      border-radius: var(--radius-main);
+      background: var(--light-100);
+      color: var(--dark-900);
+      text-decoration: none;
+    }
+    .project-image {
+      display: block;
+      overflow: hidden;
+    }
+    .project-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3/2;
+      object-fit: cover;
+    }
+    .project-title {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .arrow {
+      flex: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .project-image img {
+        transition: transform .5s;
+      }
+      .arrow {
+        transition: transform .3s ease-out .1s;
+      }
+      .project:is(:hover, :focus-visible) .project-image img {
+        transform: scale(1.08);
+      }
+      .project:is(:hover, :focus-visible) .arrow {
+        transform: rotate(-45deg);
+      }
+    }
+    .project strong {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.8rem 1rem;
+      font: 700 1.25rem var(--primary-family);
+    }
+    @media (min-width: 48rem) and (max-width: 80rem) {
+      .review {
+        width: min(100%, 10.291rem);
+      }
+    }
+    @media (max-width: 47.99rem) {
+      .text-style-display {
+        max-width: 19.7rem;
+        font-size: var(--display-mobile);
+        text-box: normal;
+      }
+      .project strong {
+        display: grid;
+        grid-template-columns: 88% 12%;
+        padding: .75rem 0 .875rem;
+      }
+      .project-title { padding-left: 1rem; }
+      .project strong .arrow { width: 1.375rem; }
+      .hero_wrap {
+        padding-top: .75rem;
+      }
+      .reviews {
+        display: block;
+        width: min(100%, 20.8125rem);
+      }
+      .reviews-track {
+        grid-template-columns: 1fr;
+        align-items: center;
+      }
+      .review {
+        grid-area: 1 / 1;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 600ms ease-in-out, visibility 0s linear 600ms;
+      }
+      .review[data-active] {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
+      }
+      .review,
+      .reviews i {
+        width: auto;
+        max-width: none;
+      }
+      .intro > h1 {
+        max-width: min(26.3rem, calc(100vw - 2.5rem));
+        letter-spacing: -.01em;
+        font-size: 1.1rem;
+      }
+      .intro {
+        margin-bottom: 2rem;
+      }
+    }
+  }
+  @layer components {
+    .project {
+      box-shadow: var(--card-shadow);
+      border-radius: var(--radius-main) var(--radius-main) var(--radius-card)
+        var(--radius-card);
+    }
+    .project strong .arrow {
+      width: 1.75rem;
+      height: auto;
+      align-self: center;
+
+      color: var(--brand-500);
+      font-size: 1.4em;
+    }
+  }
+  @layer components {
+    .intro > h1 {
+      color: var(--dark-700);
+      text-wrap: wrap;
+    }
+  }
+</style>
+
+<script>
+  const track = document.querySelector<HTMLElement>(".reviews-track")!;
+  const autoplay = matchMedia("(max-width:47.99rem) and (prefers-reduced-motion:no-preference)");
+  let index = 0;
+  let timer: number;
+
+  function schedule(delay = 4000) {
+    clearTimeout(timer);
+    if (!autoplay.matches || document.hidden) return;
+    timer = window.setTimeout(() => {
+      track.children[index].removeAttribute("data-active");
+      index = (index + 1) % track.children.length;
+      track.children[index].setAttribute("data-active", "");
+      schedule(4600);
+    }, delay);
+  }
+
+  autoplay.addEventListener("change", () => {
+    track.children[index].removeAttribute("data-active");
+    index = 0;
+    track.children[index].setAttribute("data-active", "");
+    schedule();
+  });
+  document.addEventListener("visibilitychange", () => schedule());
+  schedule();
+</script>

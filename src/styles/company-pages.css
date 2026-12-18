@@ -1,0 +1,200 @@
+@layer components {
+  @font-face {
+    font-family: Playwrite;
+    src: url("/wp-content/uploads/2024/12/PlaywriteUSTrad-Regular.woff2") format("woff2");
+    font-display: swap;
+  }
+  .company-page {
+    --inset: max(40px, calc((100% - var(--max-width-main)) / 2));
+    color: var(--dark-700);
+    font: 500 1rem/1.7 Satoshi, sans-serif;
+  }
+  .company-page :is(h1, h2, h3, p) { text-box: normal; }
+  .company-page .heading { color: var(--dark-900); margin: 0; }
+  .company-page h1 { font: 800 4.3rem/1 var(--primary-family); letter-spacing: -.02em; }
+  .company-page .expertise .prose, .company-page .callout_wrap h2 { color: var(--dark-900); }
+  .company-page .prose p + p { margin-top: .9rem; }
+  .company-page section > img, .company-page .group > img {
+    display: block; width: 100%; height: auto; border-radius: var(--radius-card);
+  }
+  .company-page .about-hero { max-width: var(--max-width-main); margin: auto; }
+  @media (width > 1024px) {
+    .company-page .about-hero { width: calc(100% - 80px); }
+  }
+  .company-page .hero-copy {
+    display: flex; flex-direction: column; justify-content: end; gap: 10px;
+    min-height: 595px; border-radius: 24px; padding: 40px; color: white;
+    background: linear-gradient(transparent 58%, #30282ada), url("/wp-content/uploads/2024/12/About-Matthews-Design.webp") center/cover;
+  }
+  .company-page .hero-copy .heading, .company-page .capabilities-hero .heading { color: white; }
+  .company-page .hero-copy .prose { max-width: 660px; font-size: 1.1rem; line-height: 1.6; }
+  .company-page .split, .company-page .expertise, .company-page .team {
+    padding: 80px var(--inset) 0; display: flex; gap: 60px; align-items: center;
+  }
+  .company-page .split > *, .company-page .expertise > * { flex: 1 1 0; min-width: 0; }
+  .company-page .reverse { flex-direction: row-reverse; }
+  .company-page .group { display: grid; gap: 20px; }
+  .company-page hr { margin: 0; border: 0; height: 1px; background: var(--light-300); }
+  .company-page .process-band {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(3, 33.333%);
+    align-items: center;
+    row-gap: 20px;
+    margin-top: 80px;
+    padding: 80px var(--inset);
+    background: linear-gradient(170deg, #0b0a0a, #2b2325 50%);
+    color: white;
+  }
+  .process-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/wp-content/uploads/2024/11/Noise-3.gif") center;
+    opacity: .34;
+    mix-blend-mode: multiply;
+  }
+  .company-page .process-band > .heading {
+    grid-column: 1 / -1;
+    color: white;
+    font: 700 3rem/1 var(--primary-family);
+    letter-spacing: -.01em;
+    text-wrap: wrap;
+  }
+  .company-page .process-band > .heading + .heading {
+    margin-bottom: 20px;
+    color: #ffffffbf;
+    font: 500 1.25rem/1.5 Satoshi, sans-serif;
+    letter-spacing: normal;
+  }
+  .company-page .step {
+    padding: 12px 40px;
+    border-left: 2px solid rgb(255 255 255 / 15%);
+  }
+  .company-page .step > div.heading {
+    font: 800 4.3rem/1 var(--primary-family);
+    letter-spacing: -.02em;
+  }
+  .step .accent-text {
+    background-image: linear-gradient(235deg, var(--brand-highlight), var(--brand-shadow), var(--brand-highlight));
+    background-size: auto;
+    animation: none;
+  }
+  .company-page .step h3 {
+    margin: 20px 0 16px;
+    color: white;
+    font: 700 1.14rem/1.3 Satoshi, sans-serif;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-wrap: wrap;
+  }
+  .company-page .step .prose { max-width: 290px; }
+  .company-page .step p { text-wrap: wrap; }
+
+  @media (max-width: 1024px) {
+    .company-page .process-band {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+      margin-top: 60px;
+      padding-block: 60px;
+    }
+    .company-page .process-band > .heading + .heading {
+      max-width: 474px;
+      margin: 20px 0 40px;
+    }
+    .company-page .step {
+      border-width: 2px 0 0;
+      border-style: solid;
+      border-color: rgb(255 255 255 / 15%);
+      padding: 40px 12px;
+    }
+    .company-page .step:last-child { padding-bottom: 0; }
+    .company-page .step .prose { max-width: 533px; }
+    .company-page .step:first-of-type .prose { max-width: 534px; }
+  }
+  .company-page .team { flex-wrap: wrap; align-items: start; gap: 60px 80px; }
+  .company-page .team > .heading { flex: 0 1 357px; }
+  .company-page .team > .prose { flex: 1 1 50%; }
+  .company-page .team > img { max-height: 616px; object-fit: cover; }
+  .company-page .capabilities-hero {
+    min-height: 309px; display: grid; align-items: center; padding-inline: var(--inset);
+    background: linear-gradient(90deg, #30282af2, transparent), url("/wp-content/uploads/2024/12/Capabilities-BG-1.webp") center/cover;
+  }
+  .company-page .expertise { padding-bottom: 80px; align-items: start; background: url("/wp-content/uploads/2024/11/Grid-Lines.svg") center/cover, var(--light-200); }
+  .company-page .services-list { padding: 0; margin: 0; list-style: none; }
+  .company-page .services-list li { position: relative; padding-left: 26px; margin: 6px 0; }
+  .company-page .services-list li::before { content: ""; position: absolute; left: 0; top: .46em; width: .65em; height: .65em; border: solid var(--brand-500); border-width: 3px 3px 0 0; transform: rotate(45deg); }
+  .about .split:first-of-type, .about-hero + .split { padding-top: 60px; }
+  .company-page .expertise > h2 { flex: 0 1 402px; }
+  .company-page .expertise { gap: 80px; justify-content: space-between; }
+  .company-page .expertise > .prose { max-width: 758px; }
+  .capabilities .split h2 { letter-spacing: normal; text-wrap: wrap; font-size: clamp(2rem, 3vw, 2.5rem); }
+  .company-page .split .prose, .company-page .expertise .prose, .company-page .services-list { font-size: 1.1rem; line-height: 1.6; }
+  .about .group > hr + .prose { max-width: 475px; }
+  .about .reverse .group > hr + .prose { max-width: 520px; }
+  .about .team + .split h2 { max-width: 274px; }
+  .about .group > h2 + .prose { max-width: 284px; font: bold italic 1.5rem/1.3 var(--primary-family); color: var(--dark-900); }
+  .about .reverse .group > h2 + .prose { max-width: 332px; }
+  .company-page > .callout_wrap { margin-top: 160px; }
+  .about.company-page > .callout_wrap { margin-top: 200px; }
+  .company-page .purpose { scroll-margin-top: var(--nav-height); }
+  .purpose h2.heading { letter-spacing: -.01em; }
+  .purpose hr + .prose { padding-bottom: 64px; }
+  @media (min-width: 1025px) { .purpose h2.heading { margin-top: -8px; } }
+  @media (min-width: 768px) { .purpose h2.heading { font-size: 48px; line-height: 1; } }
+  .purpose hr { height: 2px; margin-block: 2px; }
+  .purpose .image-note { display: flex; gap: 8px; rotate: 9deg; }
+  .purpose .image-note p { width: min(100%, 396px); font: 16px/27.2px Playwrite, cursive; text-wrap: wrap; }
+  .purpose .image-note span { width: 1px; flex: none; }
+  .purpose .image-note img { display: block; width: 65px; max-width: none; height: auto; margin-left: -64px; rotate: 16deg; }
+  @media (max-width: 1024px) {
+    .company-page .purpose { flex-direction: column-reverse; align-items: stretch; gap: 32px; }
+    .purpose hr + .prose { padding-bottom: 32px; }
+    .purpose .image-note { rotate: -10deg; padding: 0 0 32px min(180px, 20vw); }
+    .purpose .image-note span { width: 65px; }
+    .purpose .image-note img { margin: 20px 0 0; rotate: -32deg; }
+  }
+  @media (max-width: 767px) {
+    .company-page .purpose { gap: 24px; }
+    .purpose hr + .prose { padding-bottom: 20px; }
+    .purpose .image-note { flex-direction: column-reverse; align-items: center; padding: 0 0 10px; }
+    .purpose .image-note p { max-width: 275px; font-size: 14px; }
+    .purpose .image-note span { height: 27.2px; }
+    .purpose .image-note img { margin-top: 10px; }
+  }
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .company-page .hero-copy { min-height: 416px; border-radius: 0; }
+  }
+  @media (max-width: 767px) {
+    .company-page .expertise > h2 { flex-basis: auto; max-width: 278px; }
+    .company-page .split .prose, .company-page .expertise .prose, .company-page .hero-copy .prose, .company-page .services-list { font-size: 1.05rem; line-height: 1.6; }
+    .company-page .hero-copy .prose { max-width: 319px; }
+    .company-page h2.heading { font-size: 2rem; line-height: 1.1; }
+    .capabilities .split h2.heading { font-size: 1.75rem; line-height: 1; }
+    .about .split:has(.group > h2 + .prose) { flex-direction: column-reverse; padding-top: 24px; }
+    .about .group > h2 + .prose { font-size: 1.2rem; line-height: 1.3; margin-top: -10px; }
+    .about .reverse .group > h2 + .prose { max-width: 285px; }
+    .company-page .process-band > .heading + .heading { font-size: 1.1rem; max-width: 274px; }
+    .company-page .team { padding-top: 0; }
+    .company-page .team > .heading { flex: auto; max-width: 236px; }
+    .company-page .team > img { order: -1; width: calc(100% + 40px); max-width: none; margin-inline: -20px; border-radius: 0; }
+    .about .team + .split h2 { max-width: 233px; }
+    .company-page > .callout_wrap, .about.company-page > .callout_wrap { margin-top: 80px; }
+    .about-hero + .split { padding-top: 40px; }
+    .company-page { --inset: 20px; }
+    .company-page h1 { font-size: 2.5rem; }
+    .company-page .hero-copy { background-image: linear-gradient(transparent 28%, var(--dark-900)), url("/wp-content/uploads/2024/12/About-Matthews-Design.webp"); min-height: 260px; gap: 8px; padding: 20px; border-radius: 0; }
+    .company-page .split, .company-page .expertise, .company-page .team {
+      flex-direction: column; align-items: stretch; gap: 24px; padding-top: 40px;
+    }
+    .company-page .process-band { margin-top: 20px; padding-block: 48px 54px; }
+    .company-page .process-band > h2:first-child { font-size: 2rem; line-height: 1.1; }
+    .company-page .step > div.heading { font-size: 2.5rem; }
+    .company-page .process-band .step .prose { max-width: 290px; }
+    .company-page .team { padding-top: 0; }
+    .company-page .expertise { padding-bottom: 40px; }
+    .company-page .capabilities-hero { min-height: 160px; }
+  }
+}

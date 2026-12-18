@@ -1,0 +1,213 @@
+---
+import Section from "./Section.astro";
+import data from "../data/home.json";
+---
+
+<Section align="center" gap="5" aria-labelledby="process-heading">
+  <div slot="background" class="surface"></div>
+  <h2 id="process-heading">
+    We know the formula that{" "}
+    <span class="accent-text">makes websites work</span>
+  </h2>
+  <p class="intro">{data.intro}</p>
+  <div class="steps">
+    {data.steps.map((step, i) => (
+      <article>
+        <small>Step {i + 1}</small>
+        <h3>{step.title}</h3>
+        <div
+          class="motion"
+          aria-hidden="true"
+          data-path={step.motion}
+          data-speed={step.speed}
+          data-loop={step.loop ? "yes" : "no"}
+        ></div>
+        <p>{step.copy}</p>
+        <strong>
+          <img src="/icons/timeline.svg" width="21" height="16" alt="" />
+          {step.timeline}
+        </strong>
+      </article>
+    ))}
+  </div>
+</Section>
+<script>
+  import type { AnimationItem } from "lottie-web";
+  const reduced = matchMedia("(prefers-reduced-motion:reduce)");
+  function attachAnimation(el: HTMLElement) {
+    let player: AnimationItem | undefined;
+    let visible = false,
+      ready = false,
+      finished = false;
+    let direction: 1 | -1 = 1;
+    const reverseLoop = el.dataset.loop === "yes";
+    function sync() {
+      if (!player || !ready) return;
+      if (reduced.matches) {
+        player.goToAndStop(player.totalFrames - 1, true);
+        finished = true;
+        return;
+      }
+      if (!visible) {
+        player.pause();
+        return;
+      }
+      if (finished) {
+        direction = 1;
+        player.setDirection(1);
+        player.goToAndPlay(0, true);
+        finished = false;
+      } else player.play();
+    }
+    const playback = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      },
+      { rootMargin: "0% 0% -33%" },
+    );
+    playback.observe(el);
+    const load = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      load.disconnect();
+      const { default: lottie } =
+        await import("lottie-web/build/player/lottie_light.min.js");
+      player = lottie.loadAnimation({
+        container: el,
+        renderer: "svg",
+        loop: false,
+        autoplay: false,
+        path: el.dataset.path,
+      });
+      player.setSpeed(Number(el.dataset.speed));
+      player.addEventListener("DOMLoaded", () => {
+        ready = true;
+        sync();
+      });
+      player.addEventListener("complete", () => {
+        if (!reverseLoop) {
+          finished = true;
+          return;
+        }
+        direction = direction === 1 ? -1 : 1;
+        player!.setDirection(direction);
+        if (visible && !reduced.matches) player!.play();
+      });
+    });
+    load.observe(el);
+    reduced.addEventListener("change", sync);
+  }
+  document.querySelectorAll<HTMLElement>(".motion").forEach(attachAnimation);
+</script>
+<style>
+  @layer components {
+    .surface {
+      background: var(--light-200);
+    }
+    h2,
+    .intro {
+      max-width: 38rem;
+      text-align: center;
+    }
+    .intro {
+      font-size: 1.1rem;
+      color: var(--dark-700);
+      text-wrap: wrap;
+    }
+    .steps {
+      width: min(calc(100vw - 5rem), var(--max-width-main));
+      align-self: center;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+      margin-top: var(--space-4);
+    }
+    article {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 2.5rem;
+      text-align: center;
+      background: var(--light-100);
+      border-radius: var(--radius-card);
+      box-shadow: var(--card-shadow);
+    }
+    small {
+      font: 800 1rem/1 var(--primary-family);
+      color: var(--brand-500);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: -0.75rem;
+    }
+    h3 {
+      font: 700 2rem/1 var(--primary-family);
+      letter-spacing: normal;
+      color: var(--dark-900);
+      text-box: normal;
+    }
+    .motion {
+      width: min(100%, 28.75rem);
+      aspect-ratio: 23/16;
+      overflow: hidden;
+      border-radius: var(--radius-card);
+      background: var(--light-200);
+    }
+    .motion :global(svg) {
+      display: block;
+    }
+    article p {
+      width: 100%;
+      font: 500 1rem/1.7 var(--text-main-font-family);
+      color: var(--dark-700);
+      text-wrap: balance;
+      text-box: normal;
+    }
+    article strong {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3125rem;
+      padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+      background: var(--light-200);
+      border-radius: 0.25rem;
+      font: 500 1rem/1.7 var(--text-main-font-family);
+      color: var(--dark-900);
+    }
+    article strong img {
+      width: 1.75rem;
+      margin-inline: 0.21875rem;
+      height: auto;
+    }
+    @media (max-width: 64rem) {
+      .steps {
+        grid-template-columns: 1fr;
+      }
+      article {
+        padding: 1.875rem;
+      }
+    }
+    @media (max-width: 47.99rem) {
+      h2 {
+        max-width: 17.8125rem;
+        font-size: 2rem;
+        letter-spacing: -.01em;
+        line-height: 1.1;
+        text-wrap: wrap;
+      }
+      .intro {
+        max-width: 19.1875rem;
+        font-size: 1.05rem;
+      }
+      .steps {
+        width: calc(100vw - 2.5rem);
+      }
+      small {
+        font-size: 0.875rem;
+        margin-bottom: -0.875rem;
+      }
+      h3 {
+        font-size: 1.5rem;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import EntranceReveal from "@/components/EntranceReveal.astro";
+import Site from "@/layouts/Site.astro";
+import seo from "@/data/pages-seo.json";
+import Callout from "@/components/Callout.astro";
+import "@/styles/company-pages.css";
+---
+
+<Site seo={seo["/capabilities/"]}>
+  <div class="company-page capabilities">
+    <section class="capabilities-hero">
+      <h1 class="heading">Capabilities</h1>
+    </section>
+    <section class="expertise">
+      <h2 class="heading" data-reveal="left">Get <span class="accent-text">Focused Expertise</span>, Not Broad Mediocrity</h2>
+      <div class="prose" data-reveal="left" style="--enter-delay: 200ms"><p>In Kitchen Nightmares, Gordon Ramsay is always dealing with over zealous restaurant menus—pages and pages of dishes, none of them great. That’s how many agencies operate, offering a little bit of everything but mastering none. In light of this, <b>we’ve opted to limit our offerings, focusing on and mastering just a few</b>. The result? An intentionally curated selection that ensures your website gets the expertise it deserves. Here’s what we bring to the table:</p></div>
+    </section>
+    <section class="split reverse">
+      <div class="group">
+        <img data-reveal style="--enter-delay: 400ms" src="/wp-content/uploads/2024/12/Website-Design-Development-Services-Louisville-KY.webp" alt="" width="1220" height="1056" srcset="/wp-content/uploads/2024/12/Website-Design-Development-Services-Louisville-KY.webp 1220w, /wp-content/uploads/2024/12/Website-Design-Development-Services-Louisville-KY-768x665.webp 768w" sizes="(max-width: 767px) 100vw, (max-width: 1366px) 64vw, 900px" loading="lazy" />
+      </div>
+      <div class="group">
+        <h2 class="heading">Web Design &amp; Development</h2>
+        <div class="prose"><p>We don’t just design websites; we build platforms that work tirelessly for your business. From the first brainstorm to the final launch, we ensure every pixel and line of code is crafted to deliver results.</p></div>
+        <hr />
+        <ul class="services-list"><li>Sitemap &amp; Information Architecture</li><li>Website Copywriting</li><li>Wireframing &amp; Mockups in Figma</li><li>WordPress Website Development</li><li>Ecommerce Website Development</li><li>Membership, Directory, and Course Websites</li></ul>
+      </div>
+    </section>
+    <section class="split">
+      <div class="group">
+        <img data-reveal style="--enter-delay: 400ms" src="/wp-content/uploads/2024/12/Logo-Design-Website-Design-Development-Services-Louisville-KY.webp" alt="" width="1220" height="900" srcset="/wp-content/uploads/2024/12/Logo-Design-Website-Design-Development-Services-Louisville-KY.webp 1220w, /wp-content/uploads/2024/12/Logo-Design-Website-Design-Development-Services-Louisville-KY-768x567.webp 768w" sizes="(max-width: 767px) 100vw, (max-width: 1366px) 64vw, 900px" loading="lazy" />
+      </div>
+      <div class="group">
+        <h2 class="heading">Brand Identity Design</h2>
+        <div class="prose"><p>Brands are meant to be remembered, so making a good impression is paramount. Our brand identity design services capture and refine your visual identity, ensuring it resonates and leaves a lasting mark.</p></div>
+        <hr />
+        <ul class="services-list"><li>Market &amp; Competitor Research</li><li>Custom Logo Design</li><li>Typography &amp; Color Selection</li><li>Stationery &amp; Digital Design</li><li>Brand Style Guide Development</li><li>Graphic Design</li></ul>
+      </div>
+    </section>
+    <section class="split reverse">
+      <div class="group">
+        <img data-reveal style="--enter-delay: 400ms" src="/wp-content/uploads/2024/12/SEO-Services-Website-Design-Development-Services-Louisville-KY.webp" alt="" width="1220" height="800" srcset="/wp-content/uploads/2024/12/SEO-Services-Website-Design-Development-Services-Louisville-KY.webp 1220w, /wp-content/uploads/2024/12/SEO-Services-Website-Design-Development-Services-Louisville-KY-768x504.webp 768w" sizes="(max-width: 767px) 100vw, (max-width: 1366px) 64vw, 900px" loading="lazy" />
+      </div>
+      <div class="group">
+        <h2 class="heading">Search Engine Optimization</h2>
+        <div class="prose"><p>Your customers are searching—let’s make sure they find you first. Our SEO strategies drive the right traffic to your site.</p></div>
+        <hr />
+        <ul class="services-list"><li>SEO Strategy</li><li>Technical Website Audits</li><li>Keyword Research &amp; Implementation</li><li>On-Page Website Optimization</li><li>Google Business Profile Optimization</li><li>Citations &amp; Backlink Building</li></ul>
+      </div>
+    </section>
+    <section class="split">
+      <div class="group">
+        <img data-reveal style="--enter-delay: 400ms" src="/wp-content/uploads/2024/12/Web-Hosting-Support-Services-Website-Design-Development-Services-Louisville-KY-1.webp" alt="" width="1220" height="960" srcset="/wp-content/uploads/2024/12/Web-Hosting-Support-Services-Website-Design-Development-Services-Louisville-KY-1.webp 1220w, /wp-content/uploads/2024/12/Web-Hosting-Support-Services-Website-Design-Development-Services-Louisville-KY-1-768x604.webp 768w" sizes="(max-width: 767px) 100vw, (max-width: 1366px) 64vw, 900px" loading="lazy" />
+      </div>
+      <div class="group">
+        <h2 class="heading">Web Hosting &amp; Support</h2>
+        <div class="prose"><p>Your website should be considered a living, breathing entity—it deserves the best care. Our hosting and support services keep it secure, updated, and performing at its peak, day in and day out.</p></div>
+        <hr />
+        <ul class="services-list"><li>Fast Cloud Servers</li><li>Nightly Backups</li><li>Software Updates &amp; Troubleshooting</li><li>Content Updates &amp; Feature Additions</li><li>Direct Email Support</li><li>Training &amp; Documentation</li></ul>
+      </div>
+    </section>
+    <Callout />
+  </div>
+  <EntranceReveal />
+</Site>

@@ -1,0 +1,35 @@
+@font-face {
+  font-display: swap;
+  font-family: "Aeonik";
+  font-style: normal;
+  font-weight: bold;
+
+  src:
+    url("/wp-content/uploads/2024/11/Aeonik-Bold-1.woff2") format("woff2"),
+    url("/wp-content/uploads/2024/11/Aeonik-Bold.woff") format("woff");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: normal;
+
+  src: url("/wp-content/uploads/2024/11/Satoshi-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: 500;
+
+  src: url("/wp-content/uploads/2024/11/Satoshi-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: bold;
+
+  src: url("/wp-content/uploads/2024/11/Satoshi-Bold.woff2") format("woff2");
+}

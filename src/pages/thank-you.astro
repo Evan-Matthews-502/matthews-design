@@ -1,0 +1,14 @@
+---
+import EntranceReveal from "@/components/EntranceReveal.astro";
+import Site from "@/layouts/Site.astro";
+import seo from "@/data/pages-seo.json";
+import Confirmation from "@/components/Confirmation.astro";
+---
+
+<Site seo={seo["/thank-you/"]}>
+  <Confirmation>
+    <h1 data-reveal slot="title">Thanks for <span class="accent-text"> your message</span></h1>
+    <p data-reveal style="--enter-delay: 200ms">We prioritize responding to genuine inquiries from prospective clients. Please note that we may not respond to solicitations or service offers.</p>
+  </Confirmation>
+  <EntranceReveal />
+</Site>

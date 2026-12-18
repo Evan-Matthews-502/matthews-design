@@ -1,0 +1,314 @@
+{
+  "title": "Matthews Design - Website Design Louisville, KY",
+  "meta": [
+    {
+      "charset": "UTF-8"
+    },
+    {
+      "name": "viewport",
+      "content": "width=device-width, initial-scale=1"
+    },
+    {
+      "name": "robots",
+      "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    },
+    {
+      "name": "description",
+      "content": "Matthews Design is Louisville, KY's number one web design and development company, offering professional website design services nationwide."
+    },
+    {
+      "property": "og:locale",
+      "content": "en_US"
+    },
+    {
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "property": "og:title",
+      "content": "Matthews Design - Website Design Louisville, KY"
+    },
+    {
+      "property": "og:description",
+      "content": "Matthews Design is Louisville, KY's number one web design and development company, offering professional website design services nationwide."
+    },
+    {
+      "property": "og:url",
+      "content": "https://matthewsdesign.co/"
+    },
+    {
+      "property": "og:site_name",
+      "content": "Matthews Design"
+    },
+    {
+      "property": "article:publisher",
+      "content": "https://www.facebook.com/MatthewsDesignCompany/"
+    },
+    {
+      "property": "article:modified_time",
+      "content": "2026-02-28T22:12:55+00:00"
+    },
+    {
+      "property": "og:image",
+      "content": "https://matthewsdesign.co/wp-content/uploads/2024/12/Louisville-Website-Design-Development-Company.webp"
+    },
+    {
+      "property": "og:image:width",
+      "content": "2560"
+    },
+    {
+      "property": "og:image:height",
+      "content": "1681"
+    },
+    {
+      "property": "og:image:type",
+      "content": "image/webp"
+    },
+    {
+      "name": "twitter:card",
+      "content": "summary_large_image"
+    },
+    {
+      "name": "generator",
+      "content": "Site Kit by Google 1.193.0"
+    },
+    {
+      "name": "generator",
+      "content": "Elementor 4.4.2; features: additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-auto"
+    },
+    {
+      "name": "msapplication-TileImage",
+      "content": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+    }
+  ],
+  "links": [
+    {
+      "rel": [
+        "canonical"
+      ],
+      "href": "https://matthewsdesign.co/"
+    },
+    {
+      "rel": [
+        "icon"
+      ],
+      "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+      "sizes": "32x32"
+    },
+    {
+      "rel": [
+        "icon"
+      ],
+      "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+      "sizes": "192x192"
+    },
+    {
+      "rel": [
+        "apple-touch-icon"
+      ],
+      "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+    }
+  ],
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://matthewsdesign.co/",
+          "url": "https://matthewsdesign.co/",
+          "name": "Matthews Design - Website Design Louisville, KY",
+          "isPartOf": {
+            "@id": "https://matthewsdesign.co/#website"
+          },
+          "about": {
+            "@id": "https://matthewsdesign.co/#organization"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://matthewsdesign.co/#primaryimage"
+          },
+          "image": {
+            "@id": "https://matthewsdesign.co/#primaryimage"
+          },
+          "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Louisville-Website-Design-Development-Company.webp",
+          "datePublished": "2022-07-11T18:36:55+00:00",
+          "dateModified": "2026-02-28T22:12:55+00:00",
+          "description": "Matthews Design is Louisville, KY's number one web design and development company, offering professional website design services nationwide.",
+          "breadcrumb": {
+            "@id": "https://matthewsdesign.co/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://matthewsdesign.co/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://matthewsdesign.co/#primaryimage",
+          "url": "https://matthewsdesign.co/wp-content/uploads/2024/12/Louisville-Website-Design-Development-Company.webp",
+          "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Louisville-Website-Design-Development-Company.webp",
+          "width": 2560,
+          "height": 1681
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://matthewsdesign.co/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://matthewsdesign.co/#website",
+          "url": "https://matthewsdesign.co/",
+          "name": "Matthews Design",
+          "description": "",
+          "publisher": {
+            "@id": "https://matthewsdesign.co/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://matthewsdesign.co/#organization",
+          "name": "Matthews Design",
+          "url": "https://matthewsdesign.co/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+            "width": 200,
+            "height": 62,
+            "caption": "Matthews Design"
+          },
+          "image": {
+            "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+          },
+          "sameAs": [
+            "https://www.facebook.com/MatthewsDesignCompany/"
+          ]
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does it cost to build a website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The short answer: Website development costs vary widely, ranging from a few hundred dollars to hundreds of thousands. Key factors include the size and complexity of the website, the experience and location of the developer or team, and the features required.\nFor example, a simple single-page website built by a freelancer in a non-US country might cost as little as $200. On the other hand, a complex platform like Amazon would cost several hundreds of thousands, if not millions, to develop.\nThe longer, better answer: Instead of asking &#8220;How much will it cost to build my specific website?&#8221;, we encourage you to consider, &#8220;How much should I invest to get the website I need\u2014on time, with minimal stress, and done right the first time?&#8221;\nMany clients come to us after facing issues with cheaper options that seemed appealing at first but ended up being costly in terms of time, money, and frustration. Choosing the right team, and a realistic budget from the start can save you from these setbacks.\nAs an experienced website design &amp; development company based in Louisville, KY, we can recommend an appropriate budget based on the needs of your business and website.\nTo help you make an informed decision, we offer a free 20-30 minute introductory call. During this call, we\u2019ll learn about your goals, ask the right questions, and provide a tailored estimate for your website project."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to build a website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 5-10 page business \u201cbrochure\u201d website typically takes around 30 days to complete, while a more complex e-commerce or membership website could take between 60-120 days. The time required to build a website varies depending on the complexity and size of the website, as well as how responsive and available our clients are throughout the process to provide us with content, feedback, approvals, and payment. We assess the specific requirements of each project and provide you with a timeline in our proposal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are your fees structured?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Website buildouts are priced per project as a one-time fee, while web hosting and support are paid on a recurring annual or monthly basis.For website project, we typically require a 50% upfront payment of the project fee, and then the remaining 50% just prior to launch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is web hosting? Can you host our website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Web hosting is a service that stores and maintains a website&#8217;s files and applications on a server, making them accessible to the public over the internet. Every website requires web hosting.We highly recommend you host your website with us, though we don\u2019t require it. Our hosting comes with all the features and support you need, including things like SSL certificates, nightly backups, and malware monitoring.If you decide to host the website on your own, we are happy to recommend a solution, but you and your web host will always be responsible for troubleshooting issues related to your server. We typically don\u2019t recommend going this route unless you have a technically-inclined person on your team."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we update the website ourselves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Unlike many web development companies, we don\u2019t believe you should have to come to us for every change or update you need. Upon completion of your website buildout and receipt of full payment, you will receive ownership and full administrative access to your website.We design websites with user-friendly tools and will even train your team on how to update various parts of the website during a live, virtual training session.In our professional opinion, you should never trust a web designer who won&#8217;t guarantee you full ownership or access to your website &#8211; period, full stop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you maintain/support/make changes to the website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In addition to web hosting, we also offer support retainers for any changes, updates, and technical support you may need.You may also use your support retainer for additional training for staff.During our introductory call, we can recommend a support plan based on your anticipated needs, and can always adjust later if needed.As a service to our existing clients, we do not support websites that we did not build. See the next Q&amp;A for more info."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you fix my current website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If we didn\u2019t build your website, we typically cannot offer support. Our support services are reserved exclusively for websites we\u2019ve created, ensuring we can fully dedicate our resources to the clients who entrusted us with their projects.This policy allows us to better serve our clients and uphold the quality of our work.If you\u2019re considering a redesign of your existing website, we\u2019d be happy to discuss how we can help, and would encourage you to book a call. If you\u2019re reaching out because you\u2019re unable to contact your previous developer, we recommend seeking ad-hoc support from a highly rated developer on platforms\u00a0like upwork.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What platform(s) do you use to build websites?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At Matthews Design, we almost exclusively design and develop custom websites in WordPress, with the exception of e-commerce websites that we often build on the Shopify platform. WordPress dominates the web, powering over 40% of all websites. The platform offers the flexibility, scalability, ease-of-use, and features that make it an easy choice for a majority of our clients.Owning a WordPress website is comparable to owning a home, in that you own it (and are responsible for it).Other website platforms essentially \u201crent\u201d you your website, and take care of the maintenance, which can be of benefit to new/small businesses or do-it-yourselfers, but isn\u2019t usually the best choice (in our professional opinion) for established businesses.We can not work in DIY platforms such as Squarespace, WIX, Weebly, etc."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who owns the website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our web design services are a work for hire, meaning upon completion and full payment of your project, you will completely own the work/website we develop for you! You will have full control, ownership, and rights over all the files, content, and design elements.Except for in very rare cases, you should never settle for anything other than full ownership of your website."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will you do SEO on our website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we offer search engine optimization (SEO) services to help improve the visibility and ranking of your website in search engine results. Our team is experienced in implementing SEO best practices, including keyword research, on-page optimization, technical SEO, and content optimization. (Just try searching for &#8220;web design Louisville&#8221; &#8211; you&#8217;ll find us!) We include a one-time on-page optimization with every website project.However, it&#8217;s important to note that SEO is an ongoing process, and it may take time to see significant results depending on the competitiveness of your industry and the current state of your website. If you are interested in on-going SEO optimization, just ask, we have a solution for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take for my website to show up on Google?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It typically takes 1 to 2 weeks for a new website to show up on Google, but the timeline can vary depending on factors like site structure, quality, and backlinks. When we build websites, we ensure they\u2019re optimized for search engines, mobile-friendly, and secure (HTTPS) to help Google discover them faster.We also submit the site through Google Search Console and provide an XML sitemap to speed up the indexing process. If your site isn\u2019t appearing after a few weeks, we\u2019ll check for potential issues, like blocked crawlers or SEO settings, to ensure everything is set up for success."
+          }
+        }
+      ]
+    }
+  ]
+}

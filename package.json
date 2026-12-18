@@ -1,0 +1,27 @@
+{
+  "name": "matthews-design",
+  "private": true,
+  "type": "module",
+  "lumos": {
+    "version": "1.0.6"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "preview:contact": "npm run build && wrangler dev --config workers/contact/wrangler.jsonc --assets ./dist --local --port 4323"
+  },
+  "dependencies": {
+    "astro": "7.5.1",
+    "embla-carousel": "^8.6.0",
+    "embla-carousel-autoplay": "^8.6.0",
+    "embla-carousel-wheel-gestures": "^8.1.0",
+    "lottie-web": "^5.13.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.173.1"
+  }
+}

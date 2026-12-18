@@ -1,0 +1,15 @@
+---
+import EntranceReveal from "@/components/EntranceReveal.astro";
+import Site from "@/layouts/Site.astro";
+import seo from "@/data/pages-seo.json";
+import Confirmation from "@/components/Confirmation.astro";
+---
+
+<Site seo={seo["/success/"]}>
+  <Confirmation>
+    <h1 data-reveal slot="title">Thank you <span class="accent-text">for booking</span></h1>
+    <p data-reveal style="--enter-delay: 200ms">It means a lot that you&#x27;d consider entrusting us with your website. Your booking request will be reviewed shortly. I&#x27;m looking forward to meeting you!</p>
+    <figure><img src="/wp-content/uploads/2024/12/Evan-Matthews-Matthews-Design.webp" alt="Headshot of Evan Matthews, Owner of Matthews Design" width="800" height="799" srcset="/wp-content/uploads/2024/12/Evan-Matthews-Matthews-Design.webp 800w, /wp-content/uploads/2024/12/Evan-Matthews-Matthews-Design-768x767.webp 768w" sizes="(max-width: 767px) 100vw, (max-width: 1366px) 64vw, 900px" loading="lazy" /><figcaption><strong>Evan Matthews</strong><br />Matthews Design</figcaption></figure>
+  </Confirmation>
+  <EntranceReveal />
+</Site>

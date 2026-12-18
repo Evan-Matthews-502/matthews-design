@@ -1,0 +1,49 @@
+@layer components {
+  .primary-button {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(
+      95deg,
+      var(--brand-highlight) 5%,
+      var(--brand-shadow) 90%
+    );
+    transition: box-shadow 0.3s;
+  }
+  .primary-button-shadow {
+    box-shadow: 0 3.75rem 2.5rem -0.4375rem #0003;
+  }
+  .primary-button-shadow:not(:disabled):hover {
+    box-shadow: 0 1.25rem 2.5rem -0.4375rem #0003;
+  }
+  .primary-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    background: linear-gradient(
+      95deg,
+      var(--brand-highlight),
+      var(--brand-shadow) 50%,
+      var(--brand-highlight)
+    );
+    background-size: 200% 200%;
+  }
+  .primary-button:not(:disabled):is(:hover, :focus-visible)::before {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .primary-button:not(:disabled):is(:hover, :focus-visible)::before {
+      animation: button-shimmer 2s infinite linear;
+    }
+  }
+  @keyframes button-shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+}

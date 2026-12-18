@@ -1,0 +1,487 @@
+{
+    "testimonials": [
+        {
+            "id": 1087,
+            "slug": "solid-light",
+            "company": "Solid Light",
+            "name": "Jamie Glavic",
+            "html": "\n<p class=\"wp-block-paragraph\">From our first call, Evan was in tune with the goals of our project. He is not only quick to respond, he is a fantastic listener and team player. <em>He shared insights and recommendations helping to deliver an incredibly improved website for my employer</em>. We enjoyed working with him so much we now have Matthews Design on retainer.</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/11/Jamie-G-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Jamie"
+            }
+        },
+        {
+            "id": 1088,
+            "slug": "th-realty",
+            "company": "T&H Realty",
+            "name": "Jeremy Tallman",
+            "html": "\n<p class=\"wp-block-paragraph\">After interviewing several companies, we chose Matthews Design. Evan and his group were fantastic from the start. A primary concern of ours was our SEO placement. <em>A week after the launch, we began to see increases in our ranking, and that's continued for the past month</em>. I can't recommend Evan and his group enough. They are true pros.</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/11/Jeremy-T-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Jeremy"
+            }
+        },
+        {
+            "id": 1092,
+            "slug": "new-horizons-foot-ankle-associates",
+            "company": "New Horizons Foot & Ankle Associates",
+            "name": "Dr. Chirag Patel",
+            "html": "\n<p class=\"wp-block-paragraph\">Where do we even start? <em>I have never experienced the level of involvement and personalization as I did with Evan and his team</em>. They did an exceptional job with our new website, giving it the level of care as if it were their own business. Communication throughout, with transparency and openness to pivot and adapt when needed. We could not be happier with the final product and we look forward to a continued partnership with them to manage our web presence. Thank you Evan, Avery, and Jonathan for all of your hard work and dedication.</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/11/Doctor-Chirag-Patel-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Chirag"
+            }
+        },
+        {
+            "id": 1095,
+            "slug": "splendid-events",
+            "company": "Splendid Events",
+            "name": "Lauren Broadus",
+            "html": "\n<p class=\"wp-block-paragraph\">Evan and his team (Avery &amp; Jonathan) were absolutely amazing to work with! <em>They put our site together for our business in record time</em>. They paid attention to every detail and brought our vision to life! We HIGHLY recommend Matthews Design for your Website needs. You won't be disappointed!</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/11/Lauren-Broadus-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Lauren"
+            }
+        },
+        {
+            "id": 1100,
+            "slug": "untitled-firm",
+            "company": "Untitled Firm",
+            "name": "Kramer Caswell",
+            "html": "\n<p class=\"wp-block-paragraph\">We've worked with Evan and his team for over two years now. They deliver extremely quality work in a timely manner. Whether you're looking for design, user experience, or a Wordpress or Shopify website, <em>Matthews Design is the first place I would call</em>!</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/11/Kramer-Caswell-1-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Kramer"
+            }
+        },
+        {
+            "id": 1103,
+            "slug": "hayley-krahwinkel-ntp",
+            "company": "Hayley Krahwinkel, NTP",
+            "name": "Hayley Krahwinkel",
+            "html": "\n<p class=\"wp-block-paragraph\">Evan built a website for my business and the entire experience was wonderful. He is careful to listen to what you want, how you want to show off your business, who you want to care for and he just makes it happen. I had an idea of what I wanted with regards to the design, but it was like puzzle pieces all floating around in my head. <em>Evan was able to connect together all the pieces and build an amazing website that went beyond anything I could have envisioned for myself</em>. His work is professional and beautiful and his support through the entire process was above and beyond.</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/11/Hayley-Krahwinkel-NTP-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Hayley"
+            }
+        },
+        {
+            "id": 1106,
+            "slug": "barlow-wealth-partners",
+            "company": "Barlow Wealth Partners",
+            "name": "Chris McIntosh, CFA",
+            "html": "\n<p class=\"wp-block-paragraph\">Excellent experience from start to finish with Matthews Design. <em>Service was prompt, communication was timely, and the design was precisely what we were looking for</em>. Evan and Jonathan asked the right questions during the discovery phase and produced a site that mirrored our team's vision. Very pleasant to work with and would highly recommend their services.</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/11/Chris-McIntosh-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Chris"
+            }
+        },
+        {
+            "id": 1109,
+            "slug": "stengel-hill-architecture",
+            "company": "Stengel Hill Architecture",
+            "name": "Jase Robertson",
+            "html": "\n<p class=\"wp-block-paragraph\">Matthews Design (Evan and team) were just who we needed to revive our company’s lack-luster website! From the get-go, they were great listeners and responsive to our needs. Applying their technical acumen, coupled with creativity, <em>they delivered a great site that’s certain to last our company for years to come</em>! I would highly recommend Matthews Design for your next project!</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/11/Jase-Robertson-1-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Jase"
+            }
+        },
+        {
+            "id": 1114,
+            "slug": "synchrony-health-services",
+            "company": "Synchrony Health Services",
+            "name": "Tony Brown",
+            "html": "\n<p class=\"wp-block-paragraph\">Matthews Design did an exceptional job consolidating our five websites into one. They were incredibly easy to work with and provided great communication throughout the project, ensuring that we were updated every step of the way. <em>Their timely completion of the project was impressive and the overall work was top-notch</em>. Highly recommended!</p>\n",
+            "tags": [],
+            "image": {
+                "src": "/wp-content/uploads/2024/11/Tony-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Tony"
+            }
+        },
+        {
+            "id": 1119,
+            "slug": "acs-law",
+            "company": "ACS Law",
+            "name": "John Abaray",
+            "html": "\n<p class=\"wp-block-paragraph\">Matthews Design made a website for our lawfirm, ACS Law, and did an amazing job. They were timely, responded to all of our questions very quickly and produced an excellent product for us. The team <em>went above and beyond and helped us to learn how to do very simple editing on the back end as well</em>. Couldn't be happier with their service.</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/11/John-Abaray-1-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of John"
+            }
+        },
+        {
+            "id": 1122,
+            "slug": "stone-valley-productions",
+            "company": "Stone Valley Productions",
+            "name": "AJ Schubert",
+            "html": "\n<p class=\"wp-block-paragraph\">I couldn't be happier with the website that Matthews Design created for my company, Stone Valley Productions. Evan listened to the ideas that I had for the site, then offered up several creative ideas of his own. <em>The end result was a pristine website that I'm extremely proud of</em>. He also provided detailed instructions on how I can update my website moving forward which is super helpful. If you need a new website or a refresh on your current site, Matthews Design is who you want to call.</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/11/AJ-Schubert-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": ""
+            }
+        },
+        {
+            "id": 4642,
+            "slug": "socal-autostyle",
+            "company": "SoCal Autostyle",
+            "name": "Ian Ward",
+            "html": "\n<p class=\"wp-block-paragraph\">Evan with Matthews Design is a true professional. His communication, attention to detail, and organization is impeccable. From start to finish, <em>we had 100% confidence in the end-to-end redesign of our website</em> and couldn't be happier with the results. Thanks again!</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/12/Ian-Ward-SoCal-Auto-Style-1-300x300.jpeg",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Ian"
+            }
+        },
+        {
+            "id": 4673,
+            "slug": "mm-lending",
+            "company": "MM Lending",
+            "name": "Kylie S.",
+            "html": "\n<p class=\"wp-block-paragraph\">Matthews Design did an incredible job on our company website! <em>Their creativity, attention to detail, and professionalism were outstanding</em>. Highly recommend them for anyone looking for top-notch website design services. The whole team is super easy to work with!</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/12/Kylie-S_-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Kylie"
+            }
+        },
+        {
+            "id": 4676,
+            "slug": "bourbon-country-concierge",
+            "company": "Bourbon Country Concierge",
+            "name": "Chris Ratterman",
+            "html": "\n<p class=\"wp-block-paragraph\">You all truly did amazing work here. I have worked on website projects since my first day in the corporate world in 2009 and am super impressed.<strong><em> Love your process</em></strong> as well.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Look forward to continuing to work with you!</p>\n",
+            "tags": [],
+            "image": {
+                "src": "/wp-content/uploads/2024/12/Chris-Ratterman-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Chris"
+            }
+        },
+        {
+            "id": 4680,
+            "slug": "venture-first",
+            "company": "Venture First",
+            "name": "Christian Carr",
+            "html": "\n<p class=\"wp-block-paragraph\">Evan and the team were incredibly helpful throughout the entire process of website development. They were diligent and helpful every step of the way. I am very satisfied with their service and <em>would recommend to any looking for a professional tailored website</em>!</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/12/Christian-Carr-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Christian"
+            }
+        },
+        {
+            "id": 4683,
+            "slug": "media-venue",
+            "company": "Media Venue",
+            "name": "Montayah Pozzi",
+            "html": "\n<p class=\"wp-block-paragraph\">Evan and Jonathan were great to work with! <em>They provided great ideas and communication throughout the entire process</em> of the project all while sticking to the presented deadline. The website turned out great! I could not recommend them more for any of your website needs.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/12/Montayah-Pozzi-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Montayah"
+            }
+        },
+        {
+            "id": 4686,
+            "slug": "ream-litigation",
+            "company": "Ream Litigation",
+            "name": "Lisa Ream",
+            "html": "\n<p class=\"wp-block-paragraph\">We needed a website and rebranding and were so happy we chose Matthews Design. They understood our objectives and we were beyond pleased with the results. <em>I highly recommend Matthews Design and would not hesitate to use them again</em>.</p>\n",
+            "tags": [
+                "featured"
+            ],
+            "image": {
+                "src": "/wp-content/uploads/2024/12/Lisa-Ream-300x300.jpeg",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Lisa"
+            }
+        },
+        {
+            "id": 4690,
+            "slug": "mammoth-cave-cabin-rentals",
+            "company": "Mammoth Cave Cabin Rentals",
+            "name": "David Rennaker",
+            "html": "\n<p class=\"wp-block-paragraph\">There are a lot of good web design people I’m sure, however I have no idea what I’m doing when it comes to the web. I was able to get very broad strokes, concepts, ideas, and a few examples of things I had seen throughout the years. After about a half hour of talking and jotting down basic information, my website came to life in about two weeks. <em>Three months later and we are in the top 10 first list of websites on Google</em>. I could not be happier and I will never go anywhere else. Very reasonably priced compared to my research, however, <em>I am 100% positive I could not have received better service no matter what I paid</em>. It would be a mistake to go anywhere else trust me.</p>\n",
+            "tags": [],
+            "image": {
+                "src": "/wp-content/uploads/2024/12/David-Rennaker-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of David"
+            }
+        },
+        {
+            "id": 4693,
+            "slug": "guns-n-hoses-roofing",
+            "company": "Guns N' Hoses Roofing",
+            "name": "Logan Kulhanek",
+            "html": "\n<p class=\"wp-block-paragraph\">My website looks STUNNING, and most importantly, <em>brings in a steady stream of leads every month</em>. The process was fast and easy. <strong>Easily the best web designer in Louisville</strong>!</p>\n",
+            "tags": [],
+            "image": {
+                "src": "/wp-content/uploads/2024/12/Logan-Kulhanek-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Logan"
+            }
+        },
+        {
+            "id": 4696,
+            "slug": "automotive-apprenticeship-group",
+            "company": "Automotive Apprenticeship Group",
+            "name": "Joe Atkinson",
+            "html": "\n<p class=\"wp-block-paragraph\">Matthews Design did a fantastic job creating our new website. <em>They delivered exactly what they promised, and didn't miss a deadline</em>. I would highly recommend Matthews Design.</p>\n",
+            "tags": [],
+            "image": {
+                "src": "/wp-content/uploads/2024/12/Joe-Atkinson-AAG-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Joe"
+            }
+        },
+        {
+            "id": 4700,
+            "slug": "stayfi",
+            "company": "StayFi",
+            "name": "Arthur Colker",
+            "html": "\n<p class=\"wp-block-paragraph\">Matthews Design created our new website, stayfi.com, and we could not be happier. <em>Great team to work and collaborate with</em>.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+            "tags": [],
+            "image": {
+                "src": "/wp-content/uploads/2024/12/Arthur-Colker-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Arthur"
+            }
+        },
+        {
+            "id": 4884,
+            "slug": "medley-sons-security",
+            "company": "Medley & Sons Security",
+            "name": "Ethan Medley",
+            "html": "\n<p class=\"wp-block-paragraph\">Evan is Awesome! Ive talked with so many website design companies and Evan is the only one who can break down his services in a way that makes sense. Many other companies could not answer my questions about how their services were going to produce results, but <em>Evan and his team are super knowledgable and actually know what they are doing</em>! He took awesome pictures for us and delivered a beautiful final website. Highly recommend!</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+            "tags": [],
+            "image": {
+                "src": "/wp-content/uploads/2024/12/Ethan-Medley-2-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "Headshot of Ethan"
+            }
+        },
+        {
+            "id": 5237,
+            "slug": "coast-arcade",
+            "company": "Coast Arcade",
+            "name": "Bella Bavin",
+            "html": "\n<p class=\"wp-block-paragraph\">We worked with Evan on our band’s website and couldn’t be happier with the result. He absolutely nailed the look, feel, and vibe we were after - fun, slick, and totally us. It’s a massive project and he handled it with so much care, creativity, and attention to detail. <em>We’ve been sending the link around to friends and family and everyone is blown away by how good it looks. The feedback has been unreal.</em></p>\n\n\n\n<p class=\"wp-block-paragraph\">Evan is incredibly talented, easy to work with, and genuinely cares about the projects he takes on. We’re so grateful for all the time and energy he poured into this build. If you’re after someone who can bring your vision to life and make it even better than you imagined - Evan’s your guy.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Massive thank you from all of us in Coast Arcade!</p>\n",
+            "tags": [],
+            "image": {
+                "src": "/wp-content/uploads/2025/06/Bella-Bavin-Coast-Arcade-1-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": ""
+            }
+        },
+        {
+            "id": 5338,
+            "slug": "christian-care-communities",
+            "company": "Christian Care Communities",
+            "name": "MaryCarol Kuhn",
+            "html": "\n<p class=\"wp-block-paragraph\">Four FRESH websites later and I could not be happier! I had the joy of working alongside Matthew and Brendan in developing websites that speak to our brand's legacy and history - while still maintaining an interesting and new look.</p>\n\n\n\n<p class=\"wp-block-paragraph\">I especially appreciated how quick both were to answer our questions. Brendan even went as far as to create videos teaching how to do X (upload a blog post with pictures). It was great because I could watch the videos whenever was needed, but also knew there are real people who can help in real time!</p>\n\n\n\n<p class=\"wp-block-paragraph\">I truly can not recommend this team enough - <em>they are driven to get your website up and running, compassionate throughout the entire process, and create an amazing end product</em>.</p>\n",
+            "tags": [],
+            "image": {
+                "src": "/wp-content/uploads/2026/08/MaryCarol-Kuhn-headshot-300x300.webp",
+                "width": 300,
+                "height": 300,
+                "alt": "MaryCarol Kuhn headshot"
+            }
+        }
+    ],
+    "projects": [
+        {
+            "id": 834,
+            "slug": "socal-autostyle",
+            "testimonialId": 4642
+        },
+        {
+            "id": 836,
+            "slug": "ambition-fitness",
+            "testimonialId": null
+        },
+        {
+            "id": 838,
+            "slug": "media-venue",
+            "testimonialId": null
+        },
+        {
+            "id": 840,
+            "slug": "grappa-italian",
+            "testimonialId": null
+        },
+        {
+            "id": 842,
+            "slug": "guns-n-hoses",
+            "testimonialId": 4693
+        },
+        {
+            "id": 844,
+            "slug": "stayfi",
+            "testimonialId": 4700
+        },
+        {
+            "id": 846,
+            "slug": "automotive-apprenticeship-group",
+            "testimonialId": null
+        },
+        {
+            "id": 848,
+            "slug": "mammoth-cave-cabin-rentals",
+            "testimonialId": 4690
+        },
+        {
+            "id": 859,
+            "slug": "bourbon-country-concierge",
+            "testimonialId": 4676
+        },
+        {
+            "id": 1697,
+            "slug": "ream-litigation",
+            "testimonialId": 4686
+        },
+        {
+            "id": 1705,
+            "slug": "hayley-krahwinkel",
+            "testimonialId": 1103
+        },
+        {
+            "id": 1779,
+            "slug": "originate-brand-studio",
+            "testimonialId": null
+        },
+        {
+            "id": 1786,
+            "slug": "venture-first",
+            "testimonialId": 4680
+        },
+        {
+            "id": 1795,
+            "slug": "mm-lending",
+            "testimonialId": 4673
+        },
+        {
+            "id": 1802,
+            "slug": "skyhook-structural-engineering",
+            "testimonialId": null
+        },
+        {
+            "id": 1810,
+            "slug": "trax-off-grid",
+            "testimonialId": null
+        },
+        {
+            "id": 1818,
+            "slug": "openmeet",
+            "testimonialId": null
+        },
+        {
+            "id": 5072,
+            "slug": "new-horizons-foot-ankle-associates",
+            "testimonialId": 1092
+        },
+        {
+            "id": 5236,
+            "slug": "coast-arcade",
+            "testimonialId": 5237
+        },
+        {
+            "id": 5304,
+            "slug": "bird-insulation",
+            "testimonialId": null
+        },
+        {
+            "id": 5317,
+            "slug": "tbl-home-security-automation",
+            "testimonialId": null
+        },
+        {
+            "id": 5324,
+            "slug": "gym-snack",
+            "testimonialId": null
+        },
+        {
+            "id": 5331,
+            "slug": "christian-care-communities",
+            "testimonialId": 5338
+        }
+    ]
+}

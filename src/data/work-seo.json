@@ -1,0 +1,5536 @@
+{
+  "/work/": {
+    "title": "Our Work - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "name": "description",
+        "content": "Explore our portfolio of web and brand design projects. See how we create websites and cohesive brand identities that drive results."
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Our Work - Matthews Design"
+      },
+      {
+        "property": "og:description",
+        "content": "Explore our portfolio of web and brand design projects. See how we create websites and cohesive brand identities that drive results."
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/"
+      },
+      {
+        "rel": [
+          "next"
+        ],
+        "href": "https://matthewsdesign.co/work/page/2/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://matthewsdesign.co/work/",
+            "url": "https://matthewsdesign.co/work/",
+            "name": "Our Work - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2026/08/Christian-Care-Communities-1.webp",
+            "description": "Explore our portfolio of web and brand design projects. See how we create websites and cohesive brand identities that drive results.",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/#breadcrumb"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2026/08/Christian-Care-Communities-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2026/08/Christian-Care-Communities-1.webp",
+            "width": 2880,
+            "height": 1920,
+            "caption": "Christian Care Communities senior living website displayed on a laptop."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/ambition-fitness/": {
+    "title": "Ambition Fitness - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Ambition Fitness - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/ambition-fitness/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-09T03:16:51+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/11/Ambition-Fitness-1-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/ambition-fitness/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/ambition-fitness/",
+            "url": "https://matthewsdesign.co/work/ambition-fitness/",
+            "name": "Ambition Fitness - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/ambition-fitness/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/ambition-fitness/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/Ambition-Fitness-1-1.webp",
+            "datePublished": "2024-11-30T20:17:56+00:00",
+            "dateModified": "2024-12-09T03:16:51+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/ambition-fitness/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/ambition-fitness/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/ambition-fitness/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/11/Ambition-Fitness-1-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/Ambition-Fitness-1-1.webp",
+            "width": 3840,
+            "height": 2560,
+            "caption": "Screenshot of the Ambition Fitness web design which features a high-energy cycling workout"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/ambition-fitness/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Ambition Fitness"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/automotive-apprenticeship-group/": {
+    "title": "Automotive Apprenticeship Group - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Automotive Apprenticeship Group - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/automotive-apprenticeship-group/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-07T22:00:05+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/11/AAG-4.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "1920"
+      },
+      {
+        "property": "og:image:height",
+        "content": "1280"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/automotive-apprenticeship-group/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/automotive-apprenticeship-group/",
+            "url": "https://matthewsdesign.co/work/automotive-apprenticeship-group/",
+            "name": "Automotive Apprenticeship Group - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/automotive-apprenticeship-group/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/automotive-apprenticeship-group/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/AAG-4.webp",
+            "datePublished": "2024-11-30T20:18:32+00:00",
+            "dateModified": "2024-12-07T22:00:05+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/automotive-apprenticeship-group/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/automotive-apprenticeship-group/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/automotive-apprenticeship-group/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/11/AAG-4.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/AAG-4.webp",
+            "width": 1920,
+            "height": 1280
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/automotive-apprenticeship-group/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Automotive Apprenticeship Group"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/bird-insulation/": {
+    "title": "Bird Family HVAC & Insulation - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "name": "description",
+        "content": "See how we create SEO-focused HVAC websites designed to rank in local search, generate leads, and turn more homeowners into customers."
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Bird Family HVAC & Insulation - Matthews Design"
+      },
+      {
+        "property": "og:description",
+        "content": "See how we create SEO-focused HVAC websites designed to rank in local search, generate leads, and turn more homeowners into customers."
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/bird-insulation/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2026-08-27T19:57:20+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2026/08/Bird-Insulation-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "2880"
+      },
+      {
+        "property": "og:image:height",
+        "content": "1920"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/bird-insulation/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/bird-insulation/",
+            "url": "https://matthewsdesign.co/work/bird-insulation/",
+            "name": "Bird Family HVAC & Insulation - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/bird-insulation/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/bird-insulation/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2026/08/Bird-Insulation-1.webp",
+            "datePublished": "2026-08-27T19:17:27+00:00",
+            "dateModified": "2026-08-27T19:57:20+00:00",
+            "description": "See how we create SEO-focused HVAC websites designed to rank in local search, generate leads, and turn more homeowners into customers.",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/bird-insulation/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/bird-insulation/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/bird-insulation/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2026/08/Bird-Insulation-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2026/08/Bird-Insulation-1.webp",
+            "width": 2880,
+            "height": 1920,
+            "caption": "Bird Family HVAC website shown on mobile with Atlanta HVAC service options."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/bird-insulation/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Bird Family HVAC &#038; Insulation"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/bourbon-country-concierge/": {
+    "title": "Bourbon Country Concierge - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Bourbon Country Concierge - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/bourbon-country-concierge/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-07T14:23:01+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/11/Bourbon-County-Concierge-2-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/bourbon-country-concierge/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/bourbon-country-concierge/",
+            "url": "https://matthewsdesign.co/work/bourbon-country-concierge/",
+            "name": "Bourbon Country Concierge - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/bourbon-country-concierge/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/bourbon-country-concierge/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/Bourbon-County-Concierge-2-1.webp",
+            "datePublished": "2024-11-30T20:29:46+00:00",
+            "dateModified": "2024-12-07T14:23:01+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/bourbon-country-concierge/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/bourbon-country-concierge/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/bourbon-country-concierge/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/11/Bourbon-County-Concierge-2-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/Bourbon-County-Concierge-2-1.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/bourbon-country-concierge/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Bourbon Country Concierge"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/christian-care-communities/": {
+    "title": "Christian Care Communities - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Christian Care Communities - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/christian-care-communities/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2026-08-28T17:17:32+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2026/08/Christian-Care-Communities-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "2880"
+      },
+      {
+        "property": "og:image:height",
+        "content": "1920"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/christian-care-communities/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/christian-care-communities/",
+            "url": "https://matthewsdesign.co/work/christian-care-communities/",
+            "name": "Christian Care Communities - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/christian-care-communities/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/christian-care-communities/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2026/08/Christian-Care-Communities-1.webp",
+            "datePublished": "2026-08-27T19:54:12+00:00",
+            "dateModified": "2026-08-28T17:17:32+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/christian-care-communities/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/christian-care-communities/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/christian-care-communities/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2026/08/Christian-Care-Communities-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2026/08/Christian-Care-Communities-1.webp",
+            "width": 2880,
+            "height": 1920,
+            "caption": "Christian Care Communities senior living website displayed on a laptop."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/christian-care-communities/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Christian Care Communities"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/coast-arcade/": {
+    "title": "Coast Arcade - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Coast Arcade - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/coast-arcade/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2025-06-09T15:19:34+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2025/06/Coast-Arcade-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/coast-arcade/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/coast-arcade/",
+            "url": "https://matthewsdesign.co/work/coast-arcade/",
+            "name": "Coast Arcade - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/coast-arcade/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/coast-arcade/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2025/06/Coast-Arcade-1.webp",
+            "datePublished": "2025-06-07T00:56:36+00:00",
+            "dateModified": "2025-06-09T15:19:34+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/coast-arcade/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/coast-arcade/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/coast-arcade/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2025/06/Coast-Arcade-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2025/06/Coast-Arcade-1.webp",
+            "width": 3840,
+            "height": 2560,
+            "caption": "View of the Coast Arcade homepage"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/coast-arcade/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Coast Arcade"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/grappa-italian/": {
+    "title": "Grappa Italian - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Grappa Italian - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/grappa-italian/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-29T17:19:54+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/11/Grappa-1-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/grappa-italian/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/grappa-italian/",
+            "url": "https://matthewsdesign.co/work/grappa-italian/",
+            "name": "Grappa Italian - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/grappa-italian/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/grappa-italian/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/Grappa-1-1.webp",
+            "datePublished": "2024-11-30T20:18:11+00:00",
+            "dateModified": "2024-12-29T17:19:54+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/grappa-italian/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/grappa-italian/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/grappa-italian/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/11/Grappa-1-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/Grappa-1-1.webp",
+            "width": 3840,
+            "height": 2560,
+            "caption": "The logo of Grappa Contemporary Italian Restaurant and Wine Bar overtop of an image of a high-end Italian dinner spread of pasta, wine, and olive oil"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/grappa-italian/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Grappa Italian"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/guns-n-hoses/": {
+    "title": "Guns N’ Hoses - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Guns N’ Hoses - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/guns-n-hoses/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-07T03:27:34+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/11/Guns-n-Hoses-1-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/guns-n-hoses/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/guns-n-hoses/",
+            "url": "https://matthewsdesign.co/work/guns-n-hoses/",
+            "name": "Guns N’ Hoses - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/guns-n-hoses/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/guns-n-hoses/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/Guns-n-Hoses-1-1.webp",
+            "datePublished": "2024-11-30T20:18:19+00:00",
+            "dateModified": "2024-12-07T03:27:34+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/guns-n-hoses/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/guns-n-hoses/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/guns-n-hoses/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/11/Guns-n-Hoses-1-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/Guns-n-Hoses-1-1.webp",
+            "width": 3840,
+            "height": 2560,
+            "caption": "Roofing contractor website design preview"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/guns-n-hoses/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Guns N’ Hoses"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/gym-snack/": {
+    "title": "Gym Snack - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Gym Snack - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/gym-snack/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2026/08/Gmy-Snack-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "2880"
+      },
+      {
+        "property": "og:image:height",
+        "content": "1920"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/gym-snack/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/gym-snack/",
+            "url": "https://matthewsdesign.co/work/gym-snack/",
+            "name": "Gym Snack - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/gym-snack/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/gym-snack/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2026/08/Gmy-Snack-1.webp",
+            "datePublished": "2026-08-27T19:43:45+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/gym-snack/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/gym-snack/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/gym-snack/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2026/08/Gmy-Snack-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2026/08/Gmy-Snack-1.webp",
+            "width": 2880,
+            "height": 1920,
+            "caption": "Gym Snack Shopify website displayed on a laptop in a gym setting."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/gym-snack/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Gym Snack"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/hayley-krahwinkel/": {
+    "title": "Hayley Krahwinkel - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Hayley Krahwinkel - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/hayley-krahwinkel/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-07T19:41:43+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/12/Hayley-6.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/hayley-krahwinkel/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/hayley-krahwinkel/",
+            "url": "https://matthewsdesign.co/work/hayley-krahwinkel/",
+            "name": "Hayley Krahwinkel - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/hayley-krahwinkel/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/hayley-krahwinkel/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Hayley-6.webp",
+            "datePublished": "2024-12-04T19:03:34+00:00",
+            "dateModified": "2024-12-07T19:41:43+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/hayley-krahwinkel/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/hayley-krahwinkel/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/hayley-krahwinkel/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/12/Hayley-6.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Hayley-6.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/hayley-krahwinkel/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Hayley Krahwinkel"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/mammoth-cave-cabin-rentals/": {
+    "title": "Mammoth Cave Cabin Rentals - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Mammoth Cave Cabin Rentals - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/mammoth-cave-cabin-rentals/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-15T02:45:47+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/11/MCCR-4-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/mammoth-cave-cabin-rentals/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/mammoth-cave-cabin-rentals/",
+            "url": "https://matthewsdesign.co/work/mammoth-cave-cabin-rentals/",
+            "name": "Mammoth Cave Cabin Rentals - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/mammoth-cave-cabin-rentals/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/mammoth-cave-cabin-rentals/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/MCCR-4-1.webp",
+            "datePublished": "2024-11-30T20:18:39+00:00",
+            "dateModified": "2024-12-15T02:45:47+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/mammoth-cave-cabin-rentals/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/mammoth-cave-cabin-rentals/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/mammoth-cave-cabin-rentals/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/11/MCCR-4-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/MCCR-4-1.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/mammoth-cave-cabin-rentals/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Mammoth Cave Cabin Rentals"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/media-venue/": {
+    "title": "Media Venue - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Media Venue - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/media-venue/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-07T19:51:47+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/11/Media-Venue-3.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/media-venue/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/media-venue/",
+            "url": "https://matthewsdesign.co/work/media-venue/",
+            "name": "Media Venue - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/media-venue/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/media-venue/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/Media-Venue-3.webp",
+            "datePublished": "2024-11-30T20:18:05+00:00",
+            "dateModified": "2024-12-07T19:51:47+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/media-venue/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/media-venue/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/media-venue/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/11/Media-Venue-3.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/Media-Venue-3.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/media-venue/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Media Venue"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/mm-lending/": {
+    "title": "MM Lending - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "MM Lending - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/mm-lending/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-09T03:16:28+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/12/MM-Lending-4.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/mm-lending/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/mm-lending/",
+            "url": "https://matthewsdesign.co/work/mm-lending/",
+            "name": "MM Lending - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/mm-lending/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/mm-lending/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/MM-Lending-4.webp",
+            "datePublished": "2024-12-05T17:55:19+00:00",
+            "dateModified": "2024-12-09T03:16:28+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/mm-lending/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/mm-lending/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/mm-lending/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/12/MM-Lending-4.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/MM-Lending-4.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/mm-lending/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "MM Lending"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/new-horizons-foot-ankle-associates/": {
+    "title": "New Horizons Foot & Ankle - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "New Horizons Foot & Ankle - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/new-horizons-foot-ankle-associates/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2026-08-27T19:49:01+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/12/New-Horizons-Foot-Ankle-1.01.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/new-horizons-foot-ankle-associates/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/new-horizons-foot-ankle-associates/",
+            "url": "https://matthewsdesign.co/work/new-horizons-foot-ankle-associates/",
+            "name": "New Horizons Foot & Ankle - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/new-horizons-foot-ankle-associates/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/new-horizons-foot-ankle-associates/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/New-Horizons-Foot-Ankle-1.01.webp",
+            "datePublished": "2024-12-14T20:12:00+00:00",
+            "dateModified": "2026-08-27T19:49:01+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/new-horizons-foot-ankle-associates/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/new-horizons-foot-ankle-associates/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/new-horizons-foot-ankle-associates/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/12/New-Horizons-Foot-Ankle-1.01.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/New-Horizons-Foot-Ankle-1.01.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/new-horizons-foot-ankle-associates/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "New Horizons Foot &#038; Ankle"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/openmeet/": {
+    "title": "OpenMeet - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "OpenMeet - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/openmeet/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-07T20:03:39+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/12/OpenMeet-1-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/openmeet/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/openmeet/",
+            "url": "https://matthewsdesign.co/work/openmeet/",
+            "name": "OpenMeet - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/openmeet/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/openmeet/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/OpenMeet-1-1.webp",
+            "datePublished": "2024-12-05T18:58:44+00:00",
+            "dateModified": "2024-12-07T20:03:39+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/openmeet/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/openmeet/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/openmeet/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/12/OpenMeet-1-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/OpenMeet-1-1.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/openmeet/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "OpenMeet"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/originate-brand-studio/": {
+    "title": "Originate Brand Studio - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Originate Brand Studio - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/originate-brand-studio/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-09T02:57:43+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/12/Originate-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/originate-brand-studio/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/originate-brand-studio/",
+            "url": "https://matthewsdesign.co/work/originate-brand-studio/",
+            "name": "Originate Brand Studio - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/originate-brand-studio/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/originate-brand-studio/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Originate-1.webp",
+            "datePublished": "2024-12-05T16:10:12+00:00",
+            "dateModified": "2024-12-09T02:57:43+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/originate-brand-studio/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/originate-brand-studio/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/originate-brand-studio/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/12/Originate-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Originate-1.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/originate-brand-studio/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Originate Brand Studio"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/page/2/": {
+    "title": "Our Work - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "name": "description",
+        "content": "Explore our portfolio of web and brand design projects. See how we create websites and cohesive brand identities that drive results."
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Our Work - Matthews Design"
+      },
+      {
+        "property": "og:description",
+        "content": "Explore our portfolio of web and brand design projects. See how we create websites and cohesive brand identities that drive results."
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/page/2/"
+      },
+      {
+        "rel": [
+          "prev"
+        ],
+        "href": "https://matthewsdesign.co/work/"
+      },
+      {
+        "rel": [
+          "next"
+        ],
+        "href": "https://matthewsdesign.co/work/page/3/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://matthewsdesign.co/work/",
+            "url": "https://matthewsdesign.co/work/page/2/",
+            "name": "Our Work - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/page/2/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/page/2/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Venture-First-1-1-1-1.webp",
+            "description": "Explore our portfolio of web and brand design projects. See how we create websites and cohesive brand identities that drive results.",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/page/2/#breadcrumb"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/page/2/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/12/Venture-First-1-1-1-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Venture-First-1-1-1-1.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/page/2/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/page/3/": {
+    "title": "Our Work - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "name": "description",
+        "content": "Explore our portfolio of web and brand design projects. See how we create websites and cohesive brand identities that drive results."
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "Our Work - Matthews Design"
+      },
+      {
+        "property": "og:description",
+        "content": "Explore our portfolio of web and brand design projects. See how we create websites and cohesive brand identities that drive results."
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/page/3/"
+      },
+      {
+        "rel": [
+          "prev"
+        ],
+        "href": "https://matthewsdesign.co/work/page/2/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://matthewsdesign.co/work/",
+            "url": "https://matthewsdesign.co/work/page/3/",
+            "name": "Our Work - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/page/3/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/page/3/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/Media-Venue-3.webp",
+            "description": "Explore our portfolio of web and brand design projects. See how we create websites and cohesive brand identities that drive results.",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/page/3/#breadcrumb"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/page/3/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/11/Media-Venue-3.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/Media-Venue-3.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/page/3/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/ream-litigation/": {
+    "title": "Ream Litigation - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Ream Litigation - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/ream-litigation/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-09T03:56:18+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/12/Ream-Litigation-7-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/ream-litigation/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/ream-litigation/",
+            "url": "https://matthewsdesign.co/work/ream-litigation/",
+            "name": "Ream Litigation - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/ream-litigation/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/ream-litigation/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Ream-Litigation-7-1.webp",
+            "datePublished": "2024-12-04T18:46:34+00:00",
+            "dateModified": "2024-12-09T03:56:18+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/ream-litigation/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/ream-litigation/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/ream-litigation/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/12/Ream-Litigation-7-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Ream-Litigation-7-1.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/ream-litigation/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Ream Litigation"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/skyhook-structural-engineering/": {
+    "title": "Skyhook Structural Engineering - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Skyhook Structural Engineering - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/skyhook-structural-engineering/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-07T19:46:35+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/12/Skyhook-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/skyhook-structural-engineering/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/skyhook-structural-engineering/",
+            "url": "https://matthewsdesign.co/work/skyhook-structural-engineering/",
+            "name": "Skyhook Structural Engineering - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/skyhook-structural-engineering/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/skyhook-structural-engineering/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Skyhook-1.webp",
+            "datePublished": "2024-12-05T18:14:49+00:00",
+            "dateModified": "2024-12-07T19:46:35+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/skyhook-structural-engineering/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/skyhook-structural-engineering/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/skyhook-structural-engineering/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/12/Skyhook-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Skyhook-1.webp",
+            "width": 3840,
+            "height": 2560,
+            "caption": "Laptop sitting on a concrete stand displaying the Skyhook Structural Engineering website design"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/skyhook-structural-engineering/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Skyhook Structural Engineering"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/socal-autostyle/": {
+    "title": "SoCal Autostyle - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "SoCal Autostyle - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/socal-autostyle/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-07T05:02:55+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/12/SoCal-Autostyle-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/socal-autostyle/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/socal-autostyle/",
+            "url": "https://matthewsdesign.co/work/socal-autostyle/",
+            "name": "SoCal Autostyle - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/socal-autostyle/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/socal-autostyle/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/SoCal-Autostyle-1.webp",
+            "datePublished": "2024-11-30T20:17:34+00:00",
+            "dateModified": "2024-12-07T05:02:55+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/socal-autostyle/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/socal-autostyle/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/socal-autostyle/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/12/SoCal-Autostyle-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/SoCal-Autostyle-1.webp",
+            "width": 3840,
+            "height": 2560,
+            "caption": "Web design mockup of the SoCal Autostyle homepage. Features a rugged photo of a Ford truck tearing through the desert sand."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/socal-autostyle/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "SoCal Autostyle"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/stayfi/": {
+    "title": "StayFi - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "StayFi - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/stayfi/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-07T05:05:39+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/11/StayFi-1-2.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/stayfi/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/stayfi/",
+            "url": "https://matthewsdesign.co/work/stayfi/",
+            "name": "StayFi - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/stayfi/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/stayfi/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/StayFi-1-2.webp",
+            "datePublished": "2024-11-30T20:18:26+00:00",
+            "dateModified": "2024-12-07T05:05:39+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/stayfi/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/stayfi/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/stayfi/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/11/StayFi-1-2.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/11/StayFi-1-2.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/stayfi/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "StayFi"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/tbl-home-security-automation/": {
+    "title": "TBL Home Security & Automation - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "TBL Home Security & Automation - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/tbl-home-security-automation/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2026/08/TBL-Home-Security-Automation-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "2880"
+      },
+      {
+        "property": "og:image:height",
+        "content": "1920"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/tbl-home-security-automation/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/tbl-home-security-automation/",
+            "url": "https://matthewsdesign.co/work/tbl-home-security-automation/",
+            "name": "TBL Home Security & Automation - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/tbl-home-security-automation/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/tbl-home-security-automation/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2026/08/TBL-Home-Security-Automation-1.webp",
+            "datePublished": "2026-08-27T19:31:10+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/tbl-home-security-automation/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/tbl-home-security-automation/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/tbl-home-security-automation/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2026/08/TBL-Home-Security-Automation-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2026/08/TBL-Home-Security-Automation-1.webp",
+            "width": 2880,
+            "height": 1920,
+            "caption": "TBL Home Security website showcasing top Google rankings in Flint, Michigan."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/tbl-home-security-automation/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "TBL Home Security &#038; Automation"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/trax-off-grid/": {
+    "title": "Trax Off-Grid - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Trax Off-Grid - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/trax-off-grid/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-08T23:45:24+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/12/Trax-6-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/trax-off-grid/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/trax-off-grid/",
+            "url": "https://matthewsdesign.co/work/trax-off-grid/",
+            "name": "Trax Off-Grid - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/trax-off-grid/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/trax-off-grid/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Trax-6-1.webp",
+            "datePublished": "2024-12-05T18:37:58+00:00",
+            "dateModified": "2024-12-08T23:45:24+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/trax-off-grid/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/trax-off-grid/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/trax-off-grid/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/12/Trax-6-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Trax-6-1.webp",
+            "width": 3840,
+            "height": 2560,
+            "caption": "3 screen views of the Trax Off-Grid website design"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/trax-off-grid/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Trax Off-Grid"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "/work/venture-first/": {
+    "title": "Venture First - Matthews Design",
+    "meta": [
+      {
+        "charset": "UTF-8"
+      },
+      {
+        "name": "viewport",
+        "content": "width=device-width, initial-scale=1"
+      },
+      {
+        "name": "robots",
+        "content": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      {
+        "property": "og:locale",
+        "content": "en_US"
+      },
+      {
+        "property": "og:type",
+        "content": "article"
+      },
+      {
+        "property": "og:title",
+        "content": "Venture First - Matthews Design"
+      },
+      {
+        "property": "og:url",
+        "content": "https://matthewsdesign.co/work/venture-first/"
+      },
+      {
+        "property": "og:site_name",
+        "content": "Matthews Design"
+      },
+      {
+        "property": "article:publisher",
+        "content": "https://www.facebook.com/MatthewsDesignCompany/"
+      },
+      {
+        "property": "article:modified_time",
+        "content": "2024-12-07T19:18:21+00:00"
+      },
+      {
+        "property": "og:image",
+        "content": "https://matthewsdesign.co/wp-content/uploads/2024/12/Venture-First-1-1-1-1.webp"
+      },
+      {
+        "property": "og:image:width",
+        "content": "3840"
+      },
+      {
+        "property": "og:image:height",
+        "content": "2560"
+      },
+      {
+        "property": "og:image:type",
+        "content": "image/webp"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      },
+      {
+        "name": "twitter:label1",
+        "content": "Est. reading time"
+      },
+      {
+        "name": "twitter:data1",
+        "content": "1 minute"
+      }
+    ],
+    "links": [
+      {
+        "rel": [
+          "canonical"
+        ],
+        "href": "https://matthewsdesign.co/work/venture-first/"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-150x150.png",
+        "sizes": "32x32"
+      },
+      {
+        "rel": [
+          "icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png",
+        "sizes": "192x192"
+      },
+      {
+        "rel": [
+          "apple-touch-icon"
+        ],
+        "href": "https://matthewsdesign.co/wp-content/uploads/2022/07/Matthews-Design-Favicon-300x300.png"
+      }
+    ],
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://matthewsdesign.co/work/venture-first/",
+            "url": "https://matthewsdesign.co/work/venture-first/",
+            "name": "Venture First - Matthews Design",
+            "isPartOf": {
+              "@id": "https://matthewsdesign.co/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://matthewsdesign.co/work/venture-first/#primaryimage"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/work/venture-first/#primaryimage"
+            },
+            "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Venture-First-1-1-1-1.webp",
+            "datePublished": "2024-12-05T16:34:20+00:00",
+            "dateModified": "2024-12-07T19:18:21+00:00",
+            "breadcrumb": {
+              "@id": "https://matthewsdesign.co/work/venture-first/#breadcrumb"
+            },
+            "inLanguage": "en-US",
+            "potentialAction": [
+              {
+                "@type": "ReadAction",
+                "target": [
+                  "https://matthewsdesign.co/work/venture-first/"
+                ]
+              }
+            ]
+          },
+          {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://matthewsdesign.co/work/venture-first/#primaryimage",
+            "url": "https://matthewsdesign.co/wp-content/uploads/2024/12/Venture-First-1-1-1-1.webp",
+            "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/Venture-First-1-1-1-1.webp",
+            "width": 3840,
+            "height": 2560
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://matthewsdesign.co/work/venture-first/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://matthewsdesign.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Work",
+                "item": "https://matthewsdesign.co/work/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Venture First"
+              }
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matthewsdesign.co/#website",
+            "url": "https://matthewsdesign.co/",
+            "name": "Matthews Design",
+            "description": "",
+            "publisher": {
+              "@id": "https://matthewsdesign.co/#organization"
+            },
+            "potentialAction": [
+              {
+                "@type": "SearchAction",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
+                },
+                "query-input": {
+                  "@type": "PropertyValueSpecification",
+                  "valueRequired": true,
+                  "valueName": "search_term_string"
+                }
+              }
+            ],
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://matthewsdesign.co/#organization",
+            "name": "Matthews Design",
+            "url": "https://matthewsdesign.co/",
+            "logo": {
+              "@type": "ImageObject",
+              "inLanguage": "en-US",
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/",
+              "url": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "contentUrl": "https://matthewsdesign.co/wp-content/uploads/2024/07/Matthews-Design-Logo.svg",
+              "width": 200,
+              "height": 62,
+              "caption": "Matthews Design"
+            },
+            "image": {
+              "@id": "https://matthewsdesign.co/#/schema/logo/image/"
+            },
+            "sameAs": [
+              "https://www.facebook.com/MatthewsDesignCompany/"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

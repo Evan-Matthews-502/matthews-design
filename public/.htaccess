@@ -1,0 +1,19 @@
+# WordPress Redirection rules for the Apache origin
+RewriteEngine On
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^website\-design\-portfolio/?$ https://matthewsdesign.co/work/ [R=301,L,NC,NE]
+RewriteRule ^portfolio/.*$ https://matthewsdesign.co/work/ [R=301,L,NC,QSD]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^zoom/?$ https://us02web.zoom.us/j/8124052194?pwd=QU5FU0lWZFloWjVJam14N1RUZGdhUT09 [R=301,L,NC,NE]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^website\-design\-louisville/?$ https://matthewsdesign.co/ [R=301,L,NC,NE]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^website\-estimate\-louisville\-ky/?$ https://matthewsdesign.co/contact/ [R=301,L,NC,NE]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^reviews/?$ https://matthewsdesign.co/ [R=301,L,NC,NE]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^w9/?$ https://matthewsdesign.co/wp-content/uploads/2026/01/W-9_Matthews_Design.pdf [R=301,L,NC,NE]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^executive\-assistant/?$ https://matthewsdesign.co/ [R=301,L,NC,NE]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^employment\-thank\-you/?$ https://matthewsdesign.co/ [R=301,L,NC,NE]

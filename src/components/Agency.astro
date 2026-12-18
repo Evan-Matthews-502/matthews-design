@@ -1,0 +1,109 @@
+---
+import data from "../data/home.json";
+import BookingLink from "./BookingLink.astro";
+---
+
+<section class="agency_wrap">
+  <div class="photo">
+    <img {...data.aboutImages[0]} loading="lazy" />
+    <a
+      class="verification"
+      href="https://www.designrush.com/agency/profile/matthews-design"
+      target="_blank"
+      rel="nofollow noopener"
+    >
+      <img
+        {...data.aboutImages[1]}
+        alt="Matthews Design verified agency profile on DesignRush"
+        loading="lazy"
+      />
+    </a>
+  </div>
+  <div class="copy">
+    <h2>
+      <span class="accent-text">Meet Matthews Design:</span> Louisville's #1 for
+      Website Design &amp; Development
+    </h2>
+    <div set:html={data.about} />
+    <BookingLink />
+  </div>
+</section>
+<style>
+  @layer components {
+    .agency_wrap {
+      width: min(calc(100% - 5rem), var(--max-width-main));
+      margin: var(--section-space-medium) auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: 3.75rem;
+    }
+    .photo > img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.13;
+      object-fit: cover;
+      border-radius: var(--radius-card);
+    }
+    .verification {
+      display: block;
+      width: min(12.75rem, 100%);
+      margin-top: 1.25rem;
+    }
+    .verification img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: brightness(161%) saturate(0%);
+    }
+    .copy {
+      display: grid;
+      justify-items: start;
+      gap: 1.25rem;
+    }
+    .copy h2 {
+      font: 700 3rem/1 var(--primary-family);
+      letter-spacing: -0.01em;
+      text-wrap: wrap;
+      text-box: normal;
+    }
+    .copy :global(p) {
+      margin: 0;
+      color: var(--dark-700);
+      font: 500 1.1rem/1.6 var(--text-main-font-family);
+      text-wrap: wrap;
+      text-box: normal;
+    }
+    .copy :global(p + p) {
+      margin-top: 0.9rem;
+    }
+    @media (min-width: 64.001rem) {
+      .agency_wrap {row-gap:0}
+      .photo {display:contents}
+      .photo > img {grid-area:1 / 1}
+      .copy {grid-area:1 / 2}
+      .verification {grid-area:2 / 1}
+    }
+    @media (max-width: 64rem) {
+      .agency_wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 47.99rem) {
+      .agency_wrap {
+        width: calc(100% - 2.5rem);
+        gap: 1.25rem;
+      }
+      .verification {
+        max-width: 50%;
+      }
+      .copy h2 {
+        font-size: 2rem;
+        line-height: 1.1;
+      }
+      .copy :global(p) {
+        font-size: 1.05rem;
+      }
+    }
+  }
+</style>

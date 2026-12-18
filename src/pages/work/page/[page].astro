@@ -1,0 +1,7 @@
+---
+import WorkArchive from "@/components/WorkArchive.astro";
+export function getStaticPaths() {
+  return (["2", "3"] as const).map(page => ({ params: { page }, props: { page } }));
+}
+---
+<WorkArchive path={`/work/page/${Astro.props.page}/`} />

@@ -1,0 +1,135 @@
+:root {
+  --link-transition: 300ms ease;
+  --light-100: #fff;
+  --light-200: #f2f0f0;
+  --light-300: #e3dfe0;
+  --dark-700: #64585b;
+  --dark-800: #3c3235;
+  --dark-900: #30282a;
+  --brand-500: #b71633;
+  --brand-text: var(--light-100);
+  --brand-highlight: #cb3752;
+  --brand-shadow: #850018;
+  --brand-gradient: linear-gradient(
+    110deg,
+    var(--brand-highlight),
+    var(--brand-shadow)
+  );
+  --rating-gold: #d4a64a;
+  --primary-family: Aeonik, sans-serif;
+  --text-main-font-family: Satoshi, sans-serif;
+  --text-main-font-weight: 500;
+  --text-main-min: 16;
+  --text-main-max: 17;
+  --text-main-line-height: 1.7;
+  --display-mobile: 2.5rem;
+  --display-letter-spacing: -0.02em;
+  --display-min: 40;
+  --display-max: 69;
+  --display-font-weight: 700;
+  --h2-min: 32;
+  --h2-max: 48;
+  --h3-min: 22;
+  --h3-max: 27;
+  --h2-font-weight: 700;
+  --h3-font-weight: 700;
+  --site-margin-max: 40;
+  --site-gutter-max: 24;
+  --max-width-main: 77.5rem;
+  --section-space-medium-min: 48;
+  --section-space-medium-max: 80;
+  --radius-small: 0.375rem;
+  --radius-card: 0.75rem;
+  --card-shadow: 0 0.35rem 1.4rem rgb(48 40 42 / 7%);
+  --radius-main: 1.25rem;
+  --nav-height: 5.125rem;
+  --reveal-duration: 1250ms;
+  --slide-duration: 500ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html {
+  scroll-padding-top: var(--nav-height);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  @keyframes homepage-enter {
+    from {
+      opacity: 0;
+      transform: translate3d(var(--enter-x, 0px), var(--enter-y, 20px), 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  [data-entrance="waiting"] { opacity: 0; }
+  [data-entrance="playing"] {
+    animation: homepage-enter var(--reveal-duration)
+      cubic-bezier(.25, .46, .45, .94) var(--enter-delay, 0ms) backwards;
+  }
+  [data-reveal="left"] { --enter-x: -20px; --enter-y: 0px; }
+  .hero_wrap .reviews { --enter-x: -20px; --enter-y: 0px; }
+  .hero_wrap .text-style-display { --enter-delay: 200ms; }
+  .hero_wrap h1 { --enter-delay: 300ms; }
+  :is(.hero_wrap, .agency_wrap) .booking_wrap { --enter-delay: 400ms; }
+  .hero_wrap md-carousel { --enter-delay: 600ms; }
+}
+
+.accent-text,
+header nav a span,
+.project-title,
+blockquote em {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--brand-highlight),
+    var(--brand-shadow),
+    var(--brand-highlight) 50%
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.accent-text,
+header nav a:is(:hover, :focus-visible) span {
+  background-size: 200% 10%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .accent-text,
+  header nav a:is(:hover, :focus-visible) span {
+    animation: shimmer 3.5s infinite linear;
+  }
+}
+a[href] { transition: color var(--link-transition); }
+
+header nav a span, .project-title {
+  background-size: 200% 10%;
+  -webkit-text-fill-color: currentColor;
+  transition: -webkit-text-fill-color var(--link-transition);
+}
+header nav a:is(:hover, :focus-visible) span,
+a:is(:hover, :focus-visible) .project-title {
+  -webkit-text-fill-color: transparent;
+}
+@media (prefers-reduced-motion:no-preference) {
+  a:is(:hover, :focus-visible) .project-title { animation: shimmer 3.5s infinite linear; }
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 200%;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+header nav a[aria-current="page"] { color: var(--brand-500); }

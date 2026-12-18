@@ -1,0 +1,27 @@
+<section class="confirmation">
+  <slot name="title" />
+  <slot />
+</section>
+<style>
+  @layer components {
+    .confirmation {
+      display: grid; justify-items: center; gap: 20px; padding: 80px 20px 100px;
+      text-align: center; background: linear-gradient(white, var(--light-200));
+    }
+    .confirmation :global(h1) { font: 800 clamp(2.5rem, 5vw, 4.3rem)/1 var(--primary-family); text-box: normal; max-width: 465px; }
+    .confirmation :global(p) { max-width: 648px; color: var(--dark-700); font-size: 1.25rem; line-height: 1.5; text-box: normal; }
+    .confirmation :global(img) { border-radius: 50%; width: 90px; height: 90px; margin: 0 auto 12px; }
+    .confirmation:has(:global(figure)) { padding-bottom: 80px; background: linear-gradient(white, var(--light-200) 14%); }
+    .confirmation:has(:global(figure)) :global(h1) { max-width: 830px; }
+    .confirmation:has(:global(figure)) :global(p) { max-width: 517px; }
+    .confirmation :global(figcaption) { font-size: .9rem; color: var(--dark-700); line-height: 1.7; }
+    .confirmation :global(figcaption strong) { font-size: 1.1rem; font-weight: 500; color: var(--dark-900); }
+    @media (max-width: 767px) {
+      .confirmation { padding-block: 40px 60px; }
+      .confirmation:has(:global(figure)) { padding-bottom: 40px; }
+      .confirmation :global(h1) { max-width: 264px; }
+      .confirmation:has(:global(figure)) :global(h1) { max-width: 233px; }
+      .confirmation :global(p) { font-size: 1.1rem; }
+    }
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+import Site from "@/layouts/Site.astro";
+import seo from "@/data/pages-seo.json";
+import LegalPage from "@/components/LegalPage.astro";
+import PolicyEmbed from "@/components/PolicyEmbed.astro";
+---
+
+<Site seo={seo["/terms-of-service/"]}>
+  <LegalPage title="Terms of Service"><PolicyEmbed policyKey="Vm1OWmNFTmhUMlIzY0VjelUyYzlQUT09" /></LegalPage>
+</Site>

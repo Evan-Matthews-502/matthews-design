@@ -1,0 +1,133 @@
+---
+import EntranceReveal from "@/components/EntranceReveal.astro";
+import Site from "@/layouts/Site.astro";
+import "@/styles/primary-button.css";
+import sendIcon from "@/assets/send-message.svg?raw";
+import seo from "@/data/pages-seo.json";
+const fields = [
+  ["first", "First Name", "text", "given-name"],
+  ["last", "Last Name", "text", "family-name"],
+  ["email", "Email", "email", "email"],
+  ["phone", "Phone", "tel", "tel"],
+  ["subject", "Subject", "text", "off"],
+] as const;
+---
+<Site seo={seo["/contact/"]}>
+  <section class="contact-page">
+    <div data-reveal>
+      <h1>Contact Us</h1>
+      <p>For website project inquiries, please <a href="/book/">book a call here</a>. For general questions about our services, use the form below.</p>
+      <form method="post" action="/api/contact" aria-label="Contact Form">
+        {fields.map(([key, label, type, autocomplete]) => (
+          <label class:list={{ wide: key === "subject" }}>
+            {label} <span aria-hidden="true">*</span>
+            <input type={type} name={key} autocomplete={autocomplete} required />
+          </label>
+        ))}
+        <label class="wide">Message <span aria-hidden="true">*</span>
+          <textarea name="message" maxlength="8000" rows="4" required></textarea>
+        </label>
+        <button class="primary-button primary-button-shadow" type="submit">Send Message <span class="send-icon" aria-hidden="true" set:html={sendIcon} /></button>
+        <p role="status" class="status wide"></p>
+      </form>
+    </div>
+    <aside>
+      <h2 data-reveal style="--enter-delay: 200ms">Our Information</h2>
+      <hr data-reveal style="--enter-delay: 300ms" />
+      <dl data-reveal style="--enter-delay: 400ms">
+        <dt>Phone</dt><dd><a href="tel:+15025418338">(502) 541-8338</a></dd>
+        <dt>Email</dt><dd><a href="mailto:evan@matthewsdesign.co">evan@matthewsdesign.co</a></dd>
+        <dt>Address</dt><dd><a href="https://maps.app.goo.gl/ua9ZMW3mXP77ziFG9">1415 Bardstown Rd Ste 18<br />Louisville, KY 40204</a></dd>
+      </dl>
+      <p>Mon - Fri: 9:00 - 6:00*<br />Saturday: 9:00 - 3:00**<br />Closed Sunday</p>
+      <small>*Appointment only<br />**Open for sales only</small>
+    </aside>
+  </section>
+  <iframe class="map" title="Matthews Design office in Louisville" loading="lazy" src="https://maps.google.com/maps?q=Matthews%20Design%201415%20Bardstown%20Rd&amp;t=m&amp;z=13&amp;output=embed&amp;iwloc=near"></iframe>
+  <EntranceReveal />
+</Site>
+<script>
+  const form = document.querySelector<HTMLFormElement>(".contact-page form")!;
+  const button = form.querySelector("button")!;
+  const status = form.querySelector<HTMLElement>(".status")!;
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    status.textContent = "Sending your message…";
+    try {
+      const response = await fetch(form.getAttribute("action")!, {
+        method: "POST",
+        body: new URLSearchParams(Array.from(new FormData(form), ([key, value]) => [key, String(value)])),
+        headers: { Accept: "application/json" },
+      });
+      const result = await response.json();
+      if (response.ok && result.success === true) {
+        window.location.assign("/thank-you/");
+        return;
+      }
+      status.textContent = result.error || "Your message could not be sent. Please check your details or email evan@matthewsdesign.co.";
+    } catch {
+      status.textContent = "We couldn’t confirm delivery. Please email evan@matthewsdesign.co.";
+    }
+    button.disabled = false;
+  });
+</script>
+<style>
+  @layer components {
+    .contact-page {
+      max-width: var(--max-width-main); width: calc(100% - 80px); margin: auto;
+      padding: 40px 0 80px; display: grid; grid-template-columns: 1.47fr 1fr; align-items: end; gap: clamp(32px, 7vw, 100px);
+    }
+    h1 { font: 800 clamp(2.5rem, 5vw, 4.3rem)/1 var(--primary-family); margin-bottom: 10px; }
+    .contact-page :is(h1,h2,p) { text-box: normal; }
+    .contact-page > div > p { max-width: 465px; font-size: 1.1rem; line-height: 1.6; }
+    form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 24px; margin-top: 20px; }
+    .wide { grid-column: 1/-1; }
+    label { font-size: 1.1rem; line-height: 1.6; font-weight: 500; }
+    label span { color: var(--brand-500); }
+    input:not([type=hidden]), textarea {
+      display: block; width: 100%; margin-top: 2px; padding: 10px 12px; font: 500 1rem/1.7 Satoshi, sans-serif;
+      border: 0; border-radius: var(--radius-small); background: var(--light-200);
+    }
+    textarea { resize: vertical; }
+    button { grid-column: 1/-1; width: 100%; min-height: 54px; text-align: center; font: 700 1.1rem/1 var(--primary-family); color: white; padding: 13px 24px; border-radius: var(--radius-small); font-weight: 700; cursor: pointer; }
+    button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+    .send-icon { display: flex; margin-bottom: -3px; }
+    .send-icon :global(svg) { width: 1.3rem; height: 1.3rem; fill: currentColor; }
+    .contact-page > div > p a { color: var(--brand-500); text-decoration: underline; }
+    .contact-page > div > p a:is(:hover, :focus-visible) { color: var(--dark-900); }
+    button:disabled { opacity: .65; }
+    .status:empty { display: none; }
+    aside { font: 500 1.1rem/1.6 Satoshi, sans-serif; padding: 60px 48px; border-radius: var(--radius-main); background: linear-gradient(165deg,var(--dark-900),var(--dark-700)); color: white; }
+    aside h2 { color: inherit; font-size: 2rem; }
+    hr { border: 0; border-top: 1px solid #ffffff59; margin: 24px 0; }
+    dl { margin: 0; }
+    dt { position: relative; font-weight: 700; color: #c7bec0; }
+    dt::before, aside > p::before {
+      content: ""; position: absolute; left: 0; top: 6px; width: 18px; height: 18px;
+      background: currentColor; mask: var(--icon) center/contain no-repeat;
+    }
+    dt, dd, aside > p, aside small { padding-left: 28px; }
+    dt:nth-of-type(1) { --icon: url("/icons/phone-alt.svg"); }
+    dt:nth-of-type(2) { --icon: url("/icons/envelope.svg"); }
+    dt:nth-of-type(3) { --icon: url("/icons/map-marker-alt.svg"); }
+    aside > p { position: relative; --icon: url("/icons/clock.svg"); }
+    aside a { text-decoration: none; }
+    aside dt::before, aside > p::before { color: #c7bec0; transition: color var(--link-transition); }
+    dt:has(+ dd a:is(:hover, :focus-visible))::before { color: white; }
+    dd { margin: 0 0 14px; }
+    aside small { display: block; margin-top: 6px; color: #c7bec0; font: italic 13px/1.5 Satoshi, sans-serif; }
+    aside a { color: inherit; }
+    .map { width: 100%; height: 400px; border: 0; display: block; }
+    @media (max-width: 1024px) { .contact-page { grid-template-columns: 1fr; } }
+    @media (max-width: 767px) {
+      .contact-page { grid-template-columns: 1fr; width: calc(100% - 40px); padding-block: 24px 60px; }
+      aside { padding: 30px; font-size: 1.05rem; }
+      aside h2 { font-size: 1.5rem; }
+      label, .contact-page > div > p { font-size: 1.05rem; }
+      form { grid-template-columns: 1fr; }
+      .map { height: 280px; }
+    }
+  }
+</style>
