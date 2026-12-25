@@ -1,54 +1,66 @@
 ---
-import Section from "./Section.astro";
-import data from "../data/home.json";
+import TitleLine from "./TitleLine.astro";
+import { Image } from "astro:assets";
+import data from "@/data/home.json";
+import planning from "@/assets/steps/step-1-planning.png";
+import design from "@/assets/steps/step-2-design.png";
+import development from "@/assets/steps/step-3-development.png";
+import launch from "@/assets/steps/step-4-launch.png";
+const art = [planning, design, development, launch];
 ---
 
-<Section align="center" gap="5" aria-labelledby="process-heading">
-  <div slot="background" class="surface"></div>
-  <h2 id="process-heading">
-    We know the formula that{" "}
-    <span class="accent-text">makes websites work</span>
+<section class="page-band" id="capabilities" aria-labelledby="process-heading">
+  <h2 id="process-heading" data-reveal>
+    <TitleLine>We know the formula</TitleLine>{" "}
+    <TitleLine accent>that makes websites&nbsp;work</TitleLine>
   </h2>
-  <p class="intro">{data.intro}</p>
+  <p data-reveal="copy">{data.intro}</p>
   <div class="steps">
     {data.steps.map((step, i) => (
       <article>
-        <small>Step {i + 1}</small>
+        <small class="eyebrow" data-reveal><TitleLine>Step {i + 1}</TitleLine></small>
         <h3>{step.title}</h3>
-        <div
-          class="motion"
-          aria-hidden="true"
-          data-path={step.motion}
-          data-speed={step.speed}
-          data-loop={step.loop ? "yes" : "no"}
-        ></div>
-        <p>{step.copy}</p>
+        <div class="artwork" aria-hidden="true">
+          <div
+            class="motion"
+            data-path={step.motion}
+            data-speed={step.speed}
+            data-loop={step.loop ? "yes" : "no"}
+          ></div>
+          <Image
+            src={art[i]}
+            alt=""
+            widths={[480, 768, 1200]}
+            sizes="(max-width:900px) 91vw,45vw"
+          />
+        </div>
+        <p data-reveal="copy">{step.copy}</p>
         <strong>
-          <img src="/icons/timeline.svg" width="21" height="16" alt="" />
+          <img src="/icons/clock.svg" width="20" height="20" alt="" />
           {step.timeline}
         </strong>
       </article>
     ))}
   </div>
-</Section>
+</section>
 <script>
   import type { AnimationItem } from "lottie-web";
   const reduced = matchMedia("(prefers-reduced-motion:reduce)");
+  const replayDelay = 4000;
+  const threshold = 0.33;
   function attachAnimation(el: HTMLElement) {
     let player: AnimationItem | undefined;
     let visible = false,
       ready = false,
       finished = false;
+    let replayTimer: number | undefined;
     let direction: 1 | -1 = 1;
     const reverseLoop = el.dataset.loop === "yes";
     function sync() {
+      if (visible && !player && !reduced.matches) void load();
       if (!player || !ready) return;
-      if (reduced.matches) {
-        player.goToAndStop(player.totalFrames - 1, true);
-        finished = true;
-        return;
-      }
-      if (!visible) {
+      if (reduced.matches || !visible || document.hidden) {
+        window.clearTimeout(replayTimer);
         player.pause();
         return;
       }
@@ -61,20 +73,22 @@ import data from "../data/home.json";
     }
     const playback = new IntersectionObserver(
       ([entry]) => {
-        visible = entry.isIntersecting;
+        visible = entry.isIntersecting && entry.intersectionRatio >= threshold;
         sync();
       },
-      { rootMargin: "0% 0% -33%" },
+      { threshold },
     );
     playback.observe(el);
-    const load = new IntersectionObserver(async ([entry]) => {
-      if (!entry.isIntersecting) return;
-      load.disconnect();
+    let loading = false;
+    async function load() {
+      if (loading || reduced.matches) return;
+      loading = true;
       const { default: lottie } =
         await import("lottie-web/build/player/lottie_light.min.js");
       player = lottie.loadAnimation({
         container: el,
         renderer: "svg",
+        rendererSettings: { preserveAspectRatio: "xMidYMid slice" },
         loop: false,
         autoplay: false,
         path: el.dataset.path,
@@ -82,131 +96,147 @@ import data from "../data/home.json";
       player.setSpeed(Number(el.dataset.speed));
       player.addEventListener("DOMLoaded", () => {
         ready = true;
+        el.classList.add("ready");
         sync();
       });
       player.addEventListener("complete", () => {
         if (!reverseLoop) {
           finished = true;
+          replayTimer = window.setTimeout(sync, replayDelay);
           return;
         }
         direction = direction === 1 ? -1 : 1;
         player!.setDirection(direction);
-        if (visible && !reduced.matches) player!.play();
+        sync();
       });
-    });
-    load.observe(el);
+    }
+    document.addEventListener("visibilitychange", sync);
     reduced.addEventListener("change", sync);
   }
   document.querySelectorAll<HTMLElement>(".motion").forEach(attachAnimation);
 </script>
 <style>
   @layer components {
-    .surface {
+    section {
       background: var(--light-200);
-    }
-    h2,
-    .intro {
-      max-width: 38rem;
+      @media (min-width: 768px) {
+        padding-block: 80px;
+      }
       text-align: center;
     }
-    .intro {
-      font-size: 1.1rem;
-      color: var(--dark-700);
-      text-wrap: wrap;
+    section > p {
+      max-width: 780px;
+      margin: 22px auto 64px;
+      text-wrap: balance;
     }
     .steps {
-      width: min(calc(100vw - 5rem), var(--max-width-main));
-      align-self: center;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2.5rem;
-      margin-top: var(--space-4);
+      gap: 72px var(--site-gutter);
     }
     article {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.25rem;
-      padding: 2.5rem;
-      text-align: center;
-      background: var(--light-100);
-      border-radius: var(--radius-card);
-      box-shadow: var(--card-shadow);
     }
     small {
-      font: 800 1rem/1 var(--primary-family);
+      display: block;
+      font-size: 1.125rem;
+      line-height: 24px;
       color: var(--brand-500);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: -0.75rem;
+    }
+    @media (width > 900px) {
+      article:nth-child(even) small {
+        --start: 120ms;
+      }
     }
     h3 {
-      font: 700 2rem/1 var(--primary-family);
-      letter-spacing: normal;
-      color: var(--dark-900);
-      text-box: normal;
+      font-size: clamp(34px, 2.8vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 13px 0 29px;
+    }
+    .artwork {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 13/9;
+      border-radius: var(--radius-main);
+      background: #ffffffab;
+    }
+    .motion,
+    .artwork img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
     }
     .motion {
-      width: min(100%, 28.75rem);
-      aspect-ratio: 23/16;
-      overflow: hidden;
-      border-radius: var(--radius-card);
-      background: var(--light-200);
+      visibility: hidden;
     }
-    .motion :global(svg) {
-      display: block;
+    .artwork img {
+      object-fit: cover;
+    }
+    /* Match the original Lottie SVG paints without changing the archived JSON. */
+    .motion :global(stop[stop-color="rgb(204,56,82)"]),
+    .motion :global(stop[stop-color="rgb(133,0,23)"]) {
+      stop-color: var(--brand-500);
+    }
+    .motion :global(stop[stop-color="rgb(229,229,229)"]) {
+      stop-color: var(--light-200);
+    }
+    .motion :global([fill="rgb(198,191,191)"]) {
+      fill: var(--light-300);
+    }
+    .motion :global([fill="rgb(48,40,40)"]) {
+      fill: var(--dark-800);
+    }
+    .motion :global([fill="rgb(137,130,130)"]) {
+      fill: #897f75;
+    }
+    .motion :global([fill="rgb(234,234,234)"]),
+    .motion :global([fill="rgb(242,239,239)"]) {
+      fill: var(--light-200);
+    }
+    .motion :global([fill="rgb(249,249,249)"]) {
+      fill: #faf8f7;
+    }
+    .motion :global([stroke="rgb(198,189,192)"]) {
+      stroke: var(--light-300);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .motion.ready {
+        visibility: visible;
+      }
+      .motion.ready + img {
+        visibility: hidden;
+      }
     }
     article p {
-      width: 100%;
-      font: 500 1rem/1.7 var(--text-main-font-family);
-      color: var(--dark-700);
+      margin: 24px 0 20px;
+      max-width: 450px;
+      font-size: 1.125rem;
+      line-height: 28px;
       text-wrap: balance;
-      text-box: normal;
     }
-    article strong {
-      display: inline-flex;
+    strong {
+      margin-top: auto;
+      display: flex;
       align-items: center;
-      gap: 0.3125rem;
-      padding: 0.25rem 0.75rem 0.25rem 0.5rem;
-      background: var(--light-200);
-      border-radius: 0.25rem;
-      font: 500 1rem/1.7 var(--text-main-font-family);
-      color: var(--dark-900);
+      gap: 10px;
+      background: rgb(196 188 179 / 25%);
+      border-radius: var(--radius-small);
+      padding: 9px 16px;
+      font: 500 1rem/24px var(--mono-family);
+      letter-spacing: -0.02em;
     }
-    article strong img {
-      width: 1.75rem;
-      margin-inline: 0.21875rem;
-      height: auto;
+    strong img {
+      width: 20px;
+      filter: brightness(0);
     }
-    @media (max-width: 64rem) {
+    @media (max-width: 900px) {
       .steps {
         grid-template-columns: 1fr;
-      }
-      article {
-        padding: 1.875rem;
-      }
-    }
-    @media (max-width: 47.99rem) {
-      h2 {
-        max-width: 17.8125rem;
-        font-size: 2rem;
-        letter-spacing: -.01em;
-        line-height: 1.1;
-        text-wrap: wrap;
-      }
-      .intro {
-        max-width: 19.1875rem;
-        font-size: 1.05rem;
-      }
-      .steps {
-        width: calc(100vw - 2.5rem);
-      }
-      small {
-        font-size: 0.875rem;
-        margin-bottom: -0.875rem;
-      }
-      h3 {
-        font-size: 1.5rem;
       }
     }
   }

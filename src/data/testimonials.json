@@ -37,7 +37,7 @@
             "slug": "new-horizons-foot-ankle-associates",
             "company": "New Horizons Foot & Ankle Associates",
             "name": "Dr. Chirag Patel",
-            "html": "\n<p class=\"wp-block-paragraph\">Where do we even start? <em>I have never experienced the level of involvement and personalization as I did with Evan and his team</em>. They did an exceptional job with our new website, giving it the level of care as if it were their own business. Communication throughout, with transparency and openness to pivot and adapt when needed. We could not be happier with the final product and we look forward to a continued partnership with them to manage our web presence. Thank you Evan, Avery, and Jonathan for all of your hard work and dedication.</p>\n",
+            "html": "\n<p class=\"wp-block-paragraph\">Where do we even start? <em>I have never experienced the level of involvement and personalization as I did with Evan and his team</em>. They did an exceptional job with our new website, giving it the level of care as if it were their own business. Communication throughout, with transparency and openness to pivot and adapt when needed. We could not be happier with the final product and we look forward to a continued partnership with them to manage our web presence. Thank you Evan, Avery, and Jonathan for all of your hard work&nbsp;and&nbsp;dedication.</p>\n",
             "tags": [
                 "featured"
             ],
@@ -85,7 +85,7 @@
             "slug": "hayley-krahwinkel-ntp",
             "company": "Hayley Krahwinkel, NTP",
             "name": "Hayley Krahwinkel",
-            "html": "\n<p class=\"wp-block-paragraph\">Evan built a website for my business and the entire experience was wonderful. He is careful to listen to what you want, how you want to show off your business, who you want to care for and he just makes it happen. I had an idea of what I wanted with regards to the design, but it was like puzzle pieces all floating around in my head. <em>Evan was able to connect together all the pieces and build an amazing website that went beyond anything I could have envisioned for myself</em>. His work is professional and beautiful and his support through the entire process was above and beyond.</p>\n",
+            "html": "\n<p class=\"wp-block-paragraph\">Evan built a website for my business and the entire experience was wonderful. He is careful to listen to what you want, how you want to show off your business, who you want to care for and he just makes it happen. I had an idea of what I wanted with regards to the design, but it was like puzzle pieces all floating around in my head. <em>Evan was able to connect together all the pieces and build an amazing website that went beyond anything I could have envisioned for myself</em>. His work is professional and beautiful and his support through the entire process was above&nbsp;and&nbsp;beyond.</p>\n",
             "tags": [
                 "featured"
             ],
@@ -211,7 +211,7 @@
             "slug": "bourbon-country-concierge",
             "company": "Bourbon Country Concierge",
             "name": "Chris Ratterman",
-            "html": "\n<p class=\"wp-block-paragraph\">You all truly did amazing work here. I have worked on website projects since my first day in the corporate world in 2009 and am super impressed.<strong><em> Love your process</em></strong> as well.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Look forward to continuing to work with you!</p>\n",
+            "html": "\n<p class=\"wp-block-paragraph\">You all truly did amazing work here. I have worked on website projects since my first day in the corporate world in 2009 and am super impressed.<strong><em> Love your process</em></strong> as well.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Look forward to continuing to work&nbsp;with&nbsp;you!</p>\n",
             "tags": [],
             "image": {
                 "src": "/wp-content/uploads/2024/12/Chris-Ratterman-1-300x300.webp",
@@ -273,7 +273,7 @@
             "slug": "mammoth-cave-cabin-rentals",
             "company": "Mammoth Cave Cabin Rentals",
             "name": "David Rennaker",
-            "html": "\n<p class=\"wp-block-paragraph\">There are a lot of good web design people I’m sure, however I have no idea what I’m doing when it comes to the web. I was able to get very broad strokes, concepts, ideas, and a few examples of things I had seen throughout the years. After about a half hour of talking and jotting down basic information, my website came to life in about two weeks. <em>Three months later and we are in the top 10 first list of websites on Google</em>. I could not be happier and I will never go anywhere else. Very reasonably priced compared to my research, however, <em>I am 100% positive I could not have received better service no matter what I paid</em>. It would be a mistake to go anywhere else trust me.</p>\n",
+            "html": "\n<p class=\"wp-block-paragraph\">There are a lot of good web design people I’m sure, however I have no idea what I’m doing when it comes to the web. I was able to get very broad strokes, concepts, ideas, and a few examples of things I had seen throughout the years. After about a half hour of talking and jotting down basic information, my website came to life in about two weeks. <em>Three months later and we are in the top 10 first list of websites on Google</em>. I could not be happier and I will never go anywhere else. Very reasonably priced compared to my research, however, <em>I am 100% positive I could not have received better service no matter what I paid</em>. It would be a mistake to go anywhere else&nbsp;trust&nbsp;me.</p>\n",
             "tags": [],
             "image": {
                 "src": "/wp-content/uploads/2024/12/David-Rennaker-1-300x300.webp",
@@ -287,12 +287,12 @@
             "slug": "guns-n-hoses-roofing",
             "company": "Guns N' Hoses Roofing",
             "name": "Logan Kulhanek",
-            "html": "\n<p class=\"wp-block-paragraph\">My website looks STUNNING, and most importantly, <em>brings in a steady stream of leads every month</em>. The process was fast and easy. <strong>Easily the best web designer in Louisville</strong>!</p>\n",
+            "html": "\n<p class=\"wp-block-paragraph\">My website looks STUNNING, and most importantly, <em>brings in a steady stream of leads every month</em>. The process was fast and easy. Easily the best web designer in Louisville!</p>\n",
             "tags": [],
             "image": {
-                "src": "/wp-content/uploads/2024/12/Logan-Kulhanek-1-300x300.webp",
-                "width": 300,
-                "height": 300,
+                "src": "/src/assets/testimonials/logan-kulhanek.webp",
+                "width": 1200,
+                "height": 1200,
                 "alt": "Headshot of Logan"
             }
         },
@@ -343,7 +343,7 @@
             "slug": "coast-arcade",
             "company": "Coast Arcade",
             "name": "Bella Bavin",
-            "html": "\n<p class=\"wp-block-paragraph\">We worked with Evan on our band’s website and couldn’t be happier with the result. He absolutely nailed the look, feel, and vibe we were after - fun, slick, and totally us. It’s a massive project and he handled it with so much care, creativity, and attention to detail. <em>We’ve been sending the link around to friends and family and everyone is blown away by how good it looks. The feedback has been unreal.</em></p>\n\n\n\n<p class=\"wp-block-paragraph\">Evan is incredibly talented, easy to work with, and genuinely cares about the projects he takes on. We’re so grateful for all the time and energy he poured into this build. If you’re after someone who can bring your vision to life and make it even better than you imagined - Evan’s your guy.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Massive thank you from all of us in Coast Arcade!</p>\n",
+            "html": "\n<p class=\"wp-block-paragraph\">We worked with Evan on our band’s website and couldn’t be happier with the result. He absolutely nailed the look, feel, and vibe we were after - fun, slick, and totally us. It’s a massive project and he handled it with so much care, creativity, and attention to detail. <em>We’ve been sending the link around to friends and family and everyone is blown away by how good it looks. The feedback has&nbsp;been&nbsp;unreal.</em></p>\n\n\n\n<p class=\"wp-block-paragraph\">Evan is incredibly talented, easy to work with, and genuinely cares about the projects he takes on. We’re so grateful for all the time and energy he poured into this build. If you’re after someone who can bring your vision to life and make it even better than you imagined - Evan’s&nbsp;your&nbsp;guy.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Massive thank you from all of us in Coast Arcade!</p>\n",
             "tags": [],
             "image": {
                 "src": "/wp-content/uploads/2025/06/Bella-Bavin-Coast-Arcade-1-300x300.webp",
@@ -365,6 +365,20 @@
                 "height": 300,
                 "alt": "MaryCarol Kuhn headshot"
             }
+        },
+        {
+            "id": 5339,
+            "slug": "tbl-home-security-automation",
+            "company": "TBL Home Security & Automation",
+            "name": "Tyler Storey",
+            "html": "<p>Matthews Design did an awesome job with our logo and website. We came to them with a new business and a general idea of what we wanted, and they really helped us bring everything together. <em>The logo turned out better than we could have imagined, and the website looks great, explains what we do, and is already helping people find us online.</em> Evan and his team were easy to work with, responsive, and made the whole process simple. We’re really happy with how everything turned out and would definitely recommend them.</p>",
+            "tags": [],
+            "image": {
+                "src": "/src/assets/testimonials/tyler-storey.webp",
+                "width": 1200,
+                "height": 1200,
+                "alt": "Headshot of Tyler Storey"
+            }
         }
     ],
     "projects": [
@@ -381,7 +395,7 @@
         {
             "id": 838,
             "slug": "media-venue",
-            "testimonialId": null
+            "testimonialId": 4683
         },
         {
             "id": 840,
@@ -401,7 +415,7 @@
         {
             "id": 846,
             "slug": "automotive-apprenticeship-group",
-            "testimonialId": null
+            "testimonialId": 4696
         },
         {
             "id": 848,
@@ -471,7 +485,7 @@
         {
             "id": 5317,
             "slug": "tbl-home-security-automation",
-            "testimonialId": null
+            "testimonialId": 5339
         },
         {
             "id": 5324,

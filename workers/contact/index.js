@@ -12,7 +12,8 @@ export default {
     if (url.pathname !== "/api/contact") return new Response(null, { status: 404 });
     if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST" } });
     if (request.headers.get("Origin") !== url.origin) return reply(403, "Please submit from the contact page.");
-    if (!request.headers.get("Content-Type")?.startsWith("application/x-www-form-urlencoded"))
+    const mediaType = request.headers.get("Content-Type")?.split(";", 1)[0].trim().toLowerCase();
+    if (mediaType !== "application/x-www-form-urlencoded")
       return reply(415, "Unsupported submission format.");
 
     const reader = request.body?.getReader();
@@ -40,16 +41,22 @@ export default {
     }
     if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(inquiry.email))
       return reply(422, "Please enter a valid email address.");
-    if (!/^[\d+().#*\s-]+$/.test(inquiry.phone))
+    if (!/\d/.test(inquiry.phone) || !/^[\d+().#*\s-]+$/.test(inquiry.phone))
       return reply(422, "Please check your phone number.");
 
-    const { success } = await env.SUBMISSIONS.limit({ key: request.headers.get("CF-Connecting-IP") || "local" });
-    if (!success) return reply(429, "Please wait a minute before sending another message.");
     const id = crypto.randomUUID();
-    await env.INQUIRIES.put(id, JSON.stringify({ ...inquiry, received: new Date().toISOString() }));
+    try {
+      const { success } = await env.SUBMISSIONS.limit({ key: request.headers.get("CF-Connecting-IP") || "local" });
+      if (!success) return reply(429, "Please wait a minute before sending another message.");
+      await env.INQUIRIES.put(id, JSON.stringify({ ...inquiry, received: new Date().toISOString() }),
+        url.hostname === "staging.matthewsdesign.co" ? { expirationTtl: 86400 } : {});
+    } catch {
+      console.error(JSON.stringify({ event: "contact_submission_failed", inquiryId: id }));
+      return reply(503, "We couldn’t confirm your submission. Please try again later.");
+    }
     try {
       await env.EMAIL.send({
-        from: "noreply@matthewsdesign.co", to: "evan@matthewsdesign.co", replyTo: inquiry.email,
+        from: env.CONTACT_FROM, to: "evan@matthewsdesign.co", replyTo: inquiry.email,
         subject: `${inquiry.subject} - Website Contact Inquiry`,
         text: `${inquiry.first} ${inquiry.last}\n${inquiry.email}\n${inquiry.phone}\n\n${inquiry.message}`,
       });

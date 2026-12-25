@@ -1,275 +1,363 @@
 ---
-import data from "../data/home.json";
+import TitleLine from "./TitleLine.astro";
+import data from "@/data/home.json";
 import BookingLink from "./BookingLink.astro";
 import Carousel from "./Carousel.astro";
-const reviews = [
-  "These guys are the real deal!",
-  "Super impressed, loved the process",
-  "Very professional & high quality work",
-];
+import work from "@/data/work.json";
 ---
 
-<section class="hero_wrap" aria-labelledby="hero-title">
-  <div class="intro">
-    <div class="reviews">
-      <div class="reviews-track">
-      {reviews.map((review, i) => (
-        <div class="review" data-active={i === 0 ? "" : undefined}>
-          <strong aria-label="Five stars">★★★★★</strong>
-          <i>“{review}”</i>
-        </div>
-      ))}
-      </div>
-    </div>
-    <p class="text-style-display">
-      Get a new website <span class="accent-text">that actually works</span>
+<section data-home-hero class="panel-grid" aria-labelledby="hero-title">
+  <div class="intro grain">
+    <p class="text-style-h1">
+      <TitleLine>Better Websites.</TitleLine>{" "}
+      <TitleLine accent>Human-Led.</TitleLine>{" "}
+      <TitleLine>AI-Ready.</TitleLine>
     </p>
-    <h1 id="hero-title">
-      Matthews Design is Louisville's best-rated website design &amp;
-      development company
+    <h1 id="hero-title" class="lead" data-reveal="copy">
+      Matthews Design is Louisville's best-rated website design
+      &amp;&nbsp;development&nbsp;company
     </h1>
-    <BookingLink deepShadow />
+    <BookingLink />
+    <div class="stats motion-rule">
+      <span>
+        <svg
+          aria-hidden="true"
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.8"
+          viewBox="0 0 20 20"
+          width="16"
+        >
+          <rect height="15" rx="2.500" width="18" x="1" y="2.500"></rect>
+          <path d="M1 7h18M4 4.800h.01M6.800 4.800h.01"></path>
+        </svg>
+        300+ projects
+      </span>
+      <span>
+        <svg
+          aria-hidden="true"
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.8"
+          viewBox="0 0 20 20"
+          width="16"
+        >
+          <path d="M3.500 2h13A2.500 2.500 0 0 1 19 4.500v7.500a2.500 2.500 0 0 1-2.500 2.500H9.500L5 18.500v-4H3.500A2.500 2.500 0 0 1 1 12V4.500A2.500 2.500 0 0 1 3.500 2zM5.500 6.500h9M5.500 10h5"></path>
+        </svg>
+        113+ 5-Star Reviews
+      </span>
+      <span>
+        <svg
+          aria-hidden="true"
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.8"
+          viewBox="0 0 20 20"
+          width="16"
+        >
+          <path d="M10 19s6.500-5.600 6.500-11a6.500 6.500 0 0 0-13 0c0 5.400 6.500 11 6.500 11z"></path>
+          <circle cx="10" cy="8" r="2.300"></circle>
+        </svg>
+        Louisville-based
+      </span>
+    </div>
   </div>
-  <Carousel
-    projects
-    label="Featured projects"
-    interval={4500}
-    count={data.projects.length}
-  >
-    {data.projects.map((project, i) => (
-      <a class="project" href={project.href}>
-        <span class="project-image">
-          <img {...project.image} loading={i < 2 ? "eager" : "lazy"} />
-        </span>
-        <strong>
-          <span class="project-title">{project.title}</span>{" "}
-          <img
-            class="arrow"
-            src="/icons/project-arrow.svg"
-            alt=""
-            width="28"
-            height="26"
-          />
-        </strong>
-      </a>
-    ))}
+  <Carousel label="Featured projects" projects>
+    {data.projects.map((project, i) => {
+      const image =
+        work.find((item) => project.href === "/work/" + item.slug + "/")
+          ?.featured ?? project.image;
+      return (
+        <a
+          href={project.href}
+          aria-hidden={i !== 0 ? "true" : undefined}
+          inert={i !== 0}
+        >
+          <div class="project-frame">
+            {/* Allow for the 3:2 image covering a taller frame and the 4% entrance zoom. */}
+            <img
+              {...image}
+              sizes="(max-width:899px) 110vw, max(840px, 75vw)"
+              fetchpriority={i === 0 ? "high" : "low"}
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+          </div>
+          <div class="bar">
+            <span>
+              <span class="current-number">{i + 1}</span> / {data.projects.length}
+            </span>
+            <strong title={project.title}>{project.title}</strong>
+            <span class="go">
+              <span>View<span class="project-word"> project</span></span>
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path d="M1 10h16M9 2l8 8-8 8" />
+              </svg>
+            </span>
+          </div>
+        </a>
+      );
+    })}
   </Carousel>
 </section>
 <style>
   @layer components {
-    .hero_wrap {
-      padding-block: 1.5rem 2rem;
-      text-align: center;
-      background:
-        radial-gradient(ellipse at center, #ffffff99 0%, white 73%),
-        url("/wp-content/uploads/2024/11/Grid-Lines.svg") center/cover,
-        url("/wp-content/uploads/2024/11/Noise-3.gif") center/9.2rem;
-    }
     .intro {
-      display: grid;
-      justify-items: center;
-      gap: var(--site-gutter);
-      padding-inline: var(--site-margin);
-      margin-bottom: 3.3rem;
+      --grain-size: 120px;
+      --grain-opacity: 0.08;
+      padding: clamp(28px, 30svh - 150px, 108px) var(--site-margin) 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: flex-start;
     }
-    .reviews {
-      width: min(100%, 33.8125rem);
-    }
-    .reviews-track {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      justify-items: center;
-    }
-    .review {
-      width: min(100%, 9.708rem);
-    }
-    .reviews strong,
-    .reviews i {
-      display: block;
-    }
-    .reviews strong {
-      color: #e3a833;
-      font:
-        500 0.875rem/1.5 Arial,
-        sans-serif;
-      letter-spacing: 0.05em;
-    }
-    .reviews i {
-      margin: 0.3rem auto 0;
-      text-wrap: balance;
+    .text-style-h1 {
       max-width: 100%;
-      color: #697882;
-      font: italic 500 0.9rem/1.3 var(--text-main-font-family);
-      line-height: 1.3;
+      margin: auto 0 16px -0.04em;
     }
-    .text-style-display {
-      max-width: 43.56rem;
+    .lead {
       text-box: normal;
-      font: var(--display-font-weight) var(--display)/0.99 var(--primary-family);
-      letter-spacing: var(--display-letter-spacing);
-    }
-
-    .intro > h1 {
-      position: relative;
-      top: -2px;
       font-family: var(--text-main-font-family);
-      font-weight: var(--text-main-font-weight);
       letter-spacing: normal;
-      max-width: 26.3rem;
-      text-box: normal;
-      font-size: 1.25rem;
-      line-height: 1.5;
+      max-width: min(100%, 480px);
+      margin-bottom: 16px;
     }
-    .project {
-      display: block;
-      overflow: hidden;
-      text-align: left;
-      border-radius: var(--radius-main);
-      background: var(--light-100);
-      color: var(--dark-900);
+    .stats {
+      margin-top: auto;
+      align-self: stretch;
+      --line-rule: var(--rule-dark);
+      --rule-delay: 500ms;
+      border-top: var(--border-width) solid transparent;
+      padding-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 12px;
+      font: 600 0.8125rem/20px var(--mono-family);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgb(255 255 255 / 67%);
+    }
+    .stats svg {
+      color: var(--sand-dark);
+    }
+    .stats span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    a {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      inset: 0;
       text-decoration: none;
+      color: var(--light-200);
     }
-    .project-image {
-      display: block;
-      overflow: hidden;
+    a[inert] {
+      pointer-events: none;
     }
-    .project-image img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 3/2;
-      object-fit: cover;
+    a[inert] .project-frame,
+    a[inert] .bar strong {
+      opacity: 0;
     }
-    .project-title {
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    a[inert] .bar > span {
+      visibility: hidden;
     }
-    .arrow {
-      flex: none;
+    a:focus-visible {
+      outline-offset: -5px;
+    }
+    .project-frame {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: clip;
+    }
+    .project-frame img {
+      height: 100%;
     }
     @media (prefers-reduced-motion: no-preference) {
-      .project-image img {
-        transition: transform .5s;
+      .project-frame {
+        transition: opacity 730ms ease;
       }
-      .arrow {
-        transition: transform .3s ease-out .1s;
+      .bar strong {
+        transition: opacity 365ms ease-out;
       }
-      .project:is(:hover, :focus-visible) .project-image img {
-        transform: scale(1.08);
+      a:not([inert]) .bar strong {
+        transition-delay: 365ms;
       }
-      .project:is(:hover, :focus-visible) .arrow {
-        transform: rotate(-45deg);
+      a:not([inert]) .project-frame img {
+        animation: photo-settle var(--photo-duration) var(--photo-ease) backwards;
+      }
+      a[data-current] .current-number {
+        animation: number-rise 630ms cubic-bezier(0.22, 1, 0.32, 1.25) backwards;
+      }
+      @keyframes number-rise {
+        from { transform: translateY(100%); }
       }
     }
-    .project strong {
+    .bar {
       display: flex;
-      justify-content: space-between;
-      padding: 0.8rem 1rem;
-      font: 700 1.25rem var(--primary-family);
+      align-items: center;
+      gap: 20px;
+      padding: 0 var(--site-margin) 0 var(--site-gutter);
+      height: 84px;
+      font: 600 1rem/1.15 var(--mono-family);
+      letter-spacing: -0.02em;
     }
-    @media (min-width: 48rem) and (max-width: 80rem) {
-      .review {
-        width: min(100%, 10.291rem);
+    .bar span {
+      white-space: nowrap;
+    }
+    .go {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 12px;
+      transition: color var(--link-transition);
+    }
+    a:is(:hover, :focus-visible) .go {
+      color: var(--light-300);
+    }
+    .go svg {
+      transition: translate var(--link-transition);
+    }
+    a:hover .go svg {
+      translate: 3px 0;
+    }
+    .bar > span:first-child {
+      overflow: clip;
+      flex: none;
+      opacity: 0.67;
+    }
+    .current-number {
+      display: inline-block;
+    }
+    strong {
+      margin-right: auto;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font: 700 clamp(18px, 1.8vw, 30px)/1.15 var(--primary-family);
+      letter-spacing: -0.01em;
+    }
+    @media (min-width: 900px) and (max-width: 1100px) {
+      section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bar {
+        padding-inline: 24px;
+        gap: 12px;
+      }
+      .lead {
+        font-size: 1.25rem;
       }
     }
-    @media (max-width: 47.99rem) {
-      .text-style-display {
-        max-width: 19.7rem;
-        font-size: var(--display-mobile);
-        text-box: normal;
+    @media (min-width: 900px) {
+      .text-style-h1 {
+        font-size: min(var(--h1), max(3rem, 11svh));
       }
-      .project strong {
-        display: grid;
-        grid-template-columns: 88% 12%;
-        padding: .75rem 0 .875rem;
-      }
-      .project-title { padding-left: 1rem; }
-      .project strong .arrow { width: 1.375rem; }
-      .hero_wrap {
-        padding-top: .75rem;
-      }
-      .reviews {
-        display: block;
-        width: min(100%, 20.8125rem);
-      }
-      .reviews-track {
-        grid-template-columns: 1fr;
-        align-items: center;
-      }
-      .review {
-        grid-area: 1 / 1;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 600ms ease-in-out, visibility 0s linear 600ms;
-      }
-      .review[data-active] {
-        opacity: 1;
-        visibility: visible;
-        transition-delay: 0s;
-      }
-      .review,
-      .reviews i {
-        width: auto;
-        max-width: none;
-      }
-      .intro > h1 {
-        max-width: min(26.3rem, calc(100vw - 2.5rem));
-        letter-spacing: -.01em;
-        font-size: 1.1rem;
-      }
+    }
+    @media (max-height: 690px), (max-width: 899px) {
       .intro {
-        margin-bottom: 2rem;
+        padding-block: 28px 20px;
+        gap: 16px;
+      }
+      .text-style-h1,
+      .lead {
+        margin-bottom: 4px;
+      }
+      .stats {
+        padding-top: 16px;
       }
     }
-  }
-  @layer components {
-    .project {
-      box-shadow: var(--card-shadow);
-      border-radius: var(--radius-main) var(--radius-main) var(--radius-card)
-        var(--radius-card);
+    @media (max-width: 899px) {
+      .intro {
+        padding-top: 36px;
+      }
+      .lead {
+        font-size: 1.1875rem;
+      }
+      .stats {
+        font-size: 0.75rem;
+        column-gap: 24px;
+      }
+      .intro :global(.action) {
+        padding-block: 15px;
+        margin-bottom: 12px;
+      }
+      .bar {
+        padding-inline: var(--site-margin);
+        gap: 12px;
+      }
+      .bar > span:first-child {
+        word-spacing: -0.4em;
+      }
+      .bar strong {
+        font-size: clamp(16px, 4.6vw, 18px);
+        white-space: normal;
+        text-wrap: balance;
+      }
+      .go {
+        gap: 8px;
+      }
+      .project-word {
+        display: none;
+      }
     }
-    .project strong .arrow {
-      width: 1.75rem;
-      height: auto;
-      align-self: center;
 
-      color: var(--brand-500);
-      font-size: 1.4em;
+    @media (max-width: 899px) and (max-height: 780px) {
+      .intro {
+        padding-block: 24px 14px;
+        gap: 12px;
+      }
+      .lead {
+        font-size: 1.0625rem;
+      }
+      .stats {
+        padding-top: 10px;
+      }
+      .intro :global(.action) {
+        padding-block: 12px;
+      }
+      .bar {
+        height: 68px;
+      }
     }
-  }
-  @layer components {
-    .intro > h1 {
-      color: var(--dark-700);
-      text-wrap: wrap;
+    @media (max-width: 600px) {
+      .stats {
+        font-size: clamp(0.625rem, 2.9vw, 0.8125rem);
+        letter-spacing: 0;
+        column-gap: 8px;
+        line-height: 1.3;
+      }
+      .stats span {
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start;
+        text-align: left;
+      }
+    }
+    @media (min-width: 1101px) and (max-width: 1240px) {
+      .stats {
+        justify-content: flex-start;
+        column-gap: 24px;
+      }
     }
   }
 </style>
-
-<script>
-  const track = document.querySelector<HTMLElement>(".reviews-track")!;
-  const autoplay = matchMedia("(max-width:47.99rem) and (prefers-reduced-motion:no-preference)");
-  let index = 0;
-  let timer: number;
-
-  function schedule(delay = 4000) {
-    clearTimeout(timer);
-    if (!autoplay.matches || document.hidden) return;
-    timer = window.setTimeout(() => {
-      track.children[index].removeAttribute("data-active");
-      index = (index + 1) % track.children.length;
-      track.children[index].setAttribute("data-active", "");
-      schedule(4600);
-    }, delay);
-  }
-
-  autoplay.addEventListener("change", () => {
-    track.children[index].removeAttribute("data-active");
-    index = 0;
-    track.children[index].setAttribute("data-active", "");
-    schedule();
-  });
-  document.addEventListener("visibilitychange", () => schedule());
-  schedule();
-</script>

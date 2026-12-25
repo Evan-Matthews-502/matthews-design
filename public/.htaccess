@@ -1,5 +1,24 @@
-# WordPress Redirection rules for the Apache origin
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Only Astro's fingerprinted build assets can be cached indefinitely.
+    Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#^/_astro/[^/]+\.[A-Za-z0-9_-]{8,}\.(css|js|webp|svg|woff2)$#"
+</IfModule>
+
+<IfModule mod_filter.c>
+    <IfModule mod_deflate.c>
+        <FilesMatch "\.(html|css|js|svg|xml|json|txt)$">
+            AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/xml text/xml application/json text/plain
+        </FilesMatch>
+    </IfModule>
+</IfModule>
+
 RewriteEngine On
+# Protect Apache configuration even on hosts without the default FilesMatch rule.
+RewriteRule (^|/)\.ht(access|passwd)($|/) - [F,NC]
+
+# WordPress Redirection rules for the Apache origin
 RewriteCond %{QUERY_STRING} ^$
 RewriteRule ^website\-design\-portfolio/?$ https://matthewsdesign.co/work/ [R=301,L,NC,NE]
 RewriteRule ^portfolio/.*$ https://matthewsdesign.co/work/ [R=301,L,NC,QSD]
@@ -17,3 +36,10 @@ RewriteCond %{QUERY_STRING} ^$
 RewriteRule ^executive\-assistant/?$ https://matthewsdesign.co/ [R=301,L,NC,NE]
 RewriteCond %{QUERY_STRING} ^$
 RewriteRule ^employment\-thank\-you/?$ https://matthewsdesign.co/ [R=301,L,NC,NE]
+
+# Retired WordPress archives. Only match the known pages, including query variants.
+RewriteRule ^category/uncategorized/?$ - [G,L,NC]
+RewriteRule ^testimonial-tags/featured/?$ https://matthewsdesign.co/#testimonials [R=301,L,NC,NE,QSD]
+RewriteRule ^work-category/branding/?$ https://matthewsdesign.co/work/ [R=301,L,NC,QSD]
+RewriteRule ^work-category/website(/page/2)?/?$ https://matthewsdesign.co/work/ [R=301,L,NC,QSD]
+RewriteRule ^work-tags/featured(/page/2)?/?$ https://matthewsdesign.co/work/ [R=301,L,NC,QSD]

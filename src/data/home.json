@@ -7,23 +7,13 @@
   },
   "projects": [
     {
-      "title": "Bird Family HVAC & Insulation",
-      "href": "/work/bird-insulation/",
+      "title": "SoCal Autostyle",
+      "href": "/work/socal-autostyle/",
       "image": {
-        "src": "/wp-content/uploads/2026/08/Bird-Insulation-1.webp",
-        "alt": "Bird Family HVAC website shown on mobile with Atlanta HVAC service options.",
-        "width": 2880,
-        "height": 1920
-      }
-    },
-    {
-      "title": "TBL Home Security & Automation",
-      "href": "/work/tbl-home-security-automation/",
-      "image": {
-        "src": "/wp-content/uploads/2026/08/TBL-Home-Security-Automation-1.webp",
-        "alt": "TBL Home Security website showcasing top Google rankings in Flint, Michigan.",
-        "width": 2880,
-        "height": 1920
+        "src": "/wp-content/uploads/2024/12/SoCal-Autostyle-1.webp",
+        "alt": "Web design mockup of the SoCal Autostyle homepage. Features a rugged photo of a Ford truck tearing through the desert sand.",
+        "width": 3840,
+        "height": 2560
       }
     },
     {
@@ -32,16 +22,6 @@
       "image": {
         "src": "/wp-content/uploads/2026/08/Gmy-Snack-1.webp",
         "alt": "Gym Snack Shopify website displayed on a laptop in a gym setting.",
-        "width": 2880,
-        "height": 1920
-      }
-    },
-    {
-      "title": "Christian Care Communities",
-      "href": "/work/christian-care-communities/",
-      "image": {
-        "src": "/wp-content/uploads/2026/08/Christian-Care-Communities-1.webp",
-        "alt": "Christian Care Communities senior living website displayed on a laptop.",
         "width": 2880,
         "height": 1920
       }
@@ -57,39 +37,39 @@
       }
     },
     {
-      "title": "SoCal Autostyle",
-      "href": "/work/socal-autostyle/",
+      "title": "TBL Home Security & Automation",
+      "href": "/work/tbl-home-security-automation/",
       "image": {
-        "src": "/wp-content/uploads/2024/12/SoCal-Autostyle-1.webp",
-        "alt": "Web design mockup of the SoCal Autostyle homepage. Features a rugged photo of a Ford truck tearing through the desert sand.",
-        "width": 3840,
-        "height": 2560
+        "src": "/wp-content/uploads/2026/08/TBL-Home-Security-Automation-1.webp",
+        "alt": "TBL Home Security website showcasing top Google rankings in Flint, Michigan.",
+        "width": 2880,
+        "height": 1920
       }
     },
     {
-      "title": "Coast Arcade",
-      "href": "/work/coast-arcade/",
+      "title": "Christian Care Communities",
+      "href": "/work/christian-care-communities/",
       "image": {
-        "src": "/wp-content/uploads/2025/06/Coast-Arcade-1.webp",
-        "alt": "View of the Coast Arcade homepage",
-        "width": 3840,
-        "height": 2560
+        "src": "/wp-content/uploads/2026/08/Christian-Care-Communities-1.webp",
+        "alt": "Christian Care Communities senior living website displayed on a laptop.",
+        "width": 2880,
+        "height": 1920
       }
     }
   ],
-  "intro": "As an experienced web design company with 200+ projects under our belt, we’ve uncovered a proven pathway to success, as well as the pitfalls to avoid if you want an effective website that shows up and does it’s job.",
+  "intro": "With over 300 website projects under our belt, we know what it takes to build a website that shows up and does its job. The timelines below are typical estimates. On simpler projects, design and development may overlap.",
   "steps": [
     {
       "title": "Planning & Content",
-      "copy": "A website is only as good as it’s ingredients. We help create and curate compelling copy, imagery, video, and more.",
+      "copy": "We help define your website’s goals, map out its structure and plan the content for each page so visitors know what to do next.",
       "timeline": "Timeline: 1-2 Weeks",
       "motion": "/wp-content/uploads/2024/12/Step-1-7.json",
       "speed": 1.2,
       "loop": true
     },
     {
-      "title": "Design + Revisions",
-      "copy": "Now the fun begins. Watch a prototype of your website come to life and collaborate with our team to revise and refine.",
+      "title": "Design & Revisions",
+      "copy": "We establish the visual direction and work with you to refine the design, using an approach that fits your project’s needs and budget.",
       "timeline": "Timeline: 1-2 Weeks",
       "motion": "/wp-content/uploads/2024/12/Step-2.json",
       "speed": 1,
@@ -97,7 +77,7 @@
     },
     {
       "title": "Web Development",
-      "copy": "Once you approve the designed prototype, our in-house developers will begin building your website on a private URL.",
+      "copy": "We build your website using the technology best suited to your goals, with an emphasis on speed, usability and long-term reliability.",
       "timeline": "Timeline: 1-2 Weeks",
       "motion": "/wp-content/uploads/2024/12/Step-3-1.json",
       "speed": 0.7,
@@ -105,7 +85,7 @@
     },
     {
       "title": "Launch & Enjoy",
-      "copy": "After a final walkthrough and testing, your hard-working website is now ready to go live on your domain, for all to see!",
+      "copy": "After final review and testing, we launch your website and show your team how to update content and manage the site with confidence.",
       "timeline": "Timeline: 1 Day",
       "motion": "/wp-content/uploads/2024/12/Step-4.json",
       "speed": 0.7,
@@ -114,7 +94,7 @@
   ],
   "table": [
     "Turnaround time 🕓",
-    "~30 days",
+    "3-6 weeks",
     "3-6 months",
     "Time commitment 🫵",
     "A few hours",
@@ -128,15 +108,15 @@
     "Website images 🌄",
     "✅ Included",
     "❌ Not included",
-    "Update site ⚙️",
-    "✅ Easily do it yourself",
+    "Site Updates ⚙️",
+    "✅ Tools & training provided",
     "❌ Need a developer"
   ],
-  "comparisonNote": "<p>The info above assumes a typical 5-10 page brochure website. To get a specific quote on your website, <span style=\"text-decoration: underline;\"><a href=\"/book/\"><strong>book a call</strong></a></span>.</p>",
+  "comparisonNote": "<p>The info above assumes a typical 5-10 page brochure website. To get a specific quote on your website, <a href=\"/book/\"><strong>book a call</strong></a>.</p>",
   "faqs": [
     {
       "question": "How much does it cost to build a website?",
-      "answer": "<p><strong>The short answer:</strong> Website development costs vary widely, ranging from a few hundred dollars to hundreds of thousands. Key factors include the size and complexity of the website, the experience and location of the developer or team, and the features required.</p>\n<div class=\"aside\"><i>For example, a simple single-page website built by a freelancer in a non-US country might cost as little as $200. On the other hand, a complex platform like Amazon would cost several hundreds of thousands, if not millions, to develop.</i></div>\n<p><strong>The longer, better answer:</strong> Instead of asking <i>“How much will it cost to build my specific website?”</i>, we encourage you to consider, <i>“How much should I invest to get the website I need—on time, with minimal stress, and done right the first time?”</i></p>\n<p>Many clients come to us after facing issues with cheaper options that seemed appealing at first but ended up being costly in terms of time, money, and frustration. Choosing the right team, and a realistic budget from the start can save you from these setbacks.</p>\n<p>As an experienced website design &amp; development company based in Louisville, KY, we can recommend an appropriate budget based on the needs of your business and website.</p>\n<p>To help you make an informed decision, we offer a <a href=\"/book/\" rel=\"noopener\" target=\"_blank\"><span style=\"text-decoration: underline;\">free 20-30 minute introductory call</span></a>. During this call, we’ll learn about your goals, ask the right questions, and provide a tailored estimate for your website project.</p>"
+      "answer": "<p>The cost of a website depends on its size, complexity and functionality. As a small agency specializing in website design and development, we keep our overhead low and work efficiently through a proven process. This allows us to deliver high-quality websites at competitive prices.</p><p>We offer a <a href=\"/book/\" rel=\"noopener\" target=\"_blank\">free introductory call</a> to discuss your goals, determine the scope of your project and provide a tailored quote.</p>"
     },
     {
       "question": "How long does it take to build a website?",
@@ -144,31 +124,31 @@
     },
     {
       "question": "How are your fees structured?",
-      "answer": "<p>Website buildouts are priced per project as a one-time fee, while web hosting and support are paid on a recurring annual or monthly basis.</p><p>For website project, we typically require a 50% upfront payment of the project fee, and then the remaining 50% just prior to launch.</p>"
+      "answer": "<p>We typically charge a one-time project fee for website design and development. We bill for hosting and support monthly or annually.</p><p>For most website projects, we ask for 50% upfront and the remaining 50% just before launch.</p>"
     },
     {
       "question": "What is web hosting? Can you host our website?",
-      "answer": "<p>Web hosting is a service that stores and maintains a website’s files and applications on a server, making them accessible to the public over the internet. Every website requires web hosting.</p><p>We highly recommend you host your website with us, though we don’t require it. Our hosting comes with all the features and support you need, including things like SSL certificates, nightly backups, and malware monitoring.</p><p>If you decide to host the website on your own, we are happy to recommend a solution, but you and your web host will always be responsible for troubleshooting issues related to your server. We typically don’t recommend going this route unless you have a technically-inclined person on your team.</p>"
+      "answer": "<p>Yes. We offer managed website hosting and ongoing support. Our hosting approach depends on the platform your website is built on, and we take care of the technical setup needed to keep your website accessible, secure and reliable. You’re also welcome to host your website independently.</p>"
     },
     {
       "question": "Can we update the website ourselves?",
-      "answer": "<p>Yes! Unlike many web development companies, we don’t believe you should have to come to us for every change or update you need. Upon completion of your website buildout and receipt of full payment, you will receive ownership and full administrative access to your website.</p><p>We design websites with user-friendly tools and will even train your team on how to update various parts of the website during a live, virtual training session.</p><p>In our professional opinion, you should never trust a web designer who won’t guarantee you full ownership or access to your website – period, full stop.</p>"
+      "answer": "<p>Yes. We provide the appropriate content editing tools for your website and train your team to use them. You can make routine content updates without relying on us for every change. We’re also available for more involved updates and technical support.</p>"
     },
     {
       "question": "Can you maintain/support/make changes to the website?",
-      "answer": "<p>Yes. In addition to web hosting, we also offer support retainers for any changes, updates, and technical support you may need.</p><p>You may also use your support retainer for additional training for staff.</p><p>During our <a href=\"/book/\"><span style=\"text-decoration: underline;\">introductory call</span></a>, we can recommend a support plan based on your anticipated needs, and can always adjust later if needed.</p><p>As a service to our existing clients, we do not support websites that we did not build. See the next Q&amp;A for more info.</p>"
+      "answer": "<p>Yes. In addition to web hosting, we also offer support retainers for any changes, updates, and technical support you may need.</p><p>You may also use your support retainer for additional training for staff.</p><p>We can assess your existing website, even if another team built it. During our <a href=\"/book/\">introductory call</a>, we’ll discuss your needs and recommend a support plan we can adjust as those needs change.</p>"
     },
     {
-      "question": "Can you fix my current website?",
-      "answer": "<p>If we didn’t build your website, we typically cannot offer support. Our support services are reserved exclusively for websites we’ve created, ensuring we can fully dedicate our resources to the clients who entrusted us with their projects.</p><p>This policy allows us to better serve our clients and uphold the quality of our work.</p><p>If you’re considering a redesign of your existing website, we’d be happy to discuss how we can help, and would encourage you to <a href=\"/book/\"><span style=\"text-decoration: underline;\">book a call</span></a>. If you’re reaching out because you’re unable to contact your previous developer, we recommend seeking ad-hoc support from a highly rated developer on platforms like <a href=\"https://www.upwork.com/\" rel=\"noopener\" target=\"_blank\"><span style=\"text-decoration: underline;\">upwork.com</span></a>.</p>"
+      "question": "Can you update my existing website?",
+      "answer": "<p>Yes. We can <a href=\"/book/\">assess your existing website</a> and help with updates and improvements. If your website is more than three years old, however, it may be time for a refresh. We’ll help you determine whether updating your current website or rebuilding it is the better investment.</p>"
     },
     {
-      "question": "What platform(s) do you use to build websites?",
-      "answer": "<p>At Matthews Design, we almost exclusively design and develop custom websites in WordPress, with the exception of e-commerce websites that we often build on the Shopify platform. WordPress dominates the web, powering over 40% of all websites. The platform offers the flexibility, scalability, ease-of-use, and features that make it an easy choice for a majority of our clients.</p><p>Owning a WordPress website is comparable to owning a home, in that you own it (and are responsible for it).</p><p>Other website platforms essentially “rent” you your website, and take care of the maintenance, which can be of benefit to new/small businesses or do-it-yourselfers, but isn’t usually the best choice (in our professional opinion) for established businesses.</p><p>We can not work in DIY platforms such as Squarespace, WIX, Weebly, etc.</p>"
+      "question": "What platforms do you use to build websites?",
+      "answer": "<p>We specialize in custom-built websites, choosing the right technology based on your goals, functionality and editing needs. For most business websites, we now prefer lightweight static websites built for speed, security and reduced maintenance.</p><p>We also develop in WordPress when a project benefits from its content management capabilities, and Shopify for e-commerce. Astro is one of the modern frameworks we use to build custom websites.</p>"
     },
     {
       "question": "Who owns the website?",
-      "answer": "<p>Our web design services are a work for hire, meaning upon completion and full payment of your project, you will completely own the work/website we develop for you! You will have full control, ownership, and rights over all the files, content, and design elements.</p><p>Except for in very rare cases, you should never settle for anything other than full ownership of your website.</p>"
+      "answer": "<p>Once your project is finalized and paid in full, you own the work we created specifically for you. Any materials you provide remain yours. We retain our reusable tools and code, which you are licensed to use as part of your website.</p>"
     },
     {
       "question": "Will you do SEO on our website?",
@@ -176,10 +156,10 @@
     },
     {
       "question": "How long does it take for my website to show up on Google?",
-      "answer": "<p>It typically takes 1 to 2 weeks for a new website to show up on Google, but the timeline can vary depending on factors like site structure, quality, and backlinks. When we build websites, we ensure they’re optimized for search engines, mobile-friendly, and secure (HTTPS) to help Google discover them faster.</p><p>We also submit the site through Google Search Console and provide an XML sitemap to speed up the indexing process. If your site isn’t appearing after a few weeks, we’ll check for potential issues, like blocked crawlers or SEO settings, to ensure everything is set up for success.</p>"
+      "answer": "<p>The time it takes Google to discover and index a new website varies. When we launch your website, we submit a sitemap through Google Search Console to help Google find your pages. Google decides when to crawl and index them.</p>"
     }
   ],
-  "about": "<p>When it’s time to upgrade your website, you don’t need another generalist or “full-service” marketing agency—that’s yesterday’s approach. What you need is a web design specialist, an expert in the craft.</p>\n<p>At Matthews Design, we’re not spread thin over 12 mediocre service offerings – we focus on one thing and one thing only: creating websites that do their job (and look incredible doing it).</p>\n<p>Located in the heart of Louisville, KY our in-house team of designers and developers have over 200 websites under our belt, and are ready to deliver websites that look amazing and work hard for you.</p>",
+  "about": "<p>Matthews Design specializes in websites. From planning and design to development, search optimization and ongoing support, our team focuses on creating websites that look incredible and work hard for your business.</p>\n<p>Based in Louisville, Kentucky, we’ve completed over 300 website projects for businesses across the country. We combine thoughtful design with modern web technology, choosing the right approach for each project rather than forcing every business onto the same platform.</p>",
   "aboutImages": [
     {
       "src": "/wp-content/uploads/2024/12/Louisvilles-Best-Website-Design-Development-Company.webp",
@@ -235,13 +215,13 @@
       "height": 186
     }
   ],
-  "map": "https://maps.google.com/maps?q=Matthews%20Design%201415%20Bardstown%20Rd%20Ste%2018%20Louisville%2C%20KY%2040204&t=m&z=11&output=embed&iwloc=near",
+  "map": "https://www.google.com/maps?cid=8388389403242219050&output=embed&z=14",
   "homepageTestimonialIds": [
     4673,
-    1100,
+    4680,
     1088,
     1109,
     4686,
-    1087
+    1095
   ]
 }

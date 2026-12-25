@@ -1,16 +1,57 @@
 <script>
-  if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    const observer = new IntersectionObserver(entries => {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  if (!reduced.matches && "IntersectionObserver" in window) {
+    // CMS paragraphs arrive as HTML, so register each paragraph individually.
+    for (const paragraph of document.querySelectorAll<HTMLElement>("main [data-copy-group] > p"))
+      paragraph.dataset.reveal = "copy";
+
+    const items = document.querySelectorAll<HTMLElement>("main [data-reveal]");
+    const pending = new Set(items);
+    for (const item of items) item.dataset.entrance = "pending";
+
+    function reveal(entries: IntersectionObserverEntry[], observer: IntersectionObserver) {
+      // Only stagger items entering together, restarting for each section.
+      const order = new Map<Element, number>();
       for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) {
-          target.setAttribute("data-entrance", "playing");
-          observer.unobserve(target);
+        if (!isIntersecting || !(target instanceof HTMLElement) || !pending.delete(target))
+          continue;
+        observer.unobserve(target);
+        if (target.matches(":focus-within")) {
+          delete target.dataset.entrance;
+          continue;
         }
+        if (target.dataset.reveal === "copy" || target.dataset.reveal === "quote") {
+          const section = target.closest("section") ?? target.parentElement!;
+          const index = order.get(section) ?? 0;
+          order.set(section, index + 1);
+          target.style.setProperty("--reveal-order", String(Math.min(index, 3)));
+          // Let the hero lead when the quote strip is already above the fold.
+          if (target.dataset.reveal === "quote" && scrollY === 0)
+            target.style.setProperty("--quote-delay", "500ms");
+        }
+        target.dataset.entrance = "playing";
       }
-    });
-    for (const item of document.querySelectorAll("[data-reveal]")) {
-      item.setAttribute("data-entrance", "waiting");
-      observer.observe(item);
+      if (!pending.size) window.removeEventListener("resize", observe);
     }
+
+    // Percentage root margins resolve against width. Use viewport height instead.
+    let observer: IntersectionObserver;
+    let inset = -1;
+    function observe() {
+      const next = Math.round(innerHeight * 0.15);
+      if (inset === next) return;
+      inset = next;
+      observer?.disconnect();
+      observer = new IntersectionObserver(reveal, { rootMargin: `0px 0px -${inset}px` });
+      for (const item of pending) observer.observe(item);
+    }
+    observe();
+    window.addEventListener("resize", observe);
+    reduced.addEventListener("change", () => {
+      observer.disconnect();
+      window.removeEventListener("resize", observe);
+      pending.clear();
+      for (const item of items) delete item.dataset.entrance;
+    }, { once: true });
   }
 </script>

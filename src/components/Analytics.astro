@@ -1,0 +1,40 @@
+---
+// Keep the existing tag on migrated pages only.
+const path = Astro.url.pathname;
+const immediate = ["/book/", "/work/page/2/", "/work/page/3/"].includes(path);
+---
+{!path.startsWith("/newsletter/") && (
+  <script is:inline data-immediate={String(immediate)}>
+    if (location.origin === "https://matthewsdesign.co") {
+      const id = "GT-MJMH7FWP";
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("set", "linker", { domains: ["matthewsdesign.co"] });
+      window.gtag("js", new Date());
+      window.gtag("config", id);
+
+      const load = () => {
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+        document.head.append(script);
+      };
+      if (document.currentScript?.getAttribute("data-immediate") === "true") {
+        load();
+      } else {
+        // Match the WordPress interaction triggers and fallback timer.
+        const listeners = new AbortController();
+        const start = () => {
+          clearTimeout(timer);
+          listeners.abort();
+          load();
+        };
+        const timer = setTimeout(start, 10000);
+        const options = { passive: true, signal: listeners.signal };
+        for (const event of ["click", "mousemove", "keydown", "touchstart", "touchmove"])
+          document.addEventListener(event, start, options);
+        window.addEventListener("scroll", start, options);
+      }
+    }
+  </script>
+)}

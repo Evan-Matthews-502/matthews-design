@@ -72,20 +72,6 @@
             "publisher": {
               "@id": "https://matthewsdesign.co/#organization"
             },
-            "potentialAction": [
-              {
-                "@type": "SearchAction",
-                "target": {
-                  "@type": "EntryPoint",
-                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
-                },
-                "query-input": {
-                  "@type": "PropertyValueSpecification",
-                  "valueRequired": true,
-                  "valueName": "search_term_string"
-                }
-              }
-            ],
             "inLanguage": "en-US"
           },
           {
@@ -278,20 +264,6 @@
             "publisher": {
               "@id": "https://matthewsdesign.co/#organization"
             },
-            "potentialAction": [
-              {
-                "@type": "SearchAction",
-                "target": {
-                  "@type": "EntryPoint",
-                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
-                },
-                "query-input": {
-                  "@type": "PropertyValueSpecification",
-                  "valueRequired": true,
-                  "valueName": "search_term_string"
-                }
-              }
-            ],
             "inLanguage": "en-US"
           },
           {
@@ -469,20 +441,6 @@
             "publisher": {
               "@id": "https://matthewsdesign.co/#organization"
             },
-            "potentialAction": [
-              {
-                "@type": "SearchAction",
-                "target": {
-                  "@type": "EntryPoint",
-                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
-                },
-                "query-input": {
-                  "@type": "PropertyValueSpecification",
-                  "valueRequired": true,
-                  "valueName": "search_term_string"
-                }
-              }
-            ],
             "inLanguage": "en-US"
           },
           {
@@ -676,20 +634,6 @@
             "publisher": {
               "@id": "https://matthewsdesign.co/#organization"
             },
-            "potentialAction": [
-              {
-                "@type": "SearchAction",
-                "target": {
-                  "@type": "EntryPoint",
-                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
-                },
-                "query-input": {
-                  "@type": "PropertyValueSpecification",
-                  "valueRequired": true,
-                  "valueName": "search_term_string"
-                }
-              }
-            ],
             "inLanguage": "en-US"
           },
           {
@@ -866,20 +810,6 @@
             "publisher": {
               "@id": "https://matthewsdesign.co/#organization"
             },
-            "potentialAction": [
-              {
-                "@type": "SearchAction",
-                "target": {
-                  "@type": "EntryPoint",
-                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
-                },
-                "query-input": {
-                  "@type": "PropertyValueSpecification",
-                  "valueRequired": true,
-                  "valueName": "search_term_string"
-                }
-              }
-            ],
             "inLanguage": "en-US"
           },
           {
@@ -1034,20 +964,6 @@
             "publisher": {
               "@id": "https://matthewsdesign.co/#organization"
             },
-            "potentialAction": [
-              {
-                "@type": "SearchAction",
-                "target": {
-                  "@type": "EntryPoint",
-                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
-                },
-                "query-input": {
-                  "@type": "PropertyValueSpecification",
-                  "valueRequired": true,
-                  "valueName": "search_term_string"
-                }
-              }
-            ],
             "inLanguage": "en-US"
           },
           {
@@ -1237,20 +1153,6 @@
             "publisher": {
               "@id": "https://matthewsdesign.co/#organization"
             },
-            "potentialAction": [
-              {
-                "@type": "SearchAction",
-                "target": {
-                  "@type": "EntryPoint",
-                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
-                },
-                "query-input": {
-                  "@type": "PropertyValueSpecification",
-                  "valueRequired": true,
-                  "valueName": "search_term_string"
-                }
-              }
-            ],
             "inLanguage": "en-US"
           },
           {
@@ -1433,20 +1335,6 @@
             "publisher": {
               "@id": "https://matthewsdesign.co/#organization"
             },
-            "potentialAction": [
-              {
-                "@type": "SearchAction",
-                "target": {
-                  "@type": "EntryPoint",
-                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
-                },
-                "query-input": {
-                  "@type": "PropertyValueSpecification",
-                  "valueRequired": true,
-                  "valueName": "search_term_string"
-                }
-              }
-            ],
             "inLanguage": "en-US"
           },
           {
@@ -1619,20 +1507,6 @@
             "publisher": {
               "@id": "https://matthewsdesign.co/#organization"
             },
-            "potentialAction": [
-              {
-                "@type": "SearchAction",
-                "target": {
-                  "@type": "EntryPoint",
-                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
-                },
-                "query-input": {
-                  "@type": "PropertyValueSpecification",
-                  "valueRequired": true,
-                  "valueName": "search_term_string"
-                }
-              }
-            ],
             "inLanguage": "en-US"
           },
           {
@@ -1799,20 +1673,6 @@
             "publisher": {
               "@id": "https://matthewsdesign.co/#organization"
             },
-            "potentialAction": [
-              {
-                "@type": "SearchAction",
-                "target": {
-                  "@type": "EntryPoint",
-                  "urlTemplate": "https://matthewsdesign.co/?s={search_term_string}"
-                },
-                "query-input": {
-                  "@type": "PropertyValueSpecification",
-                  "valueRequired": true,
-                  "valueName": "search_term_string"
-                }
-              }
-            ],
             "inLanguage": "en-US"
           },
           {

@@ -1,0 +1,334 @@
+---
+import { Image } from "astro:assets";
+import footerMap from "@/assets/maps/footer-map.jpg";
+import ring from "@/assets/brand/badge-ring.svg";
+import mark from "@/assets/brand/mark-m.svg";
+import upcity from "@/assets/brand/upcity.png";
+import expertise from "@/assets/brand/expertise-2024.png";
+import google from "@/assets/brand/google-5-star.png";
+import cloudways from "@/assets/brand/cloudways-gold.png";
+import data from "@/data/home.json";
+const home = Astro.url.pathname === "/";
+const location = "https://maps.app.goo.gl/ua9ZMW3mXP77ziFG9";
+---
+
+<footer>
+  <div class="row identity">
+    <a
+      class="badge"
+      href={home ? "#top" : "/"}
+      aria-label="Matthews Design home"
+    >
+      <img
+        src={ring.src}
+        class="ring"
+        alt=""
+        width="208"
+        height="208"
+        loading="lazy"
+      />
+      <img src={mark.src} alt="" width="208" height="208" loading="lazy" />
+    </a>
+    <div>
+      <p>
+        Matthews Design is Louisville’s best-rated website design &amp;
+        development&nbsp;company.
+      </p>
+      Based in Louisville, KY serving clients&nbsp;nationwide.
+    </div>
+  </div>
+  <div class="row links">
+    <div>
+      <h2>Contact</h2>
+      <a class="phone" href="tel:+15025418338"><span>(502) 541-8338</span></a>
+      <a class="email" href="mailto:evan@matthewsdesign.co"><span>evan@matthewsdesign.co</span></a>
+      <h2>Visit</h2>
+      <a href={location}><span>1415 Bardstown Rd Ste 18
+        <br />
+        Louisville, KY 40204</span></a>
+    </div>
+    <div>
+      <h2>Hours</h2>
+      <dl>
+        <dt>Mon - Fri</dt>
+        <dd>9:00 - 6:00*</dd>
+        <dt>Saturday</dt>
+        <dd>9:00 - 3:00**</dd>
+        <dt>Sunday</dt>
+        <dd>Closed</dd>
+      </dl>
+      <small>
+        *Appointment only
+        <br />
+        **Open for sales only
+      </small>
+    </div>
+    <div>
+      <h2>Quick Links</h2>
+      <a href="/"><span>Home</span></a>
+      <a href="/work/"><span>Our Work</span></a>
+      <a href="/#faqs"><span>FAQs</span></a>
+      <a href="/contact/"><span>Contact</span></a>
+      <a href="/book/"><span>Book a Call</span></a>
+    </div>
+    <a class="map-link" href={location}>
+      <Image src={footerMap} alt="Open Matthews Design at 1415 Bardstown Rd in Google Maps" loading="lazy" />
+    </a>
+    <iframe
+      title="Matthews Design at 1415 Bardstown Rd, Louisville, KY on Google Maps"
+      src="https://maps.google.com/maps?q=Matthews%20Design%201415%20Bardstown%20Rd%20Ste%2018%20Louisville%2C%20KY%2040204&t=m&z=11&output=embed&iwloc=near"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  </div>
+  <div class="row awards">
+    <Image src={upcity} alt={data.badges[0].alt} width={184} />
+    <Image src={expertise} alt={data.badges[1].alt} width={228} />
+    <a href="https://www.google.com/search?q=matthews+design&sca_esv=623de68151eac4f8&ei=4RBVZ7yiM63gwN4Pyr716Qo&ved=0ahUKEwj8luiGnJeKAxUtMNAFHUpfPa0Q4dUDCA8&uact=5&oq=matthews+design&gs_lp=Egxnd3Mtd2l6LXNlcnAiD21hdHRoZXdzIGRlc2lnbjIFEAAYgAQyCxAAGIAEGJECGIoFMgUQABiABDILEAAYgAQYkQIYigUyBRAAGIAEMgsQLhiABBjRAxjHATILEC4YgAQYxwEYrwEyBRAAGIAEMgsQABiABBiGAxiKBTILEAAYgAQYhgMYigVI0AFQAFgAcAB4AZABAJgBeKABeKoBAzAuMbgBA8gBAPgBAZgCAaACfJgDAJIHAzAuMaAH3Ak&sclient=gws-wiz-serp#mpd=~10624648130228229830/customers/reviews">
+      <Image src={google} alt={data.badges[2].alt} width={290} />
+    </a>
+    <Image src={cloudways} alt={data.badges[3].alt} width={362} />
+  </div>
+  <div class="row legal">
+    <span>
+      © 2026 Matthews Design.{" "}<span>All Rights Reserved.</span>
+    </span>
+    <div>
+      <a href="/privacy-policy/"><span>Privacy Policy</span></a>
+      <a href="/terms-of-service/"><span>Terms of Service</span></a>
+    </div>
+    <div>
+      <a href="/web-hosting-terms/"><span>Web Hosting Terms of Service</span></a>
+      <a href="/"><span>Web Design by Matthews Design</span></a>
+    </div>
+    <div class="social">
+      <a
+        href="https://www.facebook.com/MatthewsDesignCompany/"
+        aria-label="Facebook"
+      >
+        <img src="/icons/facebook-f.svg" alt="" width="16" height="16" />
+      </a>
+      <a
+        href="https://www.linkedin.com/company/20123454/"
+        aria-label="LinkedIn"
+      >
+        <img src="/icons/linkedin-in.svg" alt="" width="16" height="16" />
+      </a>
+    </div>
+  </div>
+</footer>
+<style>
+  @layer components {
+    footer {
+      background: var(--dark-900);
+      color: var(--light-200);
+      padding: 0 var(--site-margin) 32px;
+      font: 500 1.0625rem/1.59 var(--text-main-font-family);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 40px clamp(40px, 25vw - 224px, 80px);
+    }
+    a {
+      display: block;
+      text-decoration: none;
+      width: fit-content;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    a:is(:hover, :focus-visible) {
+      color: var(--light-100);
+    }
+    .identity {
+      align-items: center;
+      padding: var(--section-space-medium) 0 64px;
+      border-bottom: var(--rule-dark);
+      row-gap: 24px;
+    }
+    .identity div {
+      grid-column: span 3;
+      color: rgb(255 255 255 / 67%);
+    }
+    .identity p {
+      font: 700 clamp(26px, 3vw, 56px)/1.05 var(--primary-family);
+      letter-spacing: -0.035em;
+      color: var(--light-200);
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
+    .badge {
+      width: 208px;
+      display: grid;
+      filter: brightness(0) invert(1);
+    }
+    .badge img {
+      grid-area: 1/1;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .ring {
+        animation: turn 60s linear infinite;
+      }
+      .badge:hover .ring {
+        animation-play-state: paused;
+      }
+    }
+    @keyframes turn {
+      to {
+        transform: rotate(1turn);
+      }
+    }
+    .links {
+      padding: 64px 0 var(--section-space-medium);
+    }
+    .links iframe {
+      width: 100%;
+      aspect-ratio: 610 / 498;
+      min-height: 200px;
+      align-self: start;
+      border: 0;
+      border-radius: var(--radius-main);
+      filter: grayscale(1);
+    }
+    .links a.map-link {
+      display: none;
+    }
+    /* High-DPI mobile emulation can paint only part of the embedded map. */
+    @media (max-width: 767px) {
+      .links iframe {
+        display: none;
+      }
+      .links a.map-link {
+        display: block;
+        width: 100%;
+      }
+      .map-link img {
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-main);
+      }
+    }
+    h2 {
+      font: 700 0.8125rem/20px var(--text-main-font-family);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--light-300);
+      margin-bottom: 16px;
+    }
+    .phone {
+      font: 700 clamp(26px, 2.3vw, 40px)/1.1 var(--primary-family);
+      letter-spacing: -0.03em;
+    }
+    .email {
+      font-size: 0.94rem;
+      margin: 10px 0 32px;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2px 14px;
+    }
+    dt {
+      color: rgb(255 255 255 / 67%);
+    }
+    small {
+      display: block;
+      margin-top: 10px;
+      color: var(--light-300);
+      line-height: 1.4;
+    }
+    .links div:last-of-type a + a {
+      margin-top: 10px;
+    }
+    .awards {
+      align-items: center;
+      row-gap: 28px;
+      padding-bottom: 64px;
+      border-bottom: var(--rule-dark);
+    }
+    .awards > img:first-child {
+      width: 92px;
+    }
+    .awards > img:nth-child(2) {
+      width: 114px;
+    }
+    .awards a {
+      width: 145px;
+    }
+    .awards > img:last-child {
+      width: 181px;
+      border-radius: var(--radius-small);
+      background: var(--dark-800);
+    }
+    .legal {
+      padding-top: 40px;
+      font-size: 0.9375rem;
+      line-height: 24px;
+      color: rgb(255 255 255 / 60%);
+      row-gap: 8px;
+    }
+    .legal > span > span {
+      display: block;
+    }
+    .social {
+      display: flex;
+      gap: 10px;
+    }
+    .social a {
+      width: 48px;
+      height: 48px;
+      background: var(--dark-800);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+    .social img {
+      width: 16px;
+      filter: brightness(0) invert(1);
+    }
+    .social a:hover {
+      background: var(--brand-500);
+    }
+    @media (max-width: 1100px) {
+      .row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--site-gutter);
+      }
+      .identity div {
+        grid-column: auto;
+      }
+    }
+    @media (max-width: 899px), (pointer: coarse) {
+      .links a,
+      .legal > div:not(.social) a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        min-width: 44px;
+      }
+    }
+    @media (max-width: 899px) {
+      .legal > span {
+        grid-column: 1 / -1;
+        font-size: clamp(0.8125rem, 3.8vw, 0.9375rem);
+      }
+      .legal > span > span {
+        display: inline;
+      }
+    }
+    @media (max-width: 767px) {
+      .badge {
+        width: 140px;
+      }
+    }
+    @media (max-width: 560px) {
+      .identity {
+        row-gap: 44px;
+      }
+      .row:not(.awards) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+</style>

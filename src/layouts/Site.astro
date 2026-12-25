@@ -1,11 +1,20 @@
 ---
 import "../styles/global.css";
-import data from "../data/home.json";
+import logo from "@/assets/brand/logo-light.svg";
+import EntranceReveal from "@/components/EntranceReveal.astro";
+import CalendarIcon from "@/components/CalendarIcon.astro";
+import Footer from "@/components/Footer.astro";
+import Analytics from "@/components/Analytics.astro";
 import homeSeo from "../data/home-seo.json";
 interface Props {
   seo?: {
     title: string;
-    meta: { name?: string; property?: string; content?: string; charset?: string }[];
+    meta: {
+      name?: string;
+      property?: string;
+      content?: string;
+      charset?: string;
+    }[];
     links: { rel: string[]; href: string; sizes?: string }[];
     schema: unknown[];
   };
@@ -23,14 +32,29 @@ const nav = [
 <!doctype html>
 <html lang="en-US">
   <head>
+    <link
+      rel="preload"
+      href="/wp-content/uploads/2024/11/Aeonik-Bold-1.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <title>{seo.title}</title>
     {seo.meta
       .filter((tag) => tag.name !== "generator")
       .map((tag) => (
         <meta {...tag} />
       ))}
-    {seo.links.map(({ rel, ...link }) => (
-      <link rel={rel.join(" ")} {...link} />
+    {seo.links.map(({ rel, href, ...link }) => (
+      <link
+        rel={rel.join(" ")}
+        {...link}
+        href={
+          rel.some((value) => value === "icon" || value === "apple-touch-icon")
+            ? href.replace(/^https:\/\/matthewsdesign\.co\//, "/")
+            : href
+        }
+      />
     ))}
     {seo.schema.map((graph) => (
       <script
@@ -38,617 +62,302 @@ const nav = [
         set:html={JSON.stringify(graph).replaceAll("<", "\\u003c")}
       />
     ))}
+    <Analytics />
     <slot name="head" />
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#content">
       Skip to content
     </a>
-    <header>
-      <div class="bar">
-        <a href="/" aria-label="Matthews Design home">
-          <img
-            src={data.logo.src}
-            alt={data.logo.alt}
-            width="160"
-            height="52"
-          />
-        </a>
-        <button
-          aria-expanded="false"
-          aria-controls="nav"
-          aria-label="Toggle navigation"
-        >
-          <span class="burger" aria-hidden="true"></span>
-        </button>
-        <nav id="nav" aria-label="Main navigation">
-          {nav.map(([label, path]) => (
-            <a href={path} aria-current={Astro.url.pathname === path ? "page" : undefined}>
-              <span>{label}</span>
-            </a>
-          ))}
-        </nav>
-        <a class="book" href="/book/">
-          <span class="accent-text">Book a Call</span>
-        </a>
-      </div>
+
+    <header class="grain">
+      <a href="/" aria-label="Matthews Design home">
+        <img src={logo.src} alt="Matthews Design" width="160" height="49" />
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Main menu"
+        aria-expanded="false" aria-controls="nav-menu" hidden>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav id="nav-menu" aria-label="Main">
+        {nav.map(([label, path]) => (
+          <a
+            href={path}
+            aria-current={Astro.url.pathname === path ? "page" : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <a class="book" href="/book/">
+        <CalendarIcon />
+        Book a Call
+      </a>
     </header>
-    <main id="content">
+    <script>
+      const header = document.querySelector("header")!;
+      const hero = document.querySelector("[data-home-hero]");
+      let heroObserver: IntersectionObserver | undefined;
+      new ResizeObserver(() => {
+        const height = header.offsetHeight;
+        document.documentElement.style.setProperty("--nav-height", height + "px");
+        if (!hero) return;
+        heroObserver?.disconnect();
+        heroObserver = new IntersectionObserver(([entry]) => {
+          header.toggleAttribute("data-past-hero", !entry.isIntersecting);
+        }, { rootMargin: `-${height}px 0px 0px` });
+        heroObserver.observe(hero);
+      }).observe(header);
+      const toggle = header.querySelector<HTMLButtonElement>(".menu-toggle")!;
+      const menu = header.querySelector("nav")!;
+      const mobile = matchMedia("(max-width: 899px)");
+      const setOpen = (open: boolean) => {
+        toggle.setAttribute("aria-expanded", String(open));
+        // Exclude closing links from Tab order immediately, before the exit animation ends.
+        menu.inert = mobile.matches && !open;
+      };
+      const close = () => setOpen(false);
+      toggle.hidden = false;
+      close();
+      toggle.addEventListener("click", () => {
+        setOpen(toggle.ariaExpanded !== "true");
+      });
+      menu.addEventListener("click", close);
+      for (const event of ["click", "focusin"]) {
+        document.addEventListener(event, (e) => {
+          if (!header.contains(e.target as Node)) close();
+        });
+      }
+      // WebKit can leave focus on the body when the toggle is tapped.
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && toggle.ariaExpanded === "true") {
+          close();
+          toggle.focus();
+        }
+      });
+      mobile.addEventListener("change", close);
+    </script>
+    <main id="content" tabindex="-1">
       <slot />
     </main>
-    <footer>
-      <div class="foot">
-        <div class="identity">
-          <a href="/" aria-label="Matthews Design home">
-            <img src={data.logo.src} alt={data.logo.alt} width="160" />
-          </a>
-          <p>
-            <em>
-              Matthews Design is{" "}
-              <strong>
-                Louisville’s best-rated website design &amp; development company
-              </strong>
-              . Based in Louisville, KY serving clients nationwide.
-            </em>
-          </p>
-          <div class="socials">
-            {[
-              [
-                "Facebook",
-                "facebook-f",
-                "https://www.facebook.com/MatthewsDesignCompany/",
-              ],
-              [
-                "LinkedIn",
-                "linkedin-in",
-                "https://www.linkedin.com/company/20123454/",
-              ],
-            ].map(([label, icon, url]) => (
-              <a
-                href={url}
-                aria-label={label}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span
-                  class="footer-icon"
-                  style={`--icon:url('/icons/${icon}.svg')`}
-                ></span>
-              </a>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <ul class="contact">
-            <li>
-              <a href="tel:+15025418338">
-                <span
-                  class="footer-icon"
-                  style="--icon:url('/icons/phone-alt.svg')"
-                ></span>
-                (502) 541-8338
-              </a>
-            </li>
-            <li>
-              <a href="mailto:evan@matthewsdesign.co">
-                <span
-                  class="footer-icon"
-                  style="--icon:url('/icons/envelope.svg')"
-                ></span>
-                evan@matthewsdesign.co
-              </a>
-            </li>
-            <li>
-              <a href="https://maps.app.goo.gl/ua9ZMW3mXP77ziFG9">
-                <span
-                  class="footer-icon"
-                  style="--icon:url('/icons/map-marker-alt.svg')"
-                ></span>
-                <span>
-                  1415 Bardstown Rd Ste 18
-                  <br />
-                  Louisville, KY 40204
-                </span>
-              </a>
-            </li>
-            <li>
-              <span
-                class="footer-icon"
-                style="--icon:url('/icons/clock.svg')"
-              ></span>
-              <span>
-                Mon - Fri: 9:00 - 6:00*
-                <br />
-                Saturday: 9:00 - 3:00**
-                <br />
-                Closed Sunday
-              </span>
-            </li>
-          </ul>
-          <small>
-            *Appointment only
-            <br />
-            **Open for sales only
-          </small>
-        </div>
-        <div>
-          <h3>Quick Links</h3>
-          {[
-            ["Home", "/"],
-            ["Our Work", "/work/"],
-            ["FAQs", "/#faqs"],
-            ["Contact", "/contact/"],
-            ["Book a Call", "/book/"],
-          ].map(([label, path]) => (
-            <p>
-              <a
-                href={path}
-              >
-                {label}
-              </a>
-            </p>
-          ))}
-        </div>
-        <iframe
-          src={data.map}
-          loading="lazy"
-          title="Matthews Design in Louisville"
-        />
-      </div>
-      <div class="badges">
-        {data.badges.map((image, i) =>
-          i === 2 ? (
-            <a
-              href="https://www.google.com/search?q=matthews+design&sca_esv=623de68151eac4f8&ei=4RBVZ7yiM63gwN4Pyr716Qo&ved=0ahUKEwj8luiGnJeKAxUtMNAFHUpfPa0Q4dUDCA8&uact=5&oq=matthews+design&gs_lp=Egxnd3Mtd2l6LXNlcnAiD21hdHRoZXdzIGRlc2lnbjIFEAAYgAQyCxAAGIAEGJECGIoFMgUQABiABDILEAAYgAQYkQIYigUyBRAAGIAEMgsQLhiABBjRAxjHATILEC4YgAQYxwEYrwEyBRAAGIAEMgsQABiABBiGAxiKBTILEAAYgAQYhgMYigVI0AFQAFgAcAB4AZABAJgBeKABeKoBAzAuMbgBA8gBAPgBAZgCAaACfJgDAJIHAzAuMaAH3Ak&sclient=gws-wiz-serp#mpd=~10624648130228229830/customers/reviews"
-              aria-label="Matthews Design Google reviews"
-            >
-              <img {...image} loading="lazy" />
-            </a>
-          ) : (
-            <img {...image} loading="lazy" />
-          ),
-        )}
-      </div>
-      <div class="legal">
-        {[
-          ["Privacy Policy", "privacy-policy"],
-          ["Terms of Service", "terms-of-service"],
-          ["Web Hosting Terms of Service", "web-hosting-terms"],
-        ].map(([label, path]) => (
-          <a href={`/${path}/`}>{label}</a>
-        ))}{" "}
-        <span>© 2026 Matthews Design. All Rights Reserved.</span>{" "}
-        <a class="credit" href="/">
-          Web Design by Matthews Design
-        </a>
-      </div>
-    </footer>
+    <Footer />
+    <EntranceReveal />
+    <script>
+      // Without the observer, the CSS pseudo-element supplies static grain.
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const { target, isIntersecting } of entries) {
+            target.toggleAttribute("data-visible", isIntersecting);
+          }
+        });
+        for (const panel of document.querySelectorAll(".grain")) {
+          const layer = document.createElement("span");
+          layer.className = "grain-layer";
+          layer.setAttribute("aria-hidden", "true");
+          panel.append(layer);
+          observer.observe(layer);
+        }
+      }
+    </script>
   </body>
 </html>
-<script>
-  const header = document.querySelector("header")!;
-  function updateHeader() {
-    header.classList.toggle("scrolled", scrollY > 8);
-  }
-  addEventListener("scroll", updateHeader, { passive: true });
-  updateHeader();
-  const toggle = document.querySelector<HTMLButtonElement>("header button")!;
-  const close = () => toggle.setAttribute("aria-expanded", "false");
-  toggle.onclick = () =>
-    toggle.setAttribute(
-      "aria-expanded",
-      String(toggle.getAttribute("aria-expanded") !== "true"),
-    );
-  document.querySelector("#nav")?.addEventListener("click", close);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-      close();
-      toggle.focus();
-    }
-  });
-</script>
 <style>
   @layer components {
     .skip {
       position: fixed;
+      z-index: 10;
       transform: translateY(-150%);
-      z-index: 20;
+      background: var(--light-100);
+      padding: 1rem;
     }
     .skip:focus {
       transform: none;
-      background: white;
+    }
+    html {
+      scroll-padding-top: var(--nav-height);
     }
     header {
       position: sticky;
       top: 0;
-      background: var(--light-100);
-      z-index: 10;
-      transition: box-shadow 0.4s;
-    }
-    header.scrolled {
-      box-shadow:
-        0 10px 30px -3px #00000007,
-        0 4px 6px -2px #00000002;
-    }
-    .bar,
-    .foot,
-    .badges,
-    .legal {
-      width: min(calc(100% - 5rem), var(--max-width-main));
-      margin-inline: auto;
-    }
-    .bar {
+      z-index: 5;
+      --grain-opacity: 0.01;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      height: var(--nav-height);
-      font: 700 1.1rem/1 var(--primary-family);
+      align-items: center;
+      gap: 20px 32px;
+      flex-wrap: wrap;
+      padding: 18px var(--site-margin);
+      border-bottom: var(--rule-dark);
+      font: 500 1.125rem/20px var(--mono-family);
+      letter-spacing: -0.02em;
     }
-    .bar img {
-      width: 10rem;
-      height: auto;
+    .menu-toggle {
+      display: none;
     }
-    .bar a,
-    footer a {
+    header a {
       text-decoration: none;
+      color: inherit;
+    }
+    header > a:first-child img {
+      width: 160px;
     }
     nav {
       display: flex;
-      align-items: center;
-      gap: 0.75rem;
+      flex-wrap: wrap;
+      gap: 4px clamp(36px, 3.333vw, 48px);
     }
     nav a {
       position: relative;
       isolation: isolate;
-      padding: 0.625rem 1.125rem;
-      line-height: 1.25;
+      padding: 12px 0;
+    }
+    nav a[aria-current] {
+      color: var(--sand-dark);
     }
     nav a::before {
       content: "";
       position: absolute;
-      inset: 0;
-      border-radius: 0.375rem;
-      background: var(--light-200);
-      opacity: 0;
       z-index: -1;
-      transition: opacity 0.2s;
+      inset: 3px -14px;
+      border-radius: var(--radius-small);
+      background: var(--dark-800);
+      opacity: 0;
+      transform: scale(0.6);
+      transition:
+        opacity 0.2s,
+        transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
     nav a:is(:hover, :focus-visible)::before {
       opacity: 1;
-    }
-    @media (min-width: 64.001rem) and (prefers-reduced-motion: no-preference) {
-      nav a::before {
-        transform-origin: center;
-        transform: scale(0.5);
-        transition: opacity 300ms ease, transform 300ms ease;
-      }
-      nav a:is(:hover, :focus-visible)::before {
-        transform: scale(1);
-      }
+      transform: none;
     }
     .book {
-      border-radius: 0.375rem;
-      background: var(--light-200);
-      padding: 0.75rem 1.25rem;
-      transition: background 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: var(--rule-dark);
+      border-radius: var(--radius-small);
+      padding: 14px 18px 14px 14px;
     }
+    header[data-past-hero] .book,
     .book:is(:hover, :focus-visible) {
-      background: #ecebeb;
-    }
-    .bar button {
-      display: none;
-    }
-    footer {
-      background: white;
-      color: var(--dark-700);
-      padding: 3.75rem 0 1.5rem;
-      font: 500 1rem/1.7 var(--text-main-font-family);
-    }
-    footer :is(p, h3) {
-      text-box: normal;
-      text-wrap: wrap;
-    }
-    footer a:is(:hover, :focus-visible) {
-      color: var(--brand-500);
-    }
-    .foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: start;
-      gap: 1rem;
-    }
-    .identity {
-      width: 15.125rem;
-    }
-    .identity img {
-      width: 10rem;
-      height: auto;
-    }
-    .identity strong {
-      font-weight: 500;
-      font-style: normal;
-    }
-    .identity p {
-      font-size: 0.9rem;
-      line-height: 1.7;
-      margin-block: 1.25rem;
-    }
-    .socials {
-      display: flex;
-      gap: 0.5rem;
-    }
-    .socials a {
-      display: grid;
-      place-items: center;
-      width: 1.875rem;
-      height: 1.875rem;
-      border-radius: 50%;
-      background: var(--light-300);
-      transition: color var(--link-transition), background-color var(--link-transition);
-    }
-    .socials a:is(:hover, :focus-visible) {
       background: var(--brand-500);
-      color: white;
+      border-color: transparent;
+      color: var(--brand-text);
     }
-    .footer-icon {
-      width: 0.9375rem;
-      height: 0.9375rem;
-      flex: none;
-      background: currentColor;
-      mask: var(--icon) center/contain no-repeat;
-    }
-    .foot > div:nth-child(2) {
-      width: 15rem;
-    }
-    .foot > div:nth-child(3) {
-      width: 7.5rem;
-    }
-    .foot h3 {
-      font: 700 1.25rem/1.5 var(--primary-family);
-      color: var(--dark-900);
-      margin: 0 0 1.25rem;
-    }
-    .foot > div:nth-child(3) p + p {
-      margin-top: 0.875rem;
-    }
-    .contact {
-      display: grid;
-      gap: 0.875rem;
-      padding: 0;
-      list-style: none;
-      margin: 0;
-    }
-    .contact li,
-    .contact a {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.3125rem;
-    }
-    .contact .footer-icon {
-      width: 1.4rem;
-      height: 1.125rem;
-      margin-top: 0.25rem;
-      background: var(--brand-gradient);
-    }
-    .foot small {
-      display: block;
-      margin: 0.75rem 0 0 1.71rem;
-      font: italic 500 0.8125rem/1.5 var(--text-main-font-family);
-    }
-    .foot iframe {
-      border: 0;
-      width: 25%;
-      height: 15.875rem;
-      filter: grayscale(1);
-      transition: filter 0.3s;
-    }
-    .foot iframe:hover {
-      filter: none;
-    }
-    .badges {
-      display: flex;
-      justify-content: space-evenly;
-      align-items: center;
-      gap: 5rem;
-      border-block: 1px solid var(--light-200);
-      margin-block: 3rem 1.5rem;
-      padding: 1.5rem 0;
-    }
-    .badges img {
-      width: auto;
-      max-width: 11.25rem;
-      height: auto;
-      max-height: 6.25rem;
-      object-fit: contain;
-      filter: grayscale(1);
-    }
-    .badges a img {
-      width: 8.75rem;
-    }
-    .legal {
-      display: flex;
-      align-items: center;
-      gap: 2.125rem;
-      font-size: 0.9rem;
-    }
-    .legal > a,
-    .legal > span {
-      color: var(--dark-900);
-      opacity: 0.75;
-      transition:
-        color 0.3s,
-        opacity 0.3s;
-    }
-    .legal a:is(:hover, :focus-visible) {
-      opacity: 1;
-      color: var(--brand-500);
-    }
-    .credit {
-      margin-inline-start: auto;
-    }
-    @media (max-width: 64rem) {
-      .bar {
-        gap: 0.75rem;
-        justify-content: flex-start;
+    @media (min-width: 900px) {
+      header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+      }
+      header > a:first-child {
+        justify-self: start;
       }
       .book {
-        margin-left: auto;
-        order: 1;
+        justify-self: end;
       }
-      .bar button {
-        order: 2;
-        border: 0;
-        padding: 0;
-        border-radius: 0.25rem;
-        color: white;
-        background: var(--brand-gradient);
-        width: 2.45rem;
-        height: 2.45rem;
+    }
+    @media (min-width: 900px) and (max-width: 1100px) {
+      header {
+        gap: 16px;
+      }
+      nav {
+        font-size: 1rem;
+        column-gap: 24px;
+      }
+    }
+    @media (max-width: 899px) {
+      header {
+        gap: 6px;
+        padding-block: 12px;
+      }
+      header > a:first-child img {
+        width: min(33vw, 150px);
+      }
+      .book {
+        font-size: clamp(0.875rem, 3.8vw, 1rem);
+        margin-left: auto;
+        padding: 10px clamp(6px, 2vw, 12px);
+        min-height: 44px;
+        gap: 6px;
+      }
+      .menu-toggle:not([hidden]) {
+        order: 1;
         display: grid;
         place-items: center;
-        cursor: pointer;
+        width: 44px;
+        height: 44px;
+        color: inherit;
       }
-      .burger,
-      .burger::before,
-      .burger::after {
+      .menu-toggle span,
+      .menu-toggle span::before,
+      .menu-toggle span::after {
         display: block;
-        width: 1.6rem;
-        height: 0.16rem;
+        width: 26px;
+        height: 2px;
         background: currentColor;
-        transition: transform 0.3s ease-in-out;
       }
-      .burger {
-        position: relative;
-      }
-      .burger::before,
-      .burger::after {
+      .menu-toggle span::before,
+      .menu-toggle span::after {
         content: "";
-        position: absolute;
-        inset: 0;
+        transform: translateY(-8px);
+        @media (prefers-reduced-motion: no-preference) {
+          transition: transform 200ms;
+        }
       }
-      .burger::before {
-        transform: translateY(-0.47rem);
+      .menu-toggle span::after {
+        transform: translate(6px, 6px) scaleX(0.5);
       }
-      .burger::after {
-        transform: translateY(0.47rem);
-      }
-      button[aria-expanded="true"] .burger {
+      .menu-toggle[aria-expanded="true"] span {
         background: transparent;
       }
-      button[aria-expanded="true"] .burger::before {
+      .menu-toggle[aria-expanded="true"] span::before {
         transform: rotate(45deg);
       }
-      button[aria-expanded="true"] .burger::after {
-        transform: rotate(-45deg);
+      .menu-toggle[aria-expanded="true"] span::after {
+        transform: translateY(-2px) rotate(-45deg);
       }
-      .bar nav {
-        visibility: hidden;
-        opacity: 0;
-        transform: translateY(-0.5rem);
-        transition:
-          opacity 0.2s,
-          transform 0.2s,
-          visibility 0.2s;
+      nav {
+        order: 2;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+      }
+      .menu-toggle:not([hidden]) + nav {
         position: absolute;
         top: 100%;
-        inset-inline: 0;
-        background: white;
-        border-radius: 0 0 0.75rem 0.75rem;
-        display: grid;
-        gap: 0;
-        box-shadow: 0 1px 3px #0002;
-        overflow: hidden;
+        left: 0;
+        max-height: calc(100svh - var(--nav-height));
+        overflow-y: auto;
+        flex-wrap: nowrap;
+        padding: 8px var(--site-margin) 16px;
+        background: var(--dark-900);
+        border-bottom: var(--rule-dark);
+        clip-path: inset(0);
+        @media (prefers-reduced-motion: no-preference) {
+          transition:
+            clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1),
+            visibility 0s;
+        }
       }
-      button[aria-expanded="true"] + nav {
-        visibility: visible;
-        opacity: 1;
-        transform: none;
-      }
-      nav a {
-        padding: 1.25rem 2.5rem;
-        font-size: 1rem;
-        border-top: 1px solid var(--light-300);
-      }
-      .foot {
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        gap: 2.5rem 5rem;
-      }
-      .foot iframe {
-        width: 100%;
-      }
-      .badges {
-        gap: 1rem;
-      }
-      .legal {
-        flex-wrap: wrap;
-        gap: 1rem;
-      }
-    }
-    @media (max-width: 47.99rem) {
-      .bar,
-      .foot,
-      .badges,
-      .legal {
-        width: calc(100% - 2.5rem);
-      }
-      .bar {
-        height: 4.5rem;
-      }
-      .bar img {
-        width: 7.5rem;
-      }
-      .book {
-        font-size: 0.9rem;
-        padding: 0.875rem 1.125rem;
+      .menu-toggle:not([hidden])[aria-expanded="false"] + nav {
+        visibility: hidden;
+        pointer-events: none;
+        clip-path: inset(0 0 100%);
+        @media (prefers-reduced-motion: no-preference) {
+          transition:
+            clip-path 240ms cubic-bezier(0.4, 0, 0.2, 1),
+            visibility 0s 240ms;
+        }
       }
       nav a {
-        padding-inline: 1.25rem;
+        padding-block: 16px;
+        border-top: var(--rule-dark);
       }
-      footer {
-        padding: 3rem 0 2.5rem;
+      nav a::before {
+        content: none;
       }
-      .foot {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-      }
-      .identity {
-        justify-self: center;
-        text-align: center;
-      }
-      .identity img {
-        width: 11.25rem;
-        margin: auto;
-      }
-      .socials {
-        justify-content: center;
-      }
-      .foot h3 {
-        font-size: 1.1rem;
-      }
-      .foot > div:nth-child(2),
-      .foot > div:nth-child(3) {
-        width: 100%;
-      }
-      .badges {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        justify-items: center;
-        gap: 2.5rem 0.75rem;
-      }
-      .badges img {
-        max-width: 8.4375rem;
-      }
-      .legal {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.75rem;
-        text-align: left;
-      }
-      .credit {
-        margin: 0;
+      nav a:is(:hover, :focus-visible) {
+        color: var(--light-300);
       }
     }
   }

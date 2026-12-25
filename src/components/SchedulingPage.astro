@@ -3,23 +3,101 @@ import Site from "@/layouts/Site.astro";
 import seo from "@/data/pages-seo.json";
 interface Props { mode: "book" | "meet" }
 const { mode } = Astro.props;
-const booking = mode === "book";
-const path = booking ? "evan/meet" : "evan";
+const path = mode === "book" ? "evan/meet" : "evan";
 ---
 <Site seo={seo[`/${mode}/`]}>
-  <section class="scheduler" aria-label="Schedule a meeting">
-    {booking ? (
-      <div class="tidycal-embed" data-path={path}>
-        <a href={`https://tidycal.com/${path}`}>Book a 20-minute intro call</a>
-      </div>
-    ) : <iframe title="Schedule a meeting with Evan Matthews" src="https://tidycal.com/evan" height="1000"></iframe>}
-    {booking && <script is:inline async src="https://asset-tidycal.b-cdn.net/js/embed.js"></script>}
+  <section class="scheduler" aria-labelledby="scheduler-title">
+    <h1 class="sr-only" id="scheduler-title">Schedule a meeting</h1>
+    <p class="loading" role="status">
+      Please wait while the scheduler loads. Not loading?{" "}
+      <a href={`https://tidycal.com/${path}`}>Click here</a>.
+    </p>
+    {mode === "book" ? (
+      <iframe id="booking-calendar" class="tidycal-embed" title="Schedule a meeting with Evan Matthews"
+        src={`https://tidycal.com/${path}?embed=1`} height="500" allow="payment"></iframe>
+    ) : <div class="tidycal-embed" data-path={path}></div>}
+    <script is:inline>
+      // The embed replaces its placeholder before the calendar responds.
+      window.addEventListener("message", function showCalendar(event) {
+        if (event.origin !== "https://tidycal.com") return;
+        const frame = document.querySelector(".scheduler iframe");
+        if (!frame || event.source !== frame.contentWindow) return;
+        const message = document.querySelector(".scheduler .loading");
+        if (message.matches(":focus-within")) frame.focus({ preventScroll: true });
+        message.remove();
+        window.removeEventListener("message", showCalendar);
+
+        // TidyCal reports several temporary heights while the calendar renders.
+        // Release the reserved space once, then let the iframe size itself.
+        let settled;
+        const observer = new ResizeObserver(() => {
+          clearTimeout(settled);
+          settled = setTimeout(() => {
+            observer.disconnect();
+            const scheduler = frame.parentElement;
+            const reserved = scheduler.offsetHeight;
+            const actual = frame.offsetHeight;
+            scheduler.classList.add("calendar-ready");
+            if (reserved > actual && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+              scheduler.animate(
+                [{ minHeight: reserved + "px" }, { minHeight: actual + "px" }],
+                { duration: 300, easing: "ease-out" },
+              );
+            }
+          }, 950);
+        });
+        observer.observe(frame);
+      });
+    </script>
+    <slot>
+      <script is:inline async src="https://asset-tidycal.b-cdn.net/js/embed.js"></script>
+    </slot>
   </section>
 </Site>
 <style>
   @layer components {
-    .scheduler { width: min(calc(100% - 40px), var(--max-width-main)); margin-inline: auto; padding-block: 20px; }
-    @media (max-width: 767px) { .scheduler { width: calc(100% - 20px); padding: 0; } }
-    iframe { width: 100%; border: 0; display: block; }
+    :global(main):has(> .scheduler) { background: var(--light-200); }
+    /* TidyCal replaces the fallback with a 700px iframe, then measures its content. */
+    .scheduler > :global(.tidycal-embed) { display: block; }
+    .scheduler {
+      position: relative;
+      overflow: clip;
+      min-height: var(--calendar-reserve, 700px);
+    }
+    /* TidyCal reserves a scrollbar gutter inside the frame. Match the full
+       viewport so that gutter sits beneath the page's own scrollbar. */
+    .scheduler > :global(iframe.tidycal-embed) {
+      border: 0;
+      width: 100vw !important;
+      /* Overlay scrollbars can leave the embed's transparent gutter visible. */
+      background: #f2f0f0;
+    }
+    .scheduler.calendar-ready {
+      min-height: 0;
+    }
+    .loading {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 1;
+      padding: 40px 16px;
+      text-align: center;
+      text-wrap: balance;
+      background: var(--light-200);
+      --link-ink: var(--brand-shadow);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .scheduler :global(iframe) { animation: copy-in 800ms ease-out; }
+    }
+    /* The calendar stacks below 992px of embed width, with a compact layout below 576px. */
+    @media (width < 992px) {
+      .scheduler {
+        --calendar-reserve: max(925px, 60vw + 550px);
+      }
+    }
+    @media (width < 576px) {
+      .scheduler {
+        --calendar-reserve: max(955px, 75vw + 680px);
+      }
+    }
   }
 </style>

@@ -1,108 +1,94 @@
 ---
+import { Image } from "astro:assets";
+import verified from "@/assets/brand/designrush.png";
 import data from "../data/home.json";
 import BookingLink from "./BookingLink.astro";
+import TitleLine from "./TitleLine.astro";
 ---
 
-<section class="agency_wrap">
-  <div class="photo">
+<section id="about">
+  <div class="photo" data-reveal="photo">
     <img {...data.aboutImages[0]} loading="lazy" />
-    <a
-      class="verification"
-      href="https://www.designrush.com/agency/profile/matthews-design"
-      target="_blank"
-      rel="nofollow noopener"
-    >
-      <img
-        {...data.aboutImages[1]}
-        alt="Matthews Design verified agency profile on DesignRush"
-        loading="lazy"
-      />
-    </a>
   </div>
   <div class="copy">
-    <h2>
-      <span class="accent-text">Meet Matthews Design:</span> Louisville's #1 for
-      Website Design &amp; Development
+    <h2 data-reveal>
+      <TitleLine accent>Meet Matthews Design:</TitleLine>{" "}
+      <TitleLine>Louisville's #1 for Website</TitleLine>{" "}
+      <TitleLine>Design &amp; Development</TitleLine>
     </h2>
-    <div set:html={data.about} />
-    <BookingLink />
+    <div data-copy-group set:html={data.about} />
+    <div class="actions">
+      <BookingLink />
+      <a
+        class="verification"
+        href="https://www.designrush.com/agency/profile/matthews-design"
+        target="_blank"
+        rel="nofollow noopener"
+      >
+        <Image
+          src={verified}
+          width={410}
+          alt="Matthews Design verified agency profile on DesignRush"
+          loading="lazy"
+        />
+      </a>
+    </div>
   </div>
 </section>
 <style>
   @layer components {
-    .agency_wrap {
-      width: min(calc(100% - 5rem), var(--max-width-main));
-      margin: var(--section-space-medium) auto;
+    section {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: center;
-      gap: 3.75rem;
+      background: var(--light-300);
     }
-    .photo > img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1.13;
-      object-fit: cover;
-      border-radius: var(--radius-card);
+    .photo {
+      overflow: clip;
+      position: relative;
+      min-height: 340px;
     }
-    .verification {
-      display: block;
-      width: min(12.75rem, 100%);
-      margin-top: 1.25rem;
-    }
-    .verification img {
-      display: block;
-      width: 100%;
-      height: auto;
-      filter: brightness(161%) saturate(0%);
+    .photo img {
+      object-position: 13% 50%;
+      position: absolute;
+      inset: 0;
+      height: 100%;
     }
     .copy {
-      display: grid;
-      justify-items: start;
-      gap: 1.25rem;
+      padding: var(--section-space-medium) var(--site-margin)
+        var(--section-space-medium) var(--site-gutter);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 36px;
+      font-size: 1.125rem;
+      line-height: 28px;
     }
-    .copy h2 {
-      font: 700 3rem/1 var(--primary-family);
-      letter-spacing: -0.01em;
-      text-wrap: wrap;
-      text-box: normal;
-    }
-    .copy :global(p) {
-      margin: 0;
-      color: var(--dark-700);
-      font: 500 1.1rem/1.6 var(--text-main-font-family);
-      text-wrap: wrap;
-      text-box: normal;
+    h2 {
+      font-size: clamp(26px, 3.375vw, 60px);
+      letter-spacing: -0.04em;
     }
     .copy :global(p + p) {
-      margin-top: 0.9rem;
+      margin-top: 20px;
     }
-    @media (min-width: 64.001rem) {
-      .agency_wrap {row-gap:0}
-      .photo {display:contents}
-      .photo > img {grid-area:1 / 1}
-      .copy {grid-area:1 / 2}
-      .verification {grid-area:2 / 1}
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 32px;
+      align-items: center;
     }
-    @media (max-width: 64rem) {
-      .agency_wrap {
+    .verification {
+      width: 205px;
+    }
+    @media (max-width: 900px) {
+      section {
         grid-template-columns: 1fr;
       }
-    }
-    @media (max-width: 47.99rem) {
-      .agency_wrap {
-        width: calc(100% - 2.5rem);
-        gap: 1.25rem;
+      h2 {
+        font-size: clamp(1.8125rem, 8.25vw, 3.25rem);
+        text-wrap: balance;
       }
-      .verification {
-        max-width: 50%;
-      }
-      .copy h2 {
-        font-size: 2rem;
-        line-height: 1.1;
-      }
-      .copy :global(p) {
-        font-size: 1.05rem;
+      .copy {
+        padding-left: var(--site-margin);
       }
     }
   }

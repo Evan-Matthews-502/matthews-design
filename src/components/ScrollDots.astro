@@ -1,0 +1,87 @@
+---
+interface Props {
+  count: number;
+  item: string;
+}
+const { count, item } = Astro.props;
+---
+
+<md-scroll-dots role="group" aria-label={`Choose a ${item}`}>
+  {Array.from({ length: count }, (_, i) => (
+    <button type="button" aria-label={`Show ${item} ${i + 1} of ${count}`}
+      aria-current={i === 0 ? "true" : undefined}></button>
+  ))}
+</md-scroll-dots>
+
+<script>
+  // The preceding scroll-snap track owns the position, including touch swipes.
+  class ScrollDots extends HTMLElement {
+    events?: AbortController;
+    connectedCallback() {
+      const track = this.previousElementSibling as HTMLElement;
+      const slides = Array.from(track.children) as HTMLElement[];
+      const buttons = this.querySelectorAll("button");
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      this.events = new AbortController();
+      const options = { signal: this.events.signal };
+      buttons.forEach((button, i) => {
+        button.addEventListener("click", () => {
+          track.scrollTo({
+            left: slides[i].offsetLeft - slides[0].offsetLeft,
+            behavior: motion.matches ? "instant" : "smooth",
+          });
+        }, options);
+      });
+      const update = () => {
+        const step = slides[1].offsetLeft - slides[0].offsetLeft;
+        if (!step) return;
+        const active = Math.round(track.scrollLeft / step);
+        buttons.forEach((button, i) => {
+          slides[i].toggleAttribute("data-inactive", i !== active);
+          if (i === active) button.setAttribute("aria-current", "true");
+          else button.removeAttribute("aria-current");
+        });
+      };
+      track.addEventListener("scroll", update, options);
+      window.addEventListener("resize", update, options);
+      update();
+    }
+    disconnectedCallback() {
+      this.events?.abort();
+    }
+  }
+  customElements.define("md-scroll-dots", ScrollDots);
+</script>
+
+<style>
+  @layer components {
+    md-scroll-dots {
+      display: none;
+    }
+    @media (max-width: 767px) {
+      md-scroll-dots:defined {
+        display: flex;
+        justify-content: center;
+        margin-top: 12px;
+      }
+      button {
+        width: 24px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        color: var(--dark-800);
+      }
+      button::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border: 1.5px solid currentColor;
+        border-radius: 50%;
+      }
+      button[aria-current]::before {
+        background: var(--brand-500);
+        border-color: var(--brand-500);
+      }
+    }
+  }
+</style>

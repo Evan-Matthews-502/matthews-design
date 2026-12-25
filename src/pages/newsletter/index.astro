@@ -1,27 +1,289 @@
 ---
 import Newsletter from "@/layouts/Newsletter.astro";
+import "@/styles/primary-button.css";
+
+const comparisons = [
+  {
+    heading: "What this is",
+    icon: "m3 10 4.5 4.5L17 5",
+    items: [
+      "Practical advice that applies to you and your website",
+      "Plain-English explanations of security issues and platform changes, with a next step when there is one",
+      "Updates on our services when they solve a problem you might have",
+    ],
+  },
+  {
+    heading: "What this is not",
+    icon: "M4 4l12 12M16 4 4 16",
+    items: [
+      "Irrelevant tech headlines",
+      "A company newsletter full of agency news or sales pitches",
+      "An email sent just because it’s Tuesday",
+    ],
+  },
+];
 ---
 <Newsletter
-  title="Website Insights from Matthews Design"
-  description="Get occasional emails with industry news, important security alerts, and practical website tips. Just the useful stuff, when it matters."
+  noindex
+  title="Join the Client-Only Email List"
+  description="Get occasional emails from Matthews Design with industry news, security alerts, practical website tips, and updates on our services."
 >
   <Fragment slot="head">
+    <!-- Astro can inline the button styles before global.css in the static build. -->
+    <style is:inline>@layer base, patterns, components, utilities;</style>
     <!-- MailerLite Universal -->
     <script is:inline>
         (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
         .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+        l.onerror=()=>{d.documentElement.dataset.signupUnavailable="";},
         n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
         (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
         ml('account', '2876477');
     </script>
     <!-- End MailerLite Universal -->
   </Fragment>
-  <Fragment slot="title">Website Insights <span class="accent-text">from Matthews Design</span></Fragment>
-  <div class="ml-embedded" data-form="ssT434"></div>
+  <Fragment slot="title">Join the <span class="accent-text client-only">Client-Only</span> Email List</Fragment>
+  <ul class="signup-details" data-reveal="copy">
+    {["~1 email / month", "Current clients only", "No spam"].map(detail => (
+      <li>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          {detail === "No spam" ? (
+            <g stroke-width="1.8">
+              <path d="M10 1.5 17 4v5c0 4.3-3 7.4-7 9.5C6 16.4 3 13.3 3 9V4Z" />
+              <path d="m7 9.5 2 2 4-4" />
+            </g>
+          ) : detail === "Current clients only" ? (
+            <g stroke-width="1.8">
+              <circle cx="7.5" cy="6" r="3.25" />
+              <path d="M1.5 17v-1a6 4 0 0 1 12 0v1M13.5 3a3.25 3.25 0 0 1 0 6.2M15.5 12.5c2 .7 3 1.9 3 3.5v1" />
+            </g>
+          ) : (
+            <g stroke-width="1.6">
+              <path d="M8.5 5H3a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 3 17h14a1.5 1.5 0 0 0 1.5-1.5V11M2 6l8 6 2-1.5" />
+              <circle cx="15" cy="5" r="5" fill="currentColor" stroke="none" />
+              <path d="M13.8 3.6 15.3 2.5v5" stroke="var(--brand-text)" />
+            </g>
+          )}
+        </svg>
+        {detail}
+      </li>
+    ))}
+  </ul>
+  <div class="newsletter-form ml-embedded" data-form="ssT434"></div>
+  <p class="signup-fallback">
+    If the signup form doesn’t load, <a href="/contact/">contact us</a>.
+  </p>
+  <div slot="comparison" class="email-comparison">
+    {comparisons.map(({ heading, icon, items }) => (
+      <table aria-label={heading} data-reveal="copy">
+        <thead>
+          <tr><th scope="col">{heading}</th></tr>
+        </thead>
+        <tbody>
+          {items.map(text => (
+            <tr>
+              <td>
+                <div class="comparison-item">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                    <path d={icon} />
+                  </svg>
+                  {text}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ))}
+  </div>
 </Newsletter>
+
+<script>
+  const embed = document.querySelector(".newsletter-form");
+  if (embed) {
+    const fallback = document.querySelector<HTMLElement>(".signup-fallback")!;
+    const timeout = window.setTimeout(() => {
+      document.documentElement.dataset.signupUnavailable = "";
+    }, 10000);
+    // MailerLite inserts the form asynchronously. Keep its submission key intact.
+    const styleForm = () => {
+      if (embed.querySelector("form input[type=email], .ml-form-embedSubmit button.primary")) {
+        clearTimeout(timeout);
+        const hide = () => delete document.documentElement.dataset.signupUnavailable;
+        if (fallback.matches(":focus-within")) fallback.addEventListener("focusout", hide, { once: true });
+        else hide();
+      }
+      const firstName = embed.querySelector<HTMLInputElement>('input[name="fields[name]"]');
+      const lastName = embed.querySelector<HTMLInputElement>('input[name="fields[last_name]"]');
+      const submit = embed.querySelector(".ml-form-embedSubmit button.primary");
+      if (!firstName || !lastName || !submit) return;
+      submit.classList.add("primary-button");
+      for (const [field, label] of [[firstName, "First Name"], [lastName, "Last Name"]] as const) {
+        field.placeholder = label;
+        field.setAttribute("aria-label", label);
+      }
+      observer.disconnect();
+    };
+    const observer = new MutationObserver(styleForm);
+    observer.observe(embed, { childList: true, subtree: true });
+    styleForm();
+  }
+</script>
 
 <style>
   @layer components {
-    .ml-embedded { width: 100%; min-width: 0; }
+    @media (scripting: enabled) {
+      :global(html:not([data-signup-unavailable])) .signup-fallback { display: none; }
+    }
+    .client-only { display: inline-block; max-width: 100%; }
+    :global(main .confirmation:has(.newsletter-form)) {
+      padding-inline: 2.5rem;
+      padding-bottom: clamp(40px, 6vw, 60px);
+      @media (max-width: 47.99rem) {
+        padding-inline: 1.25rem;
+      }
+    }
+    .signup-details {
+      display: flex;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 0 0.5rem;
+      font: 700 0.9375rem/1.4 var(--primary-family);
+    }
+    .signup-details li {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.375rem 0.875rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--brand-500) 6%, var(--light-100));
+    }
+    .signup-details svg { color: var(--brand-500); }
+    @media (max-width: 32rem) {
+      .signup-details {
+        font-size: 0.875rem;
+      }
+      .signup-details li {
+        gap: 0.25rem;
+        padding-inline: 0.625rem;
+      }
+    }
+    .email-comparison {
+      width: 100%;
+      border: 1px solid var(--light-300);
+      border-radius: var(--radius-main);
+      overflow: hidden;
+      text-align: left;
+    }
+    .email-comparison table {
+      width: 100%;
+      table-layout: fixed;
+      border-spacing: 0;
+      background: var(--light-100);
+      color: var(--dark-900);
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    .email-comparison :is(th, td) {
+      padding: 0.875rem clamp(1rem, 3vw, 1.5rem);
+      text-align: left;
+    }
+    .email-comparison th {
+      padding-block: 1.125rem;
+      text-wrap: balance;
+      font: 700 1.375rem/1.25 var(--primary-family);
+    }
+    .email-comparison td { border-top: 1px solid var(--light-300); }
+    .comparison-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+    .comparison-item svg {
+      margin-top: 0.15rem;
+      color: var(--brand-500);
+    }
+    .email-comparison table:last-child {
+      color: var(--light-100);
+      background: var(--dark-900);
+    }
+    .email-comparison table:last-child td {
+      color: color-mix(in srgb, var(--light-100) 80%, transparent);
+      border-color: var(--dark-700);
+    }
+    .email-comparison table:last-child svg {
+      color: color-mix(in srgb, var(--brand-highlight) 45%, white);
+    }
+    .ml-embedded {
+      width: min(100%, 34rem);
+      min-width: 0;
+      container-type: inline-size;
+    }
+    @container (min-width: 28rem) {
+      .ml-embedded :global(.ml-form-formContent) {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+      .ml-embedded :global(.ml-form-fieldRow) {
+        margin: 0 !important;
+        min-width: 0;
+      }
+    }
+    .ml-embedded :global(.ml-form-embedWrapper) {
+      background-color: transparent !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+    .ml-embedded :global(.ml-form-embedBody),
+    .ml-embedded :global(.ml-form-successBody) {
+      padding: 0 !important;
+    }
+    .ml-embedded :global(.ml-form-successContent h4) {
+      margin: 0 0 0.5rem !important;
+      font: var(--h3-font-weight) var(--h3)/1.15 var(--primary-family) !important;
+      letter-spacing: var(--h3-letter-spacing);
+      color: var(--dark-900) !important;
+    }
+    .ml-embedded :global(.ml-form-successContent p) {
+      font: 500 1.125rem/1.5 var(--text-main-font-family) !important;
+      color: var(--dark-700) !important;
+      text-wrap: balance;
+    }
+    /* MailerLite injects unlayered styles with important declarations. */
+    .ml-embedded :global(input.form-control),
+    .ml-embedded :global(input.form-control)::placeholder {
+      font: 500 1rem/1.7 Satoshi, sans-serif !important;
+    }
+    .ml-embedded :global(input.form-control),
+    .ml-embedded :global(.ml-form-embedSubmit button.primary) {
+      border-radius: var(--radius-small) !important;
+    }
+    .ml-embedded :global(.ml-form-embedSubmit button.primary) {
+      background: var(--primary-button-background) !important;
+      color: var(--brand-text) !important;
+      font: 700 1.25rem/1.25 var(--primary-family) !important;
+      padding: 1rem 1.65rem !important;
+      @media (max-width: 47.99rem) {
+        font-size: 1.125rem !important;
+        min-height: 3.5625rem;
+        padding-inline: 1.7rem !important;
+      }
+    }
+    /* Scale Google's 304 × 78 widget down only when space is tight. */
+    .ml-embedded :global(.ml-form-recaptcha) {
+      float: none !important;
+      clear: both;
+      width: min(100%, 304px) !important;
+      margin-inline: 0 !important;
+      container-type: inline-size;
+    }
+    .ml-embedded :global(.g-recaptcha) {
+      width: 304px;
+      height: calc(100cqw * 78 / 304) !important;
+      transform-origin: top left !important;
+      transform: scale(tan(atan2(100cqw, 304px))) !important;
+    }
   }
 </style>

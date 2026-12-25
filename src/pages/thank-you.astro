@@ -1,14 +1,34 @@
 ---
-import EntranceReveal from "@/components/EntranceReveal.astro";
 import Site from "@/layouts/Site.astro";
+import TitleLine from "@/components/TitleLine.astro";
 import seo from "@/data/pages-seo.json";
-import Confirmation from "@/components/Confirmation.astro";
 ---
 
 <Site seo={seo["/thank-you/"]}>
-  <Confirmation>
-    <h1 data-reveal slot="title">Thanks for <span class="accent-text"> your message</span></h1>
-    <p data-reveal style="--enter-delay: 200ms">We prioritize responding to genuine inquiries from prospective clients. Please note that we may not respond to solicitations or service offers.</p>
-  </Confirmation>
-  <EntranceReveal />
+  <section class="grain page-band thanks">
+    <h1>
+      <TitleLine>Thanks for</TitleLine>{" "}
+      <TitleLine accent>your message</TitleLine>
+    </h1>
+    <p class="lead" data-reveal="copy">
+      We prioritize responding to genuine inquiries from prospective clients.
+      Please note that we may not respond to solicitations or service offers.
+    </p>
+    <figure data-reveal="copy">
+      <img
+        src="/wp-content/uploads/2024/12/Evan-Matthews-Matthews-Design.webp"
+        alt="Headshot of Evan Matthews, Owner of Matthews Design"
+        width="800"
+        height="799"
+        srcset="/wp-content/uploads/2024/12/Evan-Matthews-Matthews-Design.webp 800w, /wp-content/uploads/2024/12/Evan-Matthews-Matthews-Design-768x767.webp 768w"
+        sizes="(max-width: 767px) 100vw, (max-width: 1366px) 64vw, 900px"
+        loading="lazy"
+      />
+      <figcaption>
+        <strong>Evan Matthews</strong>
+        <br />
+        Matthews Design
+      </figcaption>
+    </figure>
+  </section>
 </Site>

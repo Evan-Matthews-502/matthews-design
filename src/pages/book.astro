@@ -1,4 +1,39 @@
 ---
 import SchedulingPage from "@/components/SchedulingPage.astro";
 ---
-<SchedulingPage mode="book" />
+<SchedulingPage mode="book">
+  <script>
+    import { iframeResizer } from "iframe-resizer";
+
+    // The booking form is a fixed dialog outside the calendar's normal flow.
+    const minimum = 500;
+    let previous = 0;
+    let remeasure: number;
+    iframeResizer({
+      checkOrigin: true,
+      minHeight: minimum,
+      heightCalculationMethod: "lowestElement",
+      onResized({ iframe, height: reported }) {
+        const height = Number(reported);
+        clearTimeout(remeasure);
+        // TidyCal's fixed branding follows the frame's bottom edge. Leave a
+        // one-pixel difference so the resizer detects when only that edge remains.
+        const edge = height === previous - 1;
+        previous = height;
+        if (edge && height > minimum) {
+          // Let the dialog finish closing before measuring the calendar again.
+          remeasure = window.setTimeout(() => {
+            previous = 0;
+            iframe.style.height = minimum + "px";
+            // Wait for the smaller viewport to reach the cross-origin frame.
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              iframe.contentWindow?.postMessage("[iFrameSizer]resize", "https://tidycal.com");
+            }));
+          }, 350);
+        } else {
+          iframe.style.height = Math.max(minimum, height - 1) + "px";
+        }
+      },
+    }, "#booking-calendar");
+  </script>
+</SchedulingPage>

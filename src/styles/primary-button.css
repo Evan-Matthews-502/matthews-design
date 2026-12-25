@@ -2,11 +2,12 @@
   .primary-button {
     position: relative;
     isolation: isolate;
-    background: linear-gradient(
+    --primary-button-background: linear-gradient(
       95deg,
       var(--brand-highlight) 5%,
       var(--brand-shadow) 90%
     );
+    background: var(--primary-button-background);
     transition: box-shadow 0.3s;
   }
   .primary-button-shadow {

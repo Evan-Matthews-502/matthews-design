@@ -1,6 +1,7 @@
 ---
 import Site from "../layouts/Site.astro";
 import Hero from "../components/Hero.astro";
+import Praise from "@/components/Praise.astro";
 import Process from "../components/Process.astro";
 import Comparison from "../components/Comparison.astro";
 import Reviews from "../components/Reviews.astro";
@@ -11,6 +12,7 @@ import Agency from "../components/Agency.astro";
 
 <Site>
   <Hero />
+  <Praise />
   <Process />
   <Comparison />
   <Reviews />
@@ -18,21 +20,3 @@ import Agency from "../components/Agency.astro";
   <Faq />
   <Agency />
 </Site>
-
-<script>
-  if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.setAttribute("data-entrance", "playing");
-        observer.unobserve(entry.target);
-      }
-    });
-    for (const element of document.querySelectorAll(
-      ".hero_wrap .intro > *, .hero_wrap md-carousel, .questions, .agency_wrap .booking_wrap",
-    )) {
-      element.setAttribute("data-entrance", "waiting");
-      observer.observe(element);
-    }
-  }
-</script>

@@ -1,7 +1,7 @@
 ---
 import Site from "./Site.astro";
+import TitleLine from "@/components/TitleLine.astro";
 import Confirmation from "@/components/Confirmation.astro";
-import EntranceReveal from "@/components/EntranceReveal.astro";
 import home from "@/data/home-seo.json";
 
 interface Props {
@@ -34,18 +34,63 @@ const seo = {
 <Site seo={seo}>
   <slot name="head" slot="head" />
   <Confirmation>
-    <h1 data-reveal slot="title"><slot name="title" /></h1>
-    <p data-reveal style="--enter-delay: 200ms">{description}</p>
-    <slot />
+    <div class:list={["newsletter-layout", { split: Astro.slots.has("comparison") }]}>
+      <div class="newsletter-intro">
+        <h1><TitleLine><slot name="title" /></TitleLine></h1>
+        <p data-reveal="copy">{description}</p>
+        <slot />
+      </div>
+      <slot name="comparison" />
+    </div>
   </Confirmation>
-  <EntranceReveal />
 </Site>
 
 <style>
   @layer components {
-    h1[data-reveal] {
+    .newsletter-intro {
+      display: grid;
+      justify-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+    .split {
+      display: grid;
+      width: min(100%, var(--max-width-main));
+      min-width: 0;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+      justify-items: center;
+    }
+    .split .newsletter-intro {
+      gap: 1rem;
+      width: 100%;
+      justify-items: start;
+      text-align: left;
+    }
+    .split p { text-wrap: balance; }
+    @media (max-width: 47.99rem) {
+      .split .newsletter-intro::after {
+        content: "";
+        justify-self: stretch;
+        border-top: 1px solid var(--light-300);
+      }
+    }
+    @media (min-width: 60rem) {
+      .split {
+        justify-items: start;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: clamp(2rem, 4vw, 4rem);
+      }
+    }
+    h1 {
+      font-size: 4.3rem;
+      letter-spacing: -0.02em;
       max-width: 22ch;
       text-wrap: balance;
+    }
+    @media (max-width: 767px) {
+      h1 { font-size: 2.5rem; }
     }
   }
 </style>

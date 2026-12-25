@@ -1,5 +1,7 @@
 ---
-import Section from "./Section.astro";
+import TitleLine from "./TitleLine.astro";
+import Stars from "./Stars.astro";
+import Byline from "./Byline.astro";
 import Carousel from "./Carousel.astro";
 import { homepageTestimonialIds } from "../data/home.json";
 import { testimonials } from "../data/testimonials.json";
@@ -10,94 +12,71 @@ const featured = homepageTestimonialIds.map((id) => {
 });
 ---
 
-<Section align="center" paddingBottom="none">
-  <h2>
-    What our <span class="accent-text">clients say</span>
-  </h2>
-  <Carousel label="Client testimonials" interval={5500} count={featured.length}>
+<section id="testimonials" class="page-band">
+  <h2 data-reveal><TitleLine>What our clients say</TitleLine></h2>
+  <Carousel label="Client testimonials" reviewCount={featured.length}>
     {featured.map((item) => (
-      <figure>
-        <div class="stars" aria-label="Five stars">
-          ★★★★★
+      <figure class="motion-rule" data-reveal="rule">
+        <div class="stars">
+          <Stars />
         </div>
-        <blockquote set:html={item.html} />
-        <figcaption>
-          <img {...item.image} loading="lazy" />
-          <span>
-            <b>{item.name}</b>
-            <br />
-            {item.company}
-          </span>
-        </figcaption>
+        <blockquote data-reveal="copy" set:html={item.html} />
+        <Byline item={item} />
       </figure>
     ))}
   </Carousel>
-</Section>
+</section>
 <style>
   @layer components {
+    section {
+      background: var(--light-200);
+    }
+    h2 {
+      padding-right: 130px;
+      padding-bottom: 56px;
+    }
     figure {
-      padding: var(--site-gutter);
-      border: var(--border-width) solid var(--border);
-      border-radius: var(--radius-main);
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: 16px;
+      scroll-snap-align: start;
+      border-top: var(--border-width) solid transparent;
+      padding-top: 24px;
     }
     .stars {
       color: var(--rating-gold);
-    }
-    figcaption {
-      display: flex;
-      gap: var(--space-3);
-      align-items: center;
-      margin-top: var(--space-4);
-    }
-    img {
-      width: 3rem;
-      height: 3rem;
-      border-radius: 50%;
-    }
-  }
-  @layer components {
-    figure {
-      text-align: center;
-      padding: var(--site-margin);
-      border-radius: var(--radius-card);
-      min-height: 26rem;
+      letter-spacing: 3px;
+      line-height: 20px;
     }
     blockquote {
-      text-wrap: balance;
-      margin-block: var(--space-4);
-      font-style: italic;
+      font-size: 1.125rem;
+      line-height: 1.45;
+      flex: 1;
     }
-    blockquote :global(em) {
-      font-style: normal;
-      color: var(--brand-shadow);
-      font-weight: bold;
-    }
-    figcaption {
-      flex-direction: column;
-      gap: 0.5rem;
-      font-size: 0.95rem;
-    }
-    figcaption img {
-      width: 5rem;
-      height: 5rem;
-    }
-  }
-  @layer components {
-    @media (max-width: 47.99rem) {
-      md-carousel {
-        width: min(calc(100vw - 2.5rem), 100%);
+    @media (max-width: 767px) {
+      h2 {
+        padding: 0 0 28px;
+        text-align: center;
       }
       figure {
-        padding-inline: 1.875rem;
+        --line-rule: none;
+        border-top: 0;
+        align-items: center;
+        gap: 6px;
+        scroll-snap-stop: always;
       }
-    }
-    blockquote :global(p) {
-      text-wrap: balance;
-      text-box: normal;
-    }
-    blockquote {
-      font: 500 1rem/1.7 var(--text-main-font-family);
-      color: var(--dark-900);
+      /* Only the selected review sets the height of the mobile track. */
+      figure[data-inactive] {
+        contain: size;
+        overflow: clip;
+      }
+      blockquote {
+        text-align: center;
+        flex: none;
+        margin-bottom: 10px;
+        text-wrap: pretty;
+      }
     }
   }
 </style>

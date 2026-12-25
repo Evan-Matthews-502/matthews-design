@@ -5,16 +5,16 @@ const options = "css-compatibility=true&email-links=true&h-align=left&no-title=t
 const url = `https://app.termageddon.com/api/policy/${policyKey}?${options}`;
 ---
 <div id="policy_embed_div" data-policy-key={policyKey} data-extra={options}>
-  Please wait while the policy is loaded. If it does not load, please
+  Please wait while the policy is loaded. If it does not load, please{" "}
   <a href={url} rel="nofollow noopener" target="_blank">click here to view the policy</a>.
 </div>
 <script is:inline defer src="https://app.termageddon.com/js/termageddon-init-compatibility.js"></script>
 
 <style is:global>
   /* Termageddon injects its compatibility stylesheet after rendering the embed. */
-  #policy_embed_div :is(h2, h3) { line-height: 1.7rem; text-box: normal; }
+  #policy_embed_div :is(h2, h3) { line-height: 1.2; text-box: normal; }
   #policy_embed_div .accordion-heading { color: var(--dark-900); }
-  #policy_embed_div a[href] { color: var(--brand-500); text-decoration: none; transition: color var(--link-transition); }
+  #policy_embed_div a[href] { color: var(--brand-500); text-decoration: none; }
   #policy_embed_div a[href]:is(:hover, :focus-visible) { color: var(--dark-900); }
   #policy_embed_div ul { list-style: disc; padding-left: 40px; }
   #policy_embed_div ol { list-style: decimal; padding-left: 40px; }

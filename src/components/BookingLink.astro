@@ -1,43 +1,12 @@
 ---
-import "@/styles/primary-button.css";
+import CalendarIcon from "./CalendarIcon.astro";
+interface Props {
+  label?: string;
+}
 const { label = "Book a 20-min Intro Call" } = Astro.props;
 ---
 
-<a
-  class:list={["booking_wrap", "primary-button", { "primary-button-shadow": Astro.props.deepShadow }]}
-  href="/book/"
->
-  <img src="/icons/calendar.svg" width="21" height="21" alt="" />
-  <span>{label}</span>
+<a class="action" href="/book/">
+  <CalendarIcon />
+  {label}
 </a>
-<style>
-  @layer components {
-    .booking_wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65em;
-      padding: 1rem 1.65rem;
-      border-radius: var(--radius-small);
-      color: var(--brand-text);
-      font: 700 1.1rem/1.4 var(--primary-family);
-      text-decoration: none;
-    }
-    .booking_wrap img {
-      width: 1.3rem;
-      height: auto;
-    }
-    .booking_wrap span {
-      margin-top: -0.094rem;
-    }
-
-  }
-  @layer components {
-    @media (max-width: 47.99rem) {
-      .booking_wrap {
-        font-size: 0.9rem;
-        min-height: 3.5625rem;
-        padding-inline: 1.7rem;
-      }
-    }
-  }
-</style>

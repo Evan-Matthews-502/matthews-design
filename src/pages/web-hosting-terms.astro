@@ -1,110 +1,738 @@
 ---
 import Site from "@/layouts/Site.astro";
+import TitleLine from "@/components/TitleLine.astro";
+import Disclosure from "@/components/Disclosure.astro";
 import seo from "@/data/pages-seo.json";
-import LegalPage from "@/components/LegalPage.astro";
 ---
 
 <Site seo={seo["/web-hosting-terms/"]}>
-  <LegalPage title="Web Hosting Terms">
-<p><em>Last Updated 1.20.2023​</em></p>
-<p>These Terms of Service (the “Agreement”) are an agreement between Matthews Design, LLC (“Matthews Design” or “us” or “our”) and you (“User” or “you” or “your”). This Agreement sets forth the general terms and conditions of your use of the products and services made available by Matthews Design and of the matthewsdesign.co website (collectively, the “Services”). By using the Services, you agree to be bound by this Agreement. If you do not agree to abide by the terms of this Agreement, you are not authorized to use or access the Services.</p>
-<p><strong>Account Eligibility</strong></p>
-<p>By registering for or using the Services, you represent and warrant that:</p>
-<p>You are eighteen (18) years of age or older. The Services are intended solely for Users who are eighteen (18) years of age or older. Any registration, use of or access to the Services, by anyone under eighteen (18) is unauthorized and is a violation of this Agreement.</p>
-<p>If you use the Services on behalf of another party you agree that you are authorized to bind such other party to this Agreement and to act on such other party’s behalf with respect to any actions you take in connection with the Services.</p>
-<p>It is your responsibility to provide accurate, current, and complete information when setting up your hosting account, including a valid email address. If there is ever an abuse issue or we need to contact you, we will use the primary email address we have on file. It is your responsibility to ensure that the contact information for your account, including any domain accounts is accurate, correct and complete at all times. Matthews Design is not responsible for any lapse in the Services, including without limitation, any lapsed domain registrations due to outdated contact information being associated with the domain. If you need to verify or change your contact information, please contact our team via email. Providing false contact information of any kind may result in the termination of your account.</p>
-<p>You agree to be fully responsible for all use of your account and for any actions that take place through your account. It is your responsibility to maintain the confidentiality of your password and other information related to the security of your account. Any dedicated IP order in addition to those provided with a hosting package may be subject to IP justification. IP justification practices are subject to change to remain in compliance with the policies of the American Registry for Internet Numbers (ARIN). We reserve the right to deny any dedicated IP request based on insufficient justification or current IP utilization.</p>
-<p><strong>Matthews Design Content</strong></p>
-<p>Except for User Content (as defined below), all content available through the Services, including designs, text, graphics, images, video, information, software, audio and other files, and their selection and arrangement, and all software used to provide the Services (collectively, “Matthews Design Content”), are the proprietary property of Matthews Design or Matthews Design’s licensors. Matthews Design Content may not be modified, copied, distributed, framed, reproduced, republished, downloaded, scraped, displayed, posted, transmitted, sold or exploited for any purpose in any form or by any means, in whole or in part, other than as expressly permitted in this Agreement. You may not, directly or indirectly, reverse engineer, decompile, disassemble or otherwise attempt to derive source code or other trade secrets from any Matthews Design Content. Any use of Matthews Design Content, other than as specifically authorized herein, is prohibited and will automatically terminate your rights to use the Services and any Matthews Design Content. All rights to use Matthews Design Content that are not expressly granted in this Agreement are reserved by Matthews Design and Matthews Design’s licensors.</p>
-<p><strong>User Content</strong></p>
-<p>You may be able to upload, store, publish, display and distribute information, text, photos, videos and other content on or through the Services (collectively, “User Content”). User Content includes any content posted by you or by users of any of your websites hosted through the Services (“User Websites”). You are solely responsible for any and all User Content and any transactions or other activities conducted on or through User Websites. By posting or distributing User Content on or through the Services, you represent and warrant to Matthews Design that (i) you have all the necessary rights to post or distribute such User Content, and (ii) your posting or distribution of such User Content does not infringe or violate the rights of any third party.</p>
-<p>Solely for purposes of providing the Services, you hereby grant to Matthews Design a non-exclusive, royalty-free, worldwide right and license to: (i) use, reproduce, publicly perform, publicly display, modify, translate, excerpt (in whole or in part), publish and distribute User Content; and (ii) make archival or back-up copies of User Content and User Websites. Except for the rights expressly granted herein, Matthews Design does not acquire any right, title or interest in or to the User Content, all of which shall remain solely with you.</p>
-<p>Matthews Design exercises no control over, and accepts no responsibility for, User Content or the content of any information passing through Matthews Design’s computers, network hubs and points of presence or the Internet. Matthews Design does not monitor User Content. However, you acknowledge and agree that Matthews Design may, but is not obligated to, immediately take any corrective action in Matthews Design’s sole discretion, including without limitation removal of all or a portion of the User Content or User Websites, and suspend or terminate any and all Services without refund if you violate the terms of this Agreement. You hereby agree that Matthews Design shall have no liability due to any corrective action that Matthews Design may take.</p>
-<h2><strong>Third Party Products and Services</strong></h2>
-<p><strong>Third Party Providers</strong></p>
-<p>Matthews Design may offer certain third party products and services. Such products and services may be subject to the terms and conditions of the third party provider. Discounts, promotions and special third party offers may be subject to additional restrictions and limitations by the third party provider. You should confirm the terms of any purchase and the use of goods or services with the specific third party provider with whom you are dealing.</p>
-<p>Matthews Design does not make any representations or warranties regarding, and is not liable for, the quality, availability, or timeliness of goods or services provided by a third party provider. You undertake all transactions with these third party providers at your own risk. We do not warrant the accuracy or completeness of any information regarding third party providers. Matthews Design is not an agent, representative, trustee or fiduciary of you or the third party provider in any transaction.</p>
-<p><strong>Matthews Design as Reseller or Licensor</strong></p>
-<p>Matthews Design may act as a reseller or licensor of certain third party services, hardware, software and equipment used in connection with the Services (“Non-Matthews Design Products”). Matthews Design shall not be responsible for any changes in the Services that cause any Non-Matthews Design Products to become obsolete, require modification or alteration, or otherwise affect the performance of the Services. Any malfunction or manufacturer’s defects of Non-Matthews Design Products, either sold, licensed or provided by Matthews Design to you will not be deemed a breach of Matthews Design’s obligations under this Agreement. Any rights or remedies you may have regarding the ownership, licensing, performance or compliance of any Non-Matthews Design Product are limited to those rights extended to you by the manufacturer of such Non-Matthews Design Product. You are entitled to use any Non-Matthews Design Product supplied by Matthews Design only in connection with your use of the Services as permitted under this Agreement. You shall make no attempt to copy, alter, reverse engineer, or tamper with such Non-Matthews Design Product or to use it other than in connection with the Services. You shall not resell, transfer, export or re-export any Non-Matthews Design Product, or any technical data derived therefrom, in violation of any applicable law, rules or regulations.</p>
-<p><strong>Third Party Websites</strong></p>
-<p>The Services may contain links to other websites that are not owned or controlled by Matthews Design (“Third Party Sites”), as well as articles, photographs, text, graphics, pictures, designs, sound, video, information, and other content or items belonging to or originating from third parties (“Third Party Content”). We are not responsible for any Third Party Sites or Third Party Content accessed through the Services. Third Party Sites and Third Party Content are not investigated, monitored or checked for accuracy, appropriateness, or completeness by us. If you decide to access Third Party Sites or to access or use any Third Party Content, you do so at your own risk and you should be aware that our terms and policies no longer govern. You should review the applicable third party’s terms and policies, including privacy and data gathering practices of any website to which you navigate.</p>
-<p><strong>Prohibited Persons (Countries, Entities, And Individuals).</strong></p>
-<p>The U.S. Department of the Treasury, through the Office of Foreign Assets Control (“OFAC”), prohibits U.S. companies from engaging in all or certain commercial activities with certain sanctioned countries (each a “Sanctioned Country”) and certain individuals, organizations or entities, including without limitation, certain “Specially Designated Nationals” (“SDN”) listed by OFAC. If you are located in a Sanctioned Country or are listed as an SDN, you are prohibited from registering or signing up with, subscribing to, or using the Services. Unless otherwise provided with explicit permission, Matthews Design also does not register, and prohibits the use of any of our Services in connection with, any Country-Code Top Level Domain Name (“ccTLD”) for any Sanctioned Country.</p>
-<p><strong>Account Security and Matthews Design Systems.</strong></p>
-<p>It is your responsibility to ensure that scripts/programs installed under your account are secure and permissions of directories are set properly, regardless of the installation method. When at all possible, set permissions on most directories to 755 or as restrictive as possible. Users are ultimately responsible for all actions taken under their account. This includes the compromise of credentials such as user name and password. You are required to use a secure password. If a weak password is used, your account may be suspended until you agree to use a more secure password. Audits may be done to prevent weak passwords from being used. If an audit is performed, and your password is found to be weak, we will notify you and allow time for you to change or update your password before suspending your account.</p>
-<p>The Services, including all related equipment, networks and network devices are provided only for authorized customer use. Matthews Design may, but is not obligated to, monitor our systems, including without limitation, to ensure that use is authorized, to facilitate protection against unauthorized access, and to verify security procedures, survivability, and operational security. During monitoring, information may be examined, recorded, copied and used for authorized purposes. By using the Services, you consent to monitoring for these purposes.</p>
-<p>Any account found connecting to a third party network or system without authorization from the third party is subject to suspension. Access to networks or systems outside of your direct control requires the express written consent of the third party. Matthews Design may, at our discretion, request documentation to prove that your access to a third party network or system is authorized. Any account that is found to be compromised may be disabled and/or terminated. If you do not clean up your account after being notified by Matthews Design of an ongoing issue, we reserve the right to keep your account disabled. Upon your request, Matthews Design may clean-up your account for an additional fee.</p>
-<p>Matthews Design reserves the right to migrate your account from one data center to another in order to comply with applicable data center policies, local law or for technical or other reasons without notice.</p>
-<p><strong>HIPAA Disclaimer. We are not “HIPAA compliant.”</strong></p>
-<p>You are solely responsible for any applicable compliance with federal or state laws governing the privacy and security of personal data, including medical or other sensitive data. You acknowledge that the Services may not be appropriate for the storage or control of access to sensitive data, such as information about children or medical or health information. Matthews Design does not control or monitor the information or data you store on, or transmit through, the Services. We specifically disclaim any representation or warranty that the Services, as offered, comply with the federal Health Insurance Portability and Accountability Act (“HIPAA”). Customers requiring secure storage of “protected health information” as defined under HIPAA are expressly prohibited from using the Services for such purposes. Storing and permitting access to “protected health information” is a material violation of this Agreement, and grounds for immediate account termination. We do not sign “Business Associate Agreements” and you agree that Matthews Design is not a Business Associate or subcontractor or agent of yours pursuant to HIPAA. If you have questions about the security of your data, you should contact <a href="mailto:evan@matthewsdesign.co">evan@matthewsdesign.co</a>.</p>
-<p><strong>Compatibility with the Services</strong></p>
-<p>You agree to cooperate fully with Matthews Design in connection with Matthews Design’s provision of the Services. It is solely your responsibility to provide any equipment or software that may be necessary for your use of the Services. To the extent that the performance of any of our obligations under this Agreement may depend upon your performance of your obligations, Matthews Design is not responsible for any delays due to your failure to timely perform your obligations.</p>
-<p>You are solely responsible for ensuring that all User Content and User Websites are compatible with the hardware and software used by Matthews Design to provide the Services, which may be changed by Matthews Design from time to time in our sole discretion.</p>
-<p>You are solely responsible for backing-up all User Content, including but not limited to, any User Websites. Matthews Design does not warrant that we back-up any User Content, and you agree to accept the risk of loss of any and all User Content.</p>
-<h2><strong>Billing and Payment Information</strong></h2>
-<p><strong>Prepayment.</strong></p>
-<p>It is your responsibility to ensure that your payment information is up to date, and that all invoices are paid on time. You agree to pay for the Services in advance of the time period during which such Services are provided. Subject to applicable laws, rules, and regulations, payments received will be first applied to the oldest outstanding invoice in your billing account.</p>
-<p><strong>Autorenewal.</strong></p>
-<p>Unless otherwise provided, you agree that until and unless you notify Matthews Design of your desire to cancel the Services, you will be billed on an automatically recurring basis to prevent any disruption to your Services, using your credit card or other billing information on file with us.</p>
-<p><strong>Taxes.</strong></p>
-<p>Listed fees for the Services do not include any applicable sales, use, revenue, excise or other taxes imposed by any taxing authority. Any applicable taxes will be added to Matthews Design’s invoice as a separate charge to be paid by you. All fees are non-refundable when paid unless otherwise stated.</p>
-<p><strong>Late Payment.</strong></p>
-<p>All invoices must be paid within fifteen (15) days of the invoice due date. Any invoice that is outstanding for more than fifteen (15) days may result in the suspension or termination of Services. Access to the account will not be restored until payment has been received. If you fail to pay the fees as specified herein, Matthews Design may suspend or terminate your account and pursue the collection costs incurred by Matthews Design, including without limitation, any arbitration and legal fees, and reasonable attorneys’ fees. Matthews Design will not activate new orders or activate new packages for customers who have an outstanding balance on their account.</p>
-<p><strong>Fraud.</strong></p>
-<p>It is a violation of this Agreement for you to misuse or fraudulently use credit cards, charge cards, electronic funds transfers, electronic checks, or any other payment method. Matthews Design may report any such misuse or fraudulent use, as determined in Matthews Design’s sole discretion, to governmental and law enforcement authorities, credit reporting services, financial institutions and/or credit card companies.</p>
-<p><strong>Invoice Disputes.</strong></p>
-<p>You have sixty (60) days to dispute any charge or payment processed by Matthews Design. If you have any questions concerning a charge on your account, our billing department directly for assistance.</p>
-<h2><strong>Cancellations and Refunds</strong></h2>
-<p><strong>Cancellation Process.</strong></p>
-<p>You may terminate or cancel the Services by giving Matthews Design written notice via the cancellation form provided. In such event: (i) you shall be obligated to pay all fees and charges accrued prior to the effectiveness of such cancellation and (ii) Matthews Design may, in our sole discretion, refund all pre-paid fees for basic hosting services for the full months remaining after the effectiveness of such cancellation (i.e. no partial month fees shall be refunded) less any setup fees, applicable taxes and any discount applied for prepayment, provided that you are not in breach of this Agreement.</p>
-<p>Once we receive your cancellation form and have confirmed all necessary information with you via email, we will inform you in writing (typically email) that your account has been canceled.</p>
-<p><strong>Refunds</strong></p>
-<p>Refunds will be honored when requested within thirty (30) days of activating or renewing your hosting account. Refunds requested after thirty (30) days will be denied.</p>
-<p><strong>Foreign Currencies.</strong></p>
-<p>Exchange rate fluctuations for international payments are constant and unavoidable. All refunds are processed in U.S. dollars and will reflect the exchange rate in effect on the date of the refund. All refunds are subject to this fluctuation and Matthews Design is not responsible for any change in exchange rates between the time of payment and the time of refund.</p>
-<p><strong>Termination</strong></p>
-<p>Matthews Design may terminate your access to the Services, in whole or in part, without notice in the event that: (i) you fail to pay any fees due; (ii) you violate this Agreement; (iii) your conduct may harm Matthews Design or others or cause Matthews Design or others to incur liability, as determined by Matthews Design in our sole discretion; or (iv) as otherwise specified in this Agreement. In such event, Matthews Design shall not refund to you any fees paid in advance of such termination, and you shall be obligated to pay all fees and charges accrued prior to the effectiveness of such termination. Additionally, Matthews Design may charge you for all fees due for the Services for the remaining portion of the then current term.</p>
-<p>UPON TERMINATION OF THE SERVICES FOR ANY REASON, USER CONTENT, USER WEBSITES, AND OTHER DATA WILL BE DELETED.</p>
-<h2><strong>CPU, Bandwidth and Disk Usage</strong></h2>
-<p><strong>Permitted CPU and Disk Usage.</strong></p>
-<p>All use of hosting space provided by Matthews Design is subject to the terms of this Agreement and the Acceptable Use Policy. Shared hosting space may only be used for web files, active email and content of User Websites. Shared hosting space may not be used for storage (whether of media, emails, or other data), including, as offsite storage of electronic files, email or FTP hosts. Matthews Design expressly reserves the right to review every shared account for excessive usage of CPU, disk space and other resources that may be caused by a violation of this Agreement or the Acceptable Use Policy. Matthews Design may, in our sole discretion, terminate access to the Services, apply additional fees, or remove or delete User Content for those accounts that are found to be in violation of Matthews Design’s terms and conditions.</p>
-<p><strong>Price Change</strong></p>
-<p>Matthews Design reserves the right to change prices, the annual payment amount, or any other charges at any time. We will provide you with at least thirty (30) days’ notice before charging you with any price change. It is your sole responsibility to periodically review billing information provided by Matthews Design through the user billing tool or through other methods of communication, including notices sent or posted by Matthews Design.</p>
-<p><strong>Limitation of Liability</strong></p>
-<p>IN NO EVENT WILL Matthews Design ITS DIRECTORS, EMPLOYEES OR AGENTS BE LIABLE TO YOU OR ANY THIRD PERSON FOR ANY INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, SPECIAL OR PUNITIVE DAMAGES, INCLUDING FOR ANY LOST PROFITS OR LOST DATA ARISING FROM YOUR USE OF THE SERVICES, OR ANY USER CONTENT, USER WEBSITES OR OTHER MATERIALS ACCESSED OR DOWNLOADED THROUGH THE SERVICES, EVEN IF Matthews Design IS AWARE OR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
-<p>NOTWITHSTANDING ANYTHING TO THE CONTRARY CONTAINED HEREIN, Matthews Design’s LIABILITY TO YOU, OR ANY PARTY CLAIMING THROUGH YOU, FOR ANY CAUSE WHATSOEVER, AND REGARDLESS OF THE FORM OF THE ACTION, IS LIMITED TO THE AMOUNT PAID, IF ANY, BY YOU TO Matthews Design FOR THE SERVICES IN THE THREE (3) MONTHS PRIOR TO THE INITIAL ACTION GIVING RISE TO LIABILITY. THIS IS AN AGGREGATE LIMIT. THE EXISTENCE OF MORE THAN ONE CLAIM HEREUNDER WILL NOT INCREASE THIS LIMIT.</p>
-<p><strong>Indemnification</strong></p>
-<p>You agree to indemnify, defend and hold harmless Matthews Design, our affiliates, and their respective officers, directors, employees and agents (each an “Indemnified Party” and, collectively, the “Indemnified Parties”) from and against any and all claims, damages, losses, liabilities, suits, actions, demands, proceedings (whether legal or administrative), and expenses (including, but not limited to, reasonable attorney’s fees) threatened, asserted, or filed by a third party against any of the Indemnified Parties arising out of or relating to (i) your use of the Services, (ii) any breach or violation by you of this Agreement; or (iii) any acts or omissions by you. The terms of this section shall survive any termination of this Agreement.</p>
-<p><strong>Arbitration</strong></p>
-<p>By using the Services, you hereby submit to the exclusive jurisdiction of the American Arbitration Association (“AAA”) in connection with any dispute relating to, concerning or arising out of this Agreement. The arbitration will be conducted before a single arbitrator chosen by Matthews Design and will be held at the AAA location chosen by Matthews Design in Kentucky. Payment of all filing, administrative and arbitrator fees will be governed by the AAA’s rules, unless otherwise stated in this paragraph. In the event you are able to demonstrate that the costs of arbitration will be prohibitive as compared to the costs of litigation, Matthews Design will pay as much of your filing, administrative, and arbitrator fees in connection with the arbitration as the arbitrator deems necessary to prevent the arbitration from being cost-prohibitive. The arbitration before the AAA shall proceed solely on an individual basis without the right for any claims to be arbitrated on a class action basis or on bases involving claims brought in a purported representative capacity on behalf of others. The Federal Arbitration Act, and not any state arbitration law, governs all arbitration under this paragraph. All decisions rendered by the arbitrator will be binding and final. The arbitrator’s award is final and binding on all parties. The arbitrator’s authority to resolve and make written awards is limited to claims between you and Matthews Design alone. Claims may not be joined or consolidated unless agreed to in writing by all parties. No arbitration award or decision will have any preclusive effect as to issues or claims in any dispute with anyone who is not a named party to the arbitration. If you initiate litigation or any other proceeding against Matthews Design in violation of this paragraph, you agree to pay Matthews Design’s reasonable costs and attorneys’ fees incurred in connection with our enforcement of this paragraph.</p>
-<p><strong>Independent Contractor</strong></p>
-<p>Matthews Design and User are independent contractors and nothing contained in this Agreement places Matthews Design and User in the relationship of principal and agent, partners or joint venturers. Neither party has, expressly or by implication, or may represent itself as having, any authority to make contracts or enter into any agreements in the name of the other party, or to obligate or bind the other party in any manner whatsoever.</p>
-<p><strong>Governing Law; Jurisdiction</strong></p>
-<p>Any controversy or claim arising out of or relating to this Agreement, the formation of this Agreement or the breach of this Agreement, including any claim based upon an alleged tort, shall be governed by the substantive laws of the State of Kentucky. The United Nations Convention on Contracts for the International Sale of Goods does not apply to this Agreement.</p>
-<p><strong>Disclaimer</strong></p>
-<p>Matthews Design shall not be responsible for any damages your business may suffer. Matthews Design makes no warranties of any kind, expressed or implied for the Services. Matthews Design disclaims any warranty of merchantability or fitness for a particular purpose, including loss of data resulting from delays, delivery failures, wrong deliveries, and any and all service interruptions caused by Matthews Design or our employees.</p>
-<p><strong>Backups and Data Loss</strong></p>
-<p>Your use of the Services is at your sole risk. Matthews Design has access to historical backups of your website going back fourteen (14) days. Matthews Design is not responsible for files and/or data residing on your account. You agree to take full responsibility for all files and data transferred and to maintain all appropriate backup of files and data stored on Matthews Design’s servers.</p>
-<p><strong>Limited Warranty</strong></p>
-<p>THE SERVICES PROVIDED UNDER THIS AGREEMENT ARE PROVIDED ON AN “AS IS” AND “AS AVAILABLE BASIS.” EXCEPT AS EXPRESSLY PROVIDED IN THIS SECTION, Matthews Design AND OUR AFFILIATES, EMPLOYEES, AGENTS, SUPPLIERS AND LICENSORS DISCLAIM ALL WARRANTIES OF ANY KIND, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT, FOR THE SERVICES PROVIDED HEREUNDER. Matthews Design AND OUR AFFILIATES, EMPLOYEES, AGENTS, SUPPLIERS AND LICENSORS MAKE NO REPRESENTATIONS OR WARRANTIES (I) THAT THE SERVICES WILL BE UNINTERRUPTED, ERROR FREE OR COMPLETELY SECURE; (II) AS TO THE RESULTS THAT MAY BE OBTAINED FROM THE USE OF THE SERVICES; OR (III) AS TO THE ACCURACY, RELIABILITY OR CONTENT OF ANY INFORMATION PROVIDED THROUGH THE SERVICES. Matthews Design AND OUR AFFILIATES, EMPLOYEES, AGENTS, SUPPLIERS AND LICENSORS ARE NOT LIABLE, AND EXPRESSLY DISCLAIMS ANY LIABILITY, FOR THE CONTENT OF ANY DATA TRANSFERRED EITHER TO OR FROM USERS OR STORED BY USERS ON OR THROUGH THE SERVICES. THE TERMS OF THIS SECTION SHALL SURVIVE ANY TERMINATION OF THIS AGREEMENT.</p>
-<p><strong>Disclosure to Law Enforcement</strong></p>
-<p>Matthews Design may disclose User information to law enforcement agencies without further consent or notification to the User upon lawful request from such agencies. We cooperate fully with law enforcement agencies.</p>
-<p><strong>Entire Agreement.</strong></p>
-<p>This Agreement, including documents incorporated herein by reference, supersedes all prior discussions, negotiations and agreements between the parties with respect to the subject matter hereof, and this Agreement constitutes the sole and entire agreement between the parties with respect to the matters covered hereby.</p>
-<p><strong>Headings.</strong></p>
-<p>The headings herein are for convenience only and are not part of this Agreement.</p>
-<p><strong>Changes to the Agreement or the Services</strong></p>
-<p>Matthews Design may modify, add, or delete portions of this Agreement at any time. Any revisions to this Agreement will become effective when posted unless otherwise provided. You agree to any modification to this Agreement by continuing to use the Services after the effective date of any such modification.</p>
-<p>Matthews Design reserves the right to modify, change, or discontinue any aspect of the Services at any time.</p>
-<p><strong>Severability</strong></p>
-<p>If any provision or portion of any provision of this Agreement is found to be illegal, invalid or unenforceable by a court of competent jurisdiction, the remaining provisions or portions (unless otherwise specified) thereof shall remain in full force and effect.</p>
-<p><strong>Waiver</strong></p>
-<p>No failure or delay by you or Matthews Design to exercise any right or remedy hereunder shall operate as a waiver thereof, nor shall any single or partial exercise of any right or remedy preclude any other or further exercise of any right or remedy. No express waiver of, or assent to, any breach of or default in any term or condition of this Agreement by any party hereto shall constitute a waiver of, or an assent to, any succeeding breach of or default in the same or any other term or condition hereof.</p>
-<p><strong>Assignment; Successors</strong></p>
-<p>You may not assign or transfer this Agreement or any of your rights or obligations hereunder, without the prior written consent of Matthews Design. Any attempted assignment in violation of this Agreement shall be null and void and of no force or effect whatsoever. Matthews Design may assign our rights and obligations under this Agreement, and may engage subcontractors or agents in performing our duties and exercising our rights hereunder, without the consent of User. This Agreement shall be binding upon and shall inure to the benefit of the parties hereto and their respective successors and permitted assigns.</p>
-<p><strong>Force Majeure</strong></p>
-<p>Neither party is liable for any default or delay in the performance of any of its obligations under this Agreement (other than failure to make payments when due) if such default or delay is caused, directly or indirectly, by forces beyond such party’s reasonable control, including, without limitation, fire, flood, acts of God, labor disputes, accidents, acts of war or terrorism, interruptions of transportation or communications, supply shortages or the failure of any third party to perform any commitment relative to the production or delivery of any equipment or material required for such party to perform its obligations hereunder.</p>
-<p><strong>Third-Party Beneficiaries</strong></p>
-<p>Except as otherwise expressly provided in this Agreement, nothing in this Agreement is intended, nor shall anything herein be construed to confer any rights in any person other than the parties hereto and their respective successors and permitted assigns. Notwithstanding the foregoing, user acknowledges and agrees that any supplier of a third-party product or service that is identified as a third-party beneficiary in the service description, is an intended third-party beneficiary of the provisions set forth in this Agreement as they relate specifically to its products or services and shall have the right to enforce directly the terms and conditions of this Agreement with respect to its products or services against user as if it were a party to this Agreement.</p>
-  </LegalPage>
+  <article>
+    <div class="grain page-band">
+      <h1><TitleLine>Web Hosting Terms</TitleLine></h1>
+      <p class="lead" data-reveal="copy">Last Updated 1.20.2023</p>
+    </div>
+    <div class="terms page-band" data-copy-group>
+      <p>
+        These Terms of Service (the “Agreement”) are an agreement between
+        Matthews Design, LLC (“Matthews Design” or “us” or “our”) and you
+        (“User” or “you” or “your”). This Agreement sets forth the general terms
+        and conditions of your use of the products and services made available
+        by Matthews Design and of the matthewsdesign.co website (collectively,
+        the “Services”). By using the Services, you agree to be bound by this
+        Agreement. If you do not agree to abide by the terms of this Agreement,
+        you are not authorized to use or access the Services.
+      </p>
+      <div class="group" data-reveal="rules">
+        <Disclosure title="Account Eligibility" open>
+          <p>
+            By registering for or using the Services, you represent and warrant
+            that:
+          </p>
+          <p>
+            You are eighteen (18) years of age or older. The Services are
+            intended solely for Users who are eighteen (18) years of age or
+            older. Any registration, use of or access to the Services, by anyone
+            under eighteen (18) is unauthorized and is a violation of this
+            Agreement.
+          </p>
+          <p>
+            If you use the Services on behalf of another party you agree that
+            you are authorized to bind such other party to this Agreement and to
+            act on such other party’s behalf with respect to any actions you
+            take in connection with the Services.
+          </p>
+          <p>
+            It is your responsibility to provide accurate, current, and complete
+            information when setting up your hosting account, including a valid
+            email address. If there is ever an abuse issue or we need to contact
+            you, we will use the primary email address we have on file. It is
+            your responsibility to ensure that the contact information for your
+            account, including any domain accounts is accurate, correct and
+            complete at all times. Matthews Design is not responsible for any
+            lapse in the Services, including without limitation, any lapsed
+            domain registrations due to outdated contact information being
+            associated with the domain. If you need to verify or change your
+            contact information, please contact our team via email. Providing
+            false contact information of any kind may result in the termination
+            of your account.
+          </p>
+          <p>
+            You agree to be fully responsible for all use of your account and
+            for any actions that take place through your account. It is your
+            responsibility to maintain the confidentiality of your password and
+            other information related to the security of your account. Any
+            dedicated IP order in addition to those provided with a hosting
+            package may be subject to IP justification. IP justification
+            practices are subject to change to remain in compliance with the
+            policies of the American Registry for Internet Numbers (ARIN). We
+            reserve the right to deny any dedicated IP request based on
+            insufficient justification or current IP utilization.
+          </p>
+        </Disclosure>
+        <Disclosure title="Matthews Design Content">
+          <p>
+            Except for User Content (as defined below), all content available
+            through the Services, including designs, text, graphics, images,
+            video, information, software, audio and other files, and their
+            selection and arrangement, and all software used to provide the
+            Services (collectively, “Matthews Design Content”), are the
+            proprietary property of Matthews Design or Matthews Design’s
+            licensors. Matthews Design Content may not be modified, copied,
+            distributed, framed, reproduced, republished, downloaded, scraped,
+            displayed, posted, transmitted, sold or exploited for any purpose in
+            any form or by any means, in whole or in part, other than as
+            expressly permitted in this Agreement. You may not, directly or
+            indirectly, reverse engineer, decompile, disassemble or otherwise
+            attempt to derive source code or other trade secrets from any
+            Matthews Design Content. Any use of Matthews Design Content, other
+            than as specifically authorized herein, is prohibited and will
+            automatically terminate your rights to use the Services and any
+            Matthews Design Content. All rights to use Matthews Design Content
+            that are not expressly granted in this Agreement are reserved by
+            Matthews Design and Matthews Design’s licensors.
+          </p>
+        </Disclosure>
+        <Disclosure title="User Content">
+          <p>
+            You may be able to upload, store, publish, display and distribute
+            information, text, photos, videos and other content on or through
+            the Services (collectively, “User Content”). User Content includes
+            any content posted by you or by users of any of your websites hosted
+            through the Services (“User Websites”). You are solely responsible
+            for any and all User Content and any transactions or other
+            activities conducted on or through User Websites. By posting or
+            distributing User Content on or through the Services, you represent
+            and warrant to Matthews Design that (i) you have all the necessary
+            rights to post or distribute such User Content, and (ii) your
+            posting or distribution of such User Content does not infringe or
+            violate the rights of any third party.
+          </p>
+          <p>
+            Solely for purposes of providing the Services, you hereby grant to
+            Matthews Design a non-exclusive, royalty-free, worldwide right and
+            license to: (i) use, reproduce, publicly perform, publicly display,
+            modify, translate, excerpt (in whole or in part), publish and
+            distribute User Content; and (ii) make archival or back-up copies of
+            User Content and User Websites. Except for the rights expressly
+            granted herein, Matthews Design does not acquire any right, title or
+            interest in or to the User Content, all of which shall remain solely
+            with you.
+          </p>
+          <p>
+            Matthews Design exercises no control over, and accepts no
+            responsibility for, User Content or the content of any information
+            passing through Matthews Design’s computers, network hubs and points
+            of presence or the Internet. Matthews Design does not monitor User
+            Content. However, you acknowledge and agree that Matthews Design
+            may, but is not obligated to, immediately take any corrective action
+            in Matthews Design’s sole discretion, including without limitation
+            removal of all or a portion of the User Content or User Websites,
+            and suspend or terminate any and all Services without refund if you
+            violate the terms of this Agreement. You hereby agree that Matthews
+            Design shall have no liability due to any corrective action that
+            Matthews Design may take.
+          </p>
+        </Disclosure>
+      </div>
+      <h2 data-reveal><TitleLine><strong>Third Party Products and Services</strong></TitleLine></h2>
+      <div class="group" data-reveal="rules">
+        <Disclosure title="Third Party Providers">
+          <p>
+            Matthews Design may offer certain third party products and services.
+            Such products and services may be subject to the terms and
+            conditions of the third party provider. Discounts, promotions and
+            special third party offers may be subject to additional restrictions
+            and limitations by the third party provider. You should confirm the
+            terms of any purchase and the use of goods or services with the
+            specific third party provider with whom you are dealing.
+          </p>
+          <p>
+            Matthews Design does not make any representations or warranties
+            regarding, and is not liable for, the quality, availability, or
+            timeliness of goods or services provided by a third party provider.
+            You undertake all transactions with these third party providers at
+            your own risk. We do not warrant the accuracy or completeness of any
+            information regarding third party providers. Matthews Design is not
+            an agent, representative, trustee or fiduciary of you or the third
+            party provider in any transaction.
+          </p>
+        </Disclosure>
+        <Disclosure title="Matthews Design as Reseller or Licensor">
+          <p>
+            Matthews Design may act as a reseller or licensor of certain third
+            party services, hardware, software and equipment used in connection
+            with the Services (“Non-Matthews Design Products”). Matthews Design
+            shall not be responsible for any changes in the Services that cause
+            any Non-Matthews Design Products to become obsolete, require
+            modification or alteration, or otherwise affect the performance of
+            the Services. Any malfunction or manufacturer’s defects of
+            Non-Matthews Design Products, either sold, licensed or provided by
+            Matthews Design to you will not be deemed a breach of Matthews
+            Design’s obligations under this Agreement. Any rights or remedies
+            you may have regarding the ownership, licensing, performance or
+            compliance of any Non-Matthews Design Product are limited to those
+            rights extended to you by the manufacturer of such Non-Matthews
+            Design Product. You are entitled to use any Non-Matthews Design
+            Product supplied by Matthews Design only in connection with your use
+            of the Services as permitted under this Agreement. You shall make no
+            attempt to copy, alter, reverse engineer, or tamper with such
+            Non-Matthews Design Product or to use it other than in connection
+            with the Services. You shall not resell, transfer, export or
+            re-export any Non-Matthews Design Product, or any technical data
+            derived therefrom, in violation of any applicable law, rules or
+            regulations.
+          </p>
+        </Disclosure>
+        <Disclosure title="Third Party Websites">
+          <p>
+            The Services may contain links to other websites that are not owned
+            or controlled by Matthews Design (“Third Party Sites”), as well as
+            articles, photographs, text, graphics, pictures, designs, sound,
+            video, information, and other content or items belonging to or
+            originating from third parties (“Third Party Content”). We are not
+            responsible for any Third Party Sites or Third Party Content
+            accessed through the Services. Third Party Sites and Third Party
+            Content are not investigated, monitored or checked for accuracy,
+            appropriateness, or completeness by us. If you decide to access
+            Third Party Sites or to access or use any Third Party Content, you
+            do so at your own risk and you should be aware that our terms and
+            policies no longer govern. You should review the applicable third
+            party’s terms and policies, including privacy and data gathering
+            practices of any website to which you navigate.
+          </p>
+        </Disclosure>
+        <Disclosure title="Prohibited Persons (Countries, Entities, And Individuals).">
+          <p>
+            The U.S. Department of the Treasury, through the Office of Foreign
+            Assets Control (“OFAC”), prohibits U.S. companies from engaging in
+            all or certain commercial activities with certain sanctioned
+            countries (each a “Sanctioned Country”) and certain individuals,
+            organizations or entities, including without limitation, certain
+            “Specially Designated Nationals” (“SDN”) listed by OFAC. If you are
+            located in a Sanctioned Country or are listed as an SDN, you are
+            prohibited from registering or signing up with, subscribing to, or
+            using the Services. Unless otherwise provided with explicit
+            permission, Matthews Design also does not register, and prohibits
+            the use of any of our Services in connection with, any Country-Code
+            Top Level Domain Name (“ccTLD”) for any Sanctioned Country.
+          </p>
+        </Disclosure>
+        <Disclosure title="Account Security and Matthews Design Systems.">
+          <p>
+            It is your responsibility to ensure that scripts/programs installed
+            under your account are secure and permissions of directories are set
+            properly, regardless of the installation method. When at all
+            possible, set permissions on most directories to 755 or as
+            restrictive as possible. Users are ultimately responsible for all
+            actions taken under their account. This includes the compromise of
+            credentials such as user name and password. You are required to use
+            a secure password. If a weak password is used, your account may be
+            suspended until you agree to use a more secure password. Audits may
+            be done to prevent weak passwords from being used. If an audit is
+            performed, and your password is found to be weak, we will notify you
+            and allow time for you to change or update your password before
+            suspending your account.
+          </p>
+          <p>
+            The Services, including all related equipment, networks and network
+            devices are provided only for authorized customer use. Matthews
+            Design may, but is not obligated to, monitor our systems, including
+            without limitation, to ensure that use is authorized, to facilitate
+            protection against unauthorized access, and to verify security
+            procedures, survivability, and operational security. During
+            monitoring, information may be examined, recorded, copied and used
+            for authorized purposes. By using the Services, you consent to
+            monitoring for these purposes.
+          </p>
+          <p>
+            Any account found connecting to a third party network or system
+            without authorization from the third party is subject to suspension.
+            Access to networks or systems outside of your direct control
+            requires the express written consent of the third party. Matthews
+            Design may, at our discretion, request documentation to prove that
+            your access to a third party network or system is authorized. Any
+            account that is found to be compromised may be disabled and/or
+            terminated. If you do not clean up your account after being notified
+            by Matthews Design of an ongoing issue, we reserve the right to keep
+            your account disabled. Upon your request, Matthews Design may
+            clean-up your account for an additional fee.
+          </p>
+          <p>
+            Matthews Design reserves the right to migrate your account from one
+            data center to another in order to comply with applicable data
+            center policies, local law or for technical or other reasons without
+            notice.
+          </p>
+        </Disclosure>
+        <Disclosure title="HIPAA Disclaimer. We are not “HIPAA compliant.”">
+          <p>
+            You are solely responsible for any applicable compliance with
+            federal or state laws governing the privacy and security of personal
+            data, including medical or other sensitive data. You acknowledge
+            that the Services may not be appropriate for the storage or control
+            of access to sensitive data, such as information about children or
+            medical or health information. Matthews Design does not control or
+            monitor the information or data you store on, or transmit through,
+            the Services. We specifically disclaim any representation or
+            warranty that the Services, as offered, comply with the federal
+            Health Insurance Portability and Accountability Act (“HIPAA”).
+            Customers requiring secure storage of “protected health information”
+            as defined under HIPAA are expressly prohibited from using the
+            Services for such purposes. Storing and permitting access to
+            “protected health information” is a material violation of this
+            Agreement, and grounds for immediate account termination. We do not
+            sign “Business Associate Agreements” and you agree that Matthews
+            Design is not a Business Associate or subcontractor or agent of
+            yours pursuant to HIPAA. If you have questions about the security of
+            your data, you should contact{" "}
+            <a href="mailto:evan@matthewsdesign.co">evan@matthewsdesign.co</a>.
+          </p>
+        </Disclosure>
+        <Disclosure title="Compatibility with the Services">
+          <p>
+            You agree to cooperate fully with Matthews Design in connection with
+            Matthews Design’s provision of the Services. It is solely your
+            responsibility to provide any equipment or software that may be
+            necessary for your use of the Services. To the extent that the
+            performance of any of our obligations under this Agreement may
+            depend upon your performance of your obligations, Matthews Design is
+            not responsible for any delays due to your failure to timely perform
+            your obligations.
+          </p>
+          <p>
+            You are solely responsible for ensuring that all User Content and
+            User Websites are compatible with the hardware and software used by
+            Matthews Design to provide the Services, which may be changed by
+            Matthews Design from time to time in our sole discretion.
+          </p>
+          <p>
+            You are solely responsible for backing-up all User Content,
+            including but not limited to, any User Websites. Matthews Design
+            does not warrant that we back-up any User Content, and you agree to
+            accept the risk of loss of any and all User Content.
+          </p>
+        </Disclosure>
+      </div>
+      <h2 data-reveal><TitleLine><strong>Billing and Payment Information</strong></TitleLine></h2>
+      <div class="group" data-reveal="rules">
+        <Disclosure title="Prepayment.">
+          <p>
+            It is your responsibility to ensure that your payment information is
+            up to date, and that all invoices are paid on time. You agree to pay
+            for the Services in advance of the time period during which such
+            Services are provided. Subject to applicable laws, rules, and
+            regulations, payments received will be first applied to the oldest
+            outstanding invoice in your billing account.
+          </p>
+        </Disclosure>
+        <Disclosure title="Autorenewal.">
+          <p>
+            Unless otherwise provided, you agree that until and unless you
+            notify Matthews Design of your desire to cancel the Services, you
+            will be billed on an automatically recurring basis to prevent any
+            disruption to your Services, using your credit card or other billing
+            information on file with us.
+          </p>
+        </Disclosure>
+        <Disclosure title="Taxes.">
+          <p>
+            Listed fees for the Services do not include any applicable sales,
+            use, revenue, excise or other taxes imposed by any taxing authority.
+            Any applicable taxes will be added to Matthews Design’s invoice as a
+            separate charge to be paid by you. All fees are non-refundable when
+            paid unless otherwise stated.
+          </p>
+        </Disclosure>
+        <Disclosure title="Late Payment.">
+          <p>
+            All invoices must be paid within fifteen (15) days of the invoice
+            due date. Any invoice that is outstanding for more than fifteen (15)
+            days may result in the suspension or termination of Services. Access
+            to the account will not be restored until payment has been received.
+            If you fail to pay the fees as specified herein, Matthews Design may
+            suspend or terminate your account and pursue the collection costs
+            incurred by Matthews Design, including without limitation, any
+            arbitration and legal fees, and reasonable attorneys’ fees. Matthews
+            Design will not activate new orders or activate new packages for
+            customers who have an outstanding balance on their account.
+          </p>
+        </Disclosure>
+        <Disclosure title="Fraud.">
+          <p>
+            It is a violation of this Agreement for you to misuse or
+            fraudulently use credit cards, charge cards, electronic funds
+            transfers, electronic checks, or any other payment method. Matthews
+            Design may report any such misuse or fraudulent use, as determined
+            in Matthews Design’s sole discretion, to governmental and law
+            enforcement authorities, credit reporting services, financial
+            institutions and/or credit card companies.
+          </p>
+        </Disclosure>
+        <Disclosure title="Invoice Disputes.">
+          <p>
+            You have sixty (60) days to dispute any charge or payment processed
+            by Matthews Design. If you have any questions concerning a charge on
+            your account, our billing department directly for assistance.
+          </p>
+        </Disclosure>
+      </div>
+      <h2 data-reveal><TitleLine><strong>Cancellations and Refunds</strong></TitleLine></h2>
+      <div class="group" data-reveal="rules">
+        <Disclosure title="Cancellation Process.">
+          <p>
+            You may terminate or cancel the Services by giving Matthews Design
+            written notice via the cancellation form provided. In such event:
+            (i) you shall be obligated to pay all fees and charges accrued prior
+            to the effectiveness of such cancellation and (ii) Matthews Design
+            may, in our sole discretion, refund all pre-paid fees for basic
+            hosting services for the full months remaining after the
+            effectiveness of such cancellation (i.e. no partial month fees shall
+            be refunded) less any setup fees, applicable taxes and any discount
+            applied for prepayment, provided that you are not in breach of this
+            Agreement.
+          </p>
+          <p>
+            Once we receive your cancellation form and have confirmed all
+            necessary information with you via email, we will inform you in
+            writing (typically email) that your account has been canceled.
+          </p>
+        </Disclosure>
+        <Disclosure title="Refunds">
+          <p>
+            Refunds will be honored when requested within thirty (30) days of
+            activating or renewing your hosting account. Refunds requested after
+            thirty (30) days will be denied.
+          </p>
+        </Disclosure>
+        <Disclosure title="Foreign Currencies.">
+          <p>
+            Exchange rate fluctuations for international payments are constant
+            and unavoidable. All refunds are processed in U.S. dollars and will
+            reflect the exchange rate in effect on the date of the refund. All
+            refunds are subject to this fluctuation and Matthews Design is not
+            responsible for any change in exchange rates between the time of
+            payment and the time of refund.
+          </p>
+        </Disclosure>
+        <Disclosure title="Termination">
+          <p>
+            Matthews Design may terminate your access to the Services, in whole
+            or in part, without notice in the event that: (i) you fail to pay
+            any fees due; (ii) you violate this Agreement; (iii) your conduct
+            may harm Matthews Design or others or cause Matthews Design or
+            others to incur liability, as determined by Matthews Design in our
+            sole discretion; or (iv) as otherwise specified in this Agreement.
+            In such event, Matthews Design shall not refund to you any fees paid
+            in advance of such termination, and you shall be obligated to pay
+            all fees and charges accrued prior to the effectiveness of such
+            termination. Additionally, Matthews Design may charge you for all
+            fees due for the Services for the remaining portion of the then
+            current term.
+          </p>
+          <p>
+            UPON TERMINATION OF THE SERVICES FOR ANY REASON, USER CONTENT, USER
+            WEBSITES, AND OTHER DATA WILL BE DELETED.
+          </p>
+        </Disclosure>
+      </div>
+      <h2 data-reveal><TitleLine><strong>CPU, Bandwidth and Disk Usage</strong></TitleLine></h2>
+      <div class="group" data-reveal="rules">
+        <Disclosure title="Permitted CPU and Disk Usage.">
+          <p>
+            All use of hosting space provided by Matthews Design is subject to
+            the terms of this Agreement and the Acceptable Use Policy. Shared
+            hosting space may only be used for web files, active email and
+            content of User Websites. Shared hosting space may not be used for
+            storage (whether of media, emails, or other data), including, as
+            offsite storage of electronic files, email or FTP hosts. Matthews
+            Design expressly reserves the right to review every shared account
+            for excessive usage of CPU, disk space and other resources that may
+            be caused by a violation of this Agreement or the Acceptable Use
+            Policy. Matthews Design may, in our sole discretion, terminate
+            access to the Services, apply additional fees, or remove or delete
+            User Content for those accounts that are found to be in violation of
+            Matthews Design’s terms and conditions.
+          </p>
+        </Disclosure>
+        <Disclosure title="Price Change">
+          <p>
+            Matthews Design reserves the right to change prices, the annual
+            payment amount, or any other charges at any time. We will provide
+            you with at least thirty (30) days’ notice before charging you with
+            any price change. It is your sole responsibility to periodically
+            review billing information provided by Matthews Design through the
+            user billing tool or through other methods of communication,
+            including notices sent or posted by Matthews Design.
+          </p>
+        </Disclosure>
+        <Disclosure title="Limitation of Liability">
+          <p>
+            IN NO EVENT WILL Matthews Design ITS DIRECTORS, EMPLOYEES OR AGENTS
+            BE LIABLE TO YOU OR ANY THIRD PERSON FOR ANY INDIRECT,
+            CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, SPECIAL OR PUNITIVE DAMAGES,
+            INCLUDING FOR ANY LOST PROFITS OR LOST DATA ARISING FROM YOUR USE OF
+            THE SERVICES, OR ANY USER CONTENT, USER WEBSITES OR OTHER MATERIALS
+            ACCESSED OR DOWNLOADED THROUGH THE SERVICES, EVEN IF Matthews Design
+            IS AWARE OR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+          </p>
+          <p>
+            NOTWITHSTANDING ANYTHING TO THE CONTRARY CONTAINED HEREIN, Matthews
+            Design’s LIABILITY TO YOU, OR ANY PARTY CLAIMING THROUGH YOU, FOR
+            ANY CAUSE WHATSOEVER, AND REGARDLESS OF THE FORM OF THE ACTION, IS
+            LIMITED TO THE AMOUNT PAID, IF ANY, BY YOU TO Matthews Design FOR
+            THE SERVICES IN THE THREE (3) MONTHS PRIOR TO THE INITIAL ACTION
+            GIVING RISE TO LIABILITY. THIS IS AN AGGREGATE LIMIT. THE EXISTENCE
+            OF MORE THAN ONE CLAIM HEREUNDER WILL NOT INCREASE THIS LIMIT.
+          </p>
+        </Disclosure>
+        <Disclosure title="Indemnification">
+          <p>
+            You agree to indemnify, defend and hold harmless Matthews Design,
+            our affiliates, and their respective officers, directors, employees
+            and agents (each an “Indemnified Party” and, collectively, the
+            “Indemnified Parties”) from and against any and all claims, damages,
+            losses, liabilities, suits, actions, demands, proceedings (whether
+            legal or administrative), and expenses (including, but not limited
+            to, reasonable attorney’s fees) threatened, asserted, or filed by a
+            third party against any of the Indemnified Parties arising out of or
+            relating to (i) your use of the Services, (ii) any breach or
+            violation by you of this Agreement; or (iii) any acts or omissions
+            by you. The terms of this section shall survive any termination of
+            this Agreement.
+          </p>
+        </Disclosure>
+        <Disclosure title="Arbitration">
+          <p>
+            By using the Services, you hereby submit to the exclusive
+            jurisdiction of the American Arbitration Association (“AAA”) in
+            connection with any dispute relating to, concerning or arising out
+            of this Agreement. The arbitration will be conducted before a single
+            arbitrator chosen by Matthews Design and will be held at the AAA
+            location chosen by Matthews Design in Kentucky. Payment of all
+            filing, administrative and arbitrator fees will be governed by the
+            AAA’s rules, unless otherwise stated in this paragraph. In the event
+            you are able to demonstrate that the costs of arbitration will be
+            prohibitive as compared to the costs of litigation, Matthews Design
+            will pay as much of your filing, administrative, and arbitrator fees
+            in connection with the arbitration as the arbitrator deems necessary
+            to prevent the arbitration from being cost-prohibitive. The
+            arbitration before the AAA shall proceed solely on an individual
+            basis without the right for any claims to be arbitrated on a class
+            action basis or on bases involving claims brought in a purported
+            representative capacity on behalf of others. The Federal Arbitration
+            Act, and not any state arbitration law, governs all arbitration
+            under this paragraph. All decisions rendered by the arbitrator will
+            be binding and final. The arbitrator’s award is final and binding on
+            all parties. The arbitrator’s authority to resolve and make written
+            awards is limited to claims between you and Matthews Design alone.
+            Claims may not be joined or consolidated unless agreed to in writing
+            by all parties. No arbitration award or decision will have any
+            preclusive effect as to issues or claims in any dispute with anyone
+            who is not a named party to the arbitration. If you initiate
+            litigation or any other proceeding against Matthews Design in
+            violation of this paragraph, you agree to pay Matthews Design’s
+            reasonable costs and attorneys’ fees incurred in connection with our
+            enforcement of this paragraph.
+          </p>
+        </Disclosure>
+        <Disclosure title="Independent Contractor">
+          <p>
+            Matthews Design and User are independent contractors and nothing
+            contained in this Agreement places Matthews Design and User in the
+            relationship of principal and agent, partners or joint venturers.
+            Neither party has, expressly or by implication, or may represent
+            itself as having, any authority to make contracts or enter into any
+            agreements in the name of the other party, or to obligate or bind
+            the other party in any manner whatsoever.
+          </p>
+        </Disclosure>
+        <Disclosure title="Governing Law; Jurisdiction">
+          <p>
+            Any controversy or claim arising out of or relating to this
+            Agreement, the formation of this Agreement or the breach of this
+            Agreement, including any claim based upon an alleged tort, shall be
+            governed by the substantive laws of the State of Kentucky. The
+            United Nations Convention on Contracts for the International Sale of
+            Goods does not apply to this Agreement.
+          </p>
+        </Disclosure>
+        <Disclosure title="Disclaimer">
+          <p>
+            Matthews Design shall not be responsible for any damages your
+            business may suffer. Matthews Design makes no warranties of any
+            kind, expressed or implied for the Services. Matthews Design
+            disclaims any warranty of merchantability or fitness for a
+            particular purpose, including loss of data resulting from delays,
+            delivery failures, wrong deliveries, and any and all service
+            interruptions caused by Matthews Design or our employees.
+          </p>
+        </Disclosure>
+        <Disclosure title="Backups and Data Loss">
+          <p>
+            Your use of the Services is at your sole risk. Matthews Design has
+            access to historical backups of your website going back fourteen
+            (14) days. Matthews Design is not responsible for files and/or data
+            residing on your account. You agree to take full responsibility for
+            all files and data transferred and to maintain all appropriate
+            backup of files and data stored on Matthews Design’s servers.
+          </p>
+        </Disclosure>
+        <Disclosure title="Limited Warranty">
+          <p>
+            THE SERVICES PROVIDED UNDER THIS AGREEMENT ARE PROVIDED ON AN “AS
+            IS” AND “AS AVAILABLE BASIS.” EXCEPT AS EXPRESSLY PROVIDED IN THIS
+            SECTION, Matthews Design AND OUR AFFILIATES, EMPLOYEES, AGENTS,
+            SUPPLIERS AND LICENSORS DISCLAIM ALL WARRANTIES OF ANY KIND,
+            INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY
+            OR FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT, FOR THE
+            SERVICES PROVIDED HEREUNDER. Matthews Design AND OUR AFFILIATES,
+            EMPLOYEES, AGENTS, SUPPLIERS AND LICENSORS MAKE NO REPRESENTATIONS
+            OR WARRANTIES (I) THAT THE SERVICES WILL BE UNINTERRUPTED, ERROR
+            FREE OR COMPLETELY SECURE; (II) AS TO THE RESULTS THAT MAY BE
+            OBTAINED FROM THE USE OF THE SERVICES; OR (III) AS TO THE ACCURACY,
+            RELIABILITY OR CONTENT OF ANY INFORMATION PROVIDED THROUGH THE
+            SERVICES. Matthews Design AND OUR AFFILIATES, EMPLOYEES, AGENTS,
+            SUPPLIERS AND LICENSORS ARE NOT LIABLE, AND EXPRESSLY DISCLAIMS ANY
+            LIABILITY, FOR THE CONTENT OF ANY DATA TRANSFERRED EITHER TO OR FROM
+            USERS OR STORED BY USERS ON OR THROUGH THE SERVICES. THE TERMS OF
+            THIS SECTION SHALL SURVIVE ANY TERMINATION OF THIS AGREEMENT.
+          </p>
+        </Disclosure>
+        <Disclosure title="Disclosure to Law Enforcement">
+          <p>
+            Matthews Design may disclose User information to law enforcement
+            agencies without further consent or notification to the User upon
+            lawful request from such agencies. We cooperate fully with law
+            enforcement agencies.
+          </p>
+        </Disclosure>
+        <Disclosure title="Entire Agreement.">
+          <p>
+            This Agreement, including documents incorporated herein by
+            reference, supersedes all prior discussions, negotiations and
+            agreements between the parties with respect to the subject matter
+            hereof, and this Agreement constitutes the sole and entire agreement
+            between the parties with respect to the matters covered hereby.
+          </p>
+        </Disclosure>
+        <Disclosure title="Headings.">
+          <p>
+            The headings herein are for convenience only and are not part of
+            this Agreement.
+          </p>
+        </Disclosure>
+        <Disclosure title="Changes to the Agreement or the Services">
+          <p>
+            Matthews Design may modify, add, or delete portions of this
+            Agreement at any time. Any revisions to this Agreement will become
+            effective when posted unless otherwise provided. You agree to any
+            modification to this Agreement by continuing to use the Services
+            after the effective date of any such modification.
+          </p>
+          <p>
+            Matthews Design reserves the right to modify, change, or discontinue
+            any aspect of the Services at any time.
+          </p>
+        </Disclosure>
+        <Disclosure title="Severability">
+          <p>
+            If any provision or portion of any provision of this Agreement is
+            found to be illegal, invalid or unenforceable by a court of
+            competent jurisdiction, the remaining provisions or portions (unless
+            otherwise specified) thereof shall remain in full force and effect.
+          </p>
+        </Disclosure>
+        <Disclosure title="Waiver">
+          <p>
+            No failure or delay by you or Matthews Design to exercise any right
+            or remedy hereunder shall operate as a waiver thereof, nor shall any
+            single or partial exercise of any right or remedy preclude any other
+            or further exercise of any right or remedy. No express waiver of, or
+            assent to, any breach of or default in any term or condition of this
+            Agreement by any party hereto shall constitute a waiver of, or an
+            assent to, any succeeding breach of or default in the same or any
+            other term or condition hereof.
+          </p>
+        </Disclosure>
+        <Disclosure title="Assignment; Successors">
+          <p>
+            You may not assign or transfer this Agreement or any of your rights
+            or obligations hereunder, without the prior written consent of
+            Matthews Design. Any attempted assignment in violation of this
+            Agreement shall be null and void and of no force or effect
+            whatsoever. Matthews Design may assign our rights and obligations
+            under this Agreement, and may engage subcontractors or agents in
+            performing our duties and exercising our rights hereunder, without
+            the consent of User. This Agreement shall be binding upon and shall
+            inure to the benefit of the parties hereto and their respective
+            successors and permitted assigns.
+          </p>
+        </Disclosure>
+        <Disclosure title="Force Majeure">
+          <p>
+            Neither party is liable for any default or delay in the performance
+            of any of its obligations under this Agreement (other than failure
+            to make payments when due) if such default or delay is caused,
+            directly or indirectly, by forces beyond such party’s reasonable
+            control, including, without limitation, fire, flood, acts of God,
+            labor disputes, accidents, acts of war or terrorism, interruptions
+            of transportation or communications, supply shortages or the failure
+            of any third party to perform any commitment relative to the
+            production or delivery of any equipment or material required for
+            such party to perform its obligations hereunder.
+          </p>
+        </Disclosure>
+        <Disclosure title="Third-Party Beneficiaries">
+          <p>
+            Except as otherwise expressly provided in this Agreement, nothing in
+            this Agreement is intended, nor shall anything herein be construed
+            to confer any rights in any person other than the parties hereto and
+            their respective successors and permitted assigns. Notwithstanding
+            the foregoing, user acknowledges and agrees that any supplier of a
+            third-party product or service that is identified as a third-party
+            beneficiary in the service description, is an intended third-party
+            beneficiary of the provisions set forth in this Agreement as they
+            relate specifically to its products or services and shall have the
+            right to enforce directly the terms and conditions of this Agreement
+            with respect to its products or services against user as if it were
+            a party to this Agreement.
+          </p>
+        </Disclosure>
+      </div>
+    </div>
+  </article>
 </Site>
+<style>
+  @layer components {
+    article {
+      background: var(--light-200);
+      overflow-wrap: anywhere;
+    }
+    .page-band > * {
+      max-width: 660px;
+      margin-inline: auto;
+    }
+    h1 {
+      font-size: clamp(40px, 4.4vw, 68px);
+      margin-bottom: 24px;
+    }
+    .terms {
+      display: grid;
+      grid-template-columns: minmax(0, 660px);
+      justify-content: center;
+      gap: 32px;
+      font-size: 1.125rem;
+      line-height: 29px;
+    }
+    .terms > * {
+      width: 100%;
+    }
+    .group {
+      border-bottom: var(--rule);
+    }
+    h2 {
+      font-size: clamp(26px, 3vw, 50px);
+      margin-top: calc(var(--section-space-medium) - 32px);
+    }
+  }
+</style>

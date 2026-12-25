@@ -1,135 +1,258 @@
 :root {
-  --link-transition: 300ms ease;
   --light-100: #fff;
-  --light-200: #f2f0f0;
-  --light-300: #e3dfe0;
-  --dark-700: #64585b;
-  --dark-800: #3c3235;
-  --dark-900: #30282a;
-  --brand-500: #b71633;
+  --light-200: #f2edec;
+  --light-300: #c4bcb3;
+  --dark-700: #393535;
+  --dark-800: #2a2526;
+  --dark-900: #161112;
+  --brand-500: #982835;
   --brand-text: var(--light-100);
-  --brand-highlight: #cb3752;
-  --brand-shadow: #850018;
-  --brand-gradient: linear-gradient(
-    110deg,
-    var(--brand-highlight),
-    var(--brand-shadow)
-  );
-  --rating-gold: #d4a64a;
-  --primary-family: Aeonik, sans-serif;
-  --text-main-font-family: Satoshi, sans-serif;
+  --brand-highlight: #ae3342;
+  --brand-shadow: #681822;
+  --sand-dark: #a79b8e;
+  --rating-gold: #af7b14;
+  --gold-on-sand: #865c0d;
+  --border-width: 2px;
+  --rule-color: rgb(22 17 18 / 15%);
+  --rule: var(--border-width) solid var(--rule-color);
+  --rule-dark: var(--border-width) solid rgb(255 255 255 / 15%);
+  --primary-family: Aeonik, system-ui, sans-serif;
+  --mono-family: "Geist Mono", ui-monospace, monospace;
+  --text-main-font-family: Satoshi, system-ui, sans-serif;
   --text-main-font-weight: 500;
-  --text-main-min: 16;
-  --text-main-max: 17;
-  --text-main-line-height: 1.7;
-  --display-mobile: 2.5rem;
-  --display-letter-spacing: -0.02em;
-  --display-min: 40;
-  --display-max: 69;
-  --display-font-weight: 700;
-  --h2-min: 32;
-  --h2-max: 48;
-  --h3-min: 22;
-  --h3-max: 27;
+  --text-main: 1.1875rem;
+  --text-main-line-height: 1.53;
+  --h1: clamp(2.6875rem, 5.4vw, 6rem);
+  --h2: clamp(2rem, 4.5vw, 4.5rem);
+  --h2-split: clamp(1.875rem, 3.8vw, 3.9375rem);
+  --h1-letter-spacing: -0.04em;
+  --h2-letter-spacing: -0.035em;
+  --h1-line-height: 0.95;
+  --h2-line-height: 1;
+  --h1-font-weight: 700;
   --h2-font-weight: 700;
   --h3-font-weight: 700;
-  --site-margin-max: 40;
-  --site-gutter-max: 24;
+  --nav-height: 90px;
+  --site-margin: 4.444vw;
+  --site-gutter: 2.5rem;
+  --section-space-medium: 5.5rem;
   --max-width-main: 77.5rem;
-  --section-space-medium-min: 48;
-  --section-space-medium-max: 80;
-  --radius-small: 0.375rem;
-  --radius-card: 0.75rem;
-  --card-shadow: 0 0.35rem 1.4rem rgb(48 40 42 / 7%);
-  --radius-main: 1.25rem;
-  --nav-height: 5.125rem;
-  --reveal-duration: 1250ms;
-  --slide-duration: 500ms;
+  --link-transition: var(--hover-duration) var(--hover-ease);
+  --photo-duration: 3.6s;
+  --photo-ease: cubic-bezier(0.25, 0.55, 0.35, 1);
+  --photo-start-scale: 1.04;
+  --ease-reveal: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --ease-heading: cubic-bezier(0.16, 1, 0.3, 1);
 }
+@media (max-width: 767px) {
+  :root {
+    --section-space-medium: 60px;
+  }
+}
+body {
+  background: var(--light-100);
+  color: var(--dark-900);
+}
+p {
+  text-box: normal;
+}
+/* Allow long words and nonbreaking phrases to fit at large text settings. */
+main :where(h1, h2, p, summary, li) {
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--primary-family);
+  text-wrap: balance;
+}
+.accent-text,
+blockquote em {
+  color: var(--brand-500);
+}
+blockquote em {
+  font-weight: 700;
+  font-style: normal;
+}
+a {
+  transition:
+    color var(--link-transition),
+    background-color var(--link-transition);
+}
+a:hover {
+  color: var(--brand-500);
+}
+.dark-panel,
+.grain {
+  position: relative;
+  isolation: isolate;
+  background: var(--dark-900);
+  color: var(--light-200);
+}
+:is(.grain, .dark-panel) .accent-text {
+  color: var(--sand-dark);
+}
+/* Keep the fade stationary and clip only the moving texture. */
+.grain::before,
+.grain-layer {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity, 0.08);
+  mask-image: linear-gradient(to top, black, #0003);
+}
+.grain:not(:has(> .grain-layer))::before,
+.grain-layer::before {
+  content: "";
+  background: url(../assets/brand/grain.webp) 0 0/var(--grain-size, 150px);
+}
+.grain-layer {
+  overflow: clip;
+}
+.grain-layer::before {
+  position: absolute;
+  inset: -48px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grain-layer[data-visible]::before {
+    animation: grain 1s steps(1) infinite;
+  }
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  16.667% { transform: translate(-31px, 17px); }
+  33.333% { transform: translate(23px, -41px); }
+  50% { transform: translate(-43px, -13px); }
+  66.667% { transform: translate(37px, 39px); }
+  83.333% { transform: translate(-11px, 31px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
+    transition: none !important;
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
   }
 }
-
-html {
-  scroll-padding-top: var(--nav-height);
+.photo-frame {
+  overflow: clip;
+  min-width: 0;
+  min-height: 0;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal="quote"][data-entrance="pending"] > * {
+    opacity: 0;
+  }
+  [data-reveal="quote"][data-entrance="playing"] > * {
+    animation: praise-in 720ms var(--ease-reveal)
+      calc(var(--quote-delay, 0ms) + var(--reveal-order, 0) * 120ms + var(--part-delay, 0ms)) backwards;
+  }
+  [data-reveal="quote"] > blockquote { --part-delay: 70ms; }
+  [data-reveal="quote"] > figcaption { --part-delay: 140ms; }
+  @keyframes praise-in {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+}
+.motion-rule,
+[data-reveal="rules"] details {
+  position: relative;
+}
+.motion-rule::before,
+[data-reveal="rules"] details::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--border-width)) 0 auto;
+  border-top: var(--line-rule, var(--rule));
+  transform-origin: left;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-  @keyframes homepage-enter {
-    from {
+  @media screen {
+    [data-entrance="pending"]:where([data-reveal=""], [data-reveal="copy"]):not(:focus-within) {
       opacity: 0;
-      transform: translate3d(var(--enter-x, 0px), var(--enter-y, 20px), 0);
     }
-    to {
-      opacity: 1;
-      transform: none;
+    [data-entrance="pending"][data-reveal="photo"] img {
+      transform: scale(var(--photo-start-scale));
+    }
+    .motion-rule[data-entrance="pending"]::before,
+    [data-reveal="rules"][data-entrance="pending"] details::before {
+      transform: scaleX(0);
     }
   }
-  [data-entrance="waiting"] { opacity: 0; }
-  [data-entrance="playing"] {
-    animation: homepage-enter var(--reveal-duration)
-      cubic-bezier(.25, .46, .45, .94) var(--enter-delay, 0ms) backwards;
+  @keyframes photo-settle {
+    from { transform: scale(var(--photo-start-scale)); }
   }
-  [data-reveal="left"] { --enter-x: -20px; --enter-y: 0px; }
-  .hero_wrap .reviews { --enter-x: -20px; --enter-y: 0px; }
-  .hero_wrap .text-style-display { --enter-delay: 200ms; }
-  .hero_wrap h1 { --enter-delay: 300ms; }
-  :is(.hero_wrap, .agency_wrap) .booking_wrap { --enter-delay: 400ms; }
-  .hero_wrap md-carousel { --enter-delay: 600ms; }
+  [data-reveal="photo"][data-entrance="playing"] img {
+    animation: photo-settle var(--photo-duration) var(--photo-ease) backwards;
+  }
+  @keyframes rule-draw {
+    from { transform: scaleX(0); }
+  }
+  .motion-rule:not([data-reveal])::before,
+  .motion-rule[data-entrance="playing"]::before,
+  [data-reveal="rules"][data-entrance="playing"] details::before {
+    animation: rule-draw 900ms var(--ease-reveal) var(--rule-delay, 0ms) backwards;
+  }
+  @keyframes copy-in {
+    from { opacity: 0.18; }
+    to { opacity: 1; }
+  }
+  [data-reveal="copy"][data-entrance="playing"]:not(:focus-within) {
+    animation: copy-in 800ms ease-out calc(160ms + var(--reveal-order, 0) * 110ms) backwards;
+  }
+  :is(h1, .text-style-h1, .hero-copy h2) + [data-reveal="copy"][data-entrance="playing"] {
+    animation-delay: 350ms;
+  }
+  @keyframes arrive {
+    from {
+      translate: 0 12px;
+      opacity: 0.75;
+    }
+  }
+  details[open] > .answer {
+    animation: arrive 0.32s ease-out;
+  }
+  .action,
+  .book,
+  .social a,
+  .share :is(a, button),
+  md-carousel button {
+    transition-property:
+      background-color, color, translate, scale, border-color;
+    transition-duration: 0.22s;
+  }
+  @media (hover: hover) {
+    :is(.book, .action, .social a, .share :is(a, button)):hover {
+      translate: 0 -2px;
+    }
+  }
+  :is(.action, .book, .social a, .share :is(a, button), md-carousel button):active {
+    scale: 0.97;
+    translate: 0 0;
+  }
+  .action svg,
+  .book svg {
+    transition: rotate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .action:hover > svg,
+  .book:hover svg {
+    rotate: -6deg;
+  }
+  .send-icon {
+    transition: translate 0.2s;
+  }
+  .action:hover .send-icon {
+    translate: 2px -2px;
+  }
 }
 
-.accent-text,
-header nav a span,
-.project-title,
-blockquote em {
-  background: repeating-linear-gradient(
-    45deg,
-    var(--brand-highlight),
-    var(--brand-shadow),
-    var(--brand-highlight) 50%
-  );
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Two contrasting edges keep focus visible over photography and dark panels. */
+:focus-visible:not(main) {
+  outline: 3px solid var(--light-100);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--dark-900);
 }
-.accent-text,
-header nav a:is(:hover, :focus-visible) span {
-  background-size: 200% 10%;
+main:focus {
+  outline: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .accent-text,
-  header nav a:is(:hover, :focus-visible) span {
-    animation: shimmer 3.5s infinite linear;
-  }
-}
-a[href] { transition: color var(--link-transition); }
-
-header nav a span, .project-title {
-  background-size: 200% 10%;
-  -webkit-text-fill-color: currentColor;
-  transition: -webkit-text-fill-color var(--link-transition);
-}
-header nav a:is(:hover, :focus-visible) span,
-a:is(:hover, :focus-visible) .project-title {
-  -webkit-text-fill-color: transparent;
-}
-@media (prefers-reduced-motion:no-preference) {
-  a:is(:hover, :focus-visible) .project-title { animation: shimmer 3.5s infinite linear; }
-}
-@keyframes shimmer {
-  from {
-    background-position: 200% 200%;
-  }
-  to {
-    background-position: 0 0;
-  }
-}
-
-header nav a[aria-current="page"] { color: var(--brand-500); }

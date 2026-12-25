@@ -1,0 +1,117 @@
+---
+import { testimonials } from "@/data/testimonials.json";
+import ScrollDots from "./ScrollDots.astro";
+import Stars from "./Stars.astro";
+import Byline from "./Byline.astro";
+const quotes = [
+  [1100, "First place I would call!"],
+  [1122, "A pristine website"],
+  [1119, "Couldn’t be happier"],
+  [1087, "A fantastic listener"],
+] as const;
+---
+
+<section aria-label="Client quotes">
+  <div class="quotes" tabindex="0">
+    {quotes.map(([id, quote]) => (
+      <figure data-reveal="quote">
+        <span>
+          <Stars />
+        </span>
+        <blockquote>“{quote}”</blockquote>
+        <Byline item={testimonials.find((t) => t.id === id)!} />
+      </figure>
+    ))}
+  </div>
+  <ScrollDots count={quotes.length} item="quote" />
+</section>
+<script>
+  const quotes = document.querySelector<HTMLElement>(".quotes")!;
+  const horizontal = matchMedia("(max-width: 767px)");
+  function updateTabStop() {
+    if (horizontal.matches) quotes.tabIndex = 0;
+    else quotes.removeAttribute("tabindex");
+  }
+  horizontal.addEventListener("change", updateTabStop);
+  updateTabStop();
+</script>
+<style>
+  @layer components {
+    section {
+      background: var(--light-300);
+    }
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    figure {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: 10px;
+      padding: 40px 24px 40px 38px;
+      border-left: var(--rule);
+    }
+    span {
+      color: var(--gold-on-sand);
+      letter-spacing: 3px;
+      line-height: 20px;
+    }
+    blockquote {
+      font: italic 700 clamp(22px, 1.95vw, 32px)/1.2
+        var(--text-main-font-family);
+      letter-spacing: -0.02em;
+      padding: 4px 0;
+      max-width: 100%;
+      flex: 1;
+      text-wrap: balance;
+    }
+    figure:first-child {
+      padding-left: var(--site-margin);
+      border: 0;
+    }
+    @media (min-width: 1101px) {
+      figure {
+        padding-inline: 2vw 1.25vw;
+      }
+      blockquote {
+        font-size: clamp(16px, 1.5vw, 30px);
+      }
+    }
+    @media (min-width: 768px) and (max-width: 1100px) {
+      .quotes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      figure:nth-child(odd) {
+        padding-left: var(--site-margin);
+        border-left: none;
+      }
+      figure:nth-child(n + 3) {
+        border-top: var(--rule);
+      }
+    }
+    @media (max-width: 767px) {
+      section {
+        padding-block: 30px 12px;
+      }
+      .quotes {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      figure {
+        padding: 0 var(--site-margin);
+        align-items: center;
+        border: none;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      blockquote {
+        text-align: center;
+      }
+    }
+  }
+</style>

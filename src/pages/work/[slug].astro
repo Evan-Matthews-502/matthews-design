@@ -1,178 +1,511 @@
 ---
+import NavArrow from "@/components/NavArrow.astro";
 import Site from "@/layouts/Site.astro";
-import EntranceReveal from "@/components/EntranceReveal.astro";
+import TitleLine from "@/components/TitleLine.astro";
+import Byline from "@/components/Byline.astro";
+import { testimonials } from "@/data/testimonials.json";
 import Callout from "@/components/Callout.astro";
 import work from "@/data/work.json";
 import workSeo from "@/data/work-seo.json";
 
 export function getStaticPaths() {
-  return work.map(project => ({ params: { slug: project.slug }, props: { project } }));
+  const slugs = new Set<string>();
+  for (const { slug } of work) {
+    if (!slug || slugs.has(slug)) throw new Error(`Missing or duplicate work slug: ${slug}`);
+    slugs.add(slug);
+    // Site defaults to homepage metadata when seo is undefined.
+    if (!Object.hasOwn(workSeo, `/work/${slug}/`)) throw new Error(`Missing work SEO: ${slug}`);
+  }
+  return work.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
 }
 const { project } = Astro.props;
+const testimonial = testimonials.find((t) => t.id === project.testimonial);
 const path = `/work/${project.slug}/`;
 const seo = workSeo[path as keyof typeof workSeo];
-const url = encodeURIComponent("https://matthewsdesign.co" + path);
-const title = encodeURIComponent(project.title);
+const projectUrl = "https://matthewsdesign.co" + path;
+const url = encodeURIComponent(projectUrl);
+const emailSubject = encodeURIComponent(`${project.title} by Matthews Design`);
+const emailBody = encodeURIComponent(
+  `I thought you might like to see what Matthews Design created for ${project.title}.\r\n\r\n${projectUrl}`,
+);
 const share = [
   ["Facebook", "facebook", `https://www.facebook.com/sharer.php?u=${url}`],
-  ["Pinterest", "pinterest", `https://www.pinterest.com/pin/create/button/?url=${url}&media=${encodeURIComponent("https://matthewsdesign.co" + project.featured.src)}`],
   ["X", "x-twitter", `https://x.com/intent/tweet?text=${url}`],
-  ["Email", "envelope", `mailto:?subject=${title}&body=${url}`],
+  ["Email", "envelope", `mailto:?subject=${emailSubject}&body=${emailBody}`],
 ];
 ---
+
 <Site seo={seo}>
   <article class="project">
-    <div class="overview">
-      <div class="summary" data-reveal>
-        <h1>{project.title}</h1>
-        <div class="copy" set:html={project.intro_text} />
+    <div class="overview grain page-band">
+      <div class="summary panel-grid">
+        <h1><TitleLine>{project.title}</TitleLine></h1>
+        <div class="copy lead" data-copy-group set:html={project.intro_text} />
       </div>
-      <div class="rule" aria-hidden="true" data-reveal></div>
-      <aside data-reveal>
-        <h2>Services Provided</h2>
-        <div class="services" set:html={project.services} />
-        <hr />
-        <h3>Share this work</h3>
-        <div class="share">
-          {share.map(([label, icon, href]) => (
-            <a
-              href={href}
-              aria-label={label === "Email" ? "Share by email" : `Share on ${label}`}
-              target={label === "Email" ? undefined : "_blank"}
-              rel={label === "Email" ? undefined : "noopener noreferrer"}
+
+      <aside class="motion-rule" data-reveal="rule">
+        <div>
+          <h2 class="eyebrow" data-reveal><TitleLine>Services Provided</TitleLine></h2>
+          <div class="services" data-reveal="copy" set:html={project.services} />
+        </div>
+        <div>
+          <h2 class="eyebrow" data-reveal><TitleLine>Share this work</TitleLine></h2>
+          <div class="share">
+            <button
+              type="button"
+              hidden
+              aria-label="Share this project"
+              data-url={projectUrl}
+              data-title={project.title}
             >
-              <span style={`--icon: url(/icons/${icon}.svg)`} aria-hidden="true"></span>
-            </a>
-          ))}
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2" />
+              </svg>
+            </button>
+            <small role="status"></small>
+            {share.map(([label, icon, href]) => (
+              <a
+                href={href}
+                aria-label={
+                  label === "Email" ? "Share by email" : `Share on ${label}`
+                }
+                target={label === "Email" ? undefined : "_blank"}
+                rel={label === "Email" ? undefined : "noopener noreferrer"}
+              >
+                <span
+                  style={`--icon: url(/icons/${icon}.svg)`}
+                  aria-hidden="true"
+                ></span>
+              </a>
+            ))}
+          </div>
         </div>
       </aside>
     </div>
     <div class="gallery">
-      <img class="project-image featured" data-reveal {...project.featured} sizes="(max-width: 78rem) 100vw, 77.5rem" />
-      {project.project_text_images.map(row => (
+      <div class="photo-frame" data-reveal="photo">
+        <img
+          class="project-image featured"
+          fetchpriority="high"
+          {...project.featured}
+          sizes="100vw"
+        />
+      </div>
+      {project.project_text_images.map((row) => (
         <div class="project-row">
-          {row.project_text && <div class="copy story" data-reveal set:html={row.project_text} />}
-          <img class="project-image" data-reveal {...row.project_image} sizes="(max-width: 78rem) 100vw, 77.5rem" loading="lazy" />
+          {row.project_text && (
+            <div class="copy story" data-copy-group set:html={row.project_text} />
+          )}
+          <div class="photo-frame" data-reveal="photo">
+            <img
+              class="project-image"
+              {...row.project_image}
+              sizes="100vw"
+              loading="lazy"
+            />
+          </div>
         </div>
       ))}
     </div>
-    <div class="testimonial-space" aria-hidden="true">{project.testimonial && <div class="testimonial-frame"></div>}</div>
+    {testimonial && (
+      <section class="testimonial page-band">
+        <h2 class="eyebrow" data-reveal><TitleLine>What the client said</TitleLine></h2>
+        <figure>
+          <blockquote set:html={testimonial.html} />
+          <Byline item={testimonial} portraitSize={72} />
+        </figure>
+      </section>
+    )}
     <div class="navigation-band">
       <nav aria-label="Adjacent projects" class="adjacent">
-        {project.navigation.map(({rel, slug}) => (
+        {project.navigation.map(({ rel, slug }) => (
           <a href={`/work/${slug}/`} rel={rel}>
-            <small>{rel === "prev" ? "Previous" : "Next"}</small>
-            {work.find(item => item.slug === slug)!.title}
+            <small>
+              <NavArrow previous={rel === "prev"} />
+              {rel === "prev" ? "Previous" : "Next"}
+            </small>
+            {work.find((item) => item.slug === slug)!.title}
           </a>
         ))}
       </nav>
     </div>
   </article>
-  <EntranceReveal />
-  <div class="project-cta"><Callout /></div>
+
+  <div class="project-cta">
+    <Callout />
+  </div>
 </Site>
 <script>
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('.share a[target="_blank"]')) {
-    link.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  // Reuse the title animation for each line the browser actually wrapped.
+  async function revealTitle() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const heading = document.querySelector<HTMLElement>(".summary h1")!;
+    const template = heading.querySelector<HTMLElement>(".title-line")!;
+    const text = template.firstElementChild!.firstChild as Text;
+    const style = getComputedStyle(heading);
+    await document.fonts.load(`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`);
+
+    const range = document.createRange();
+    const lines: string[] = [];
+    let previousTop = -Infinity;
+    for (const word of text.data.matchAll(/\S+/g)) {
+      range.setStart(text, word.index);
+      range.setEnd(text, word.index + word[0].length);
+      const top = range.getBoundingClientRect().top;
+      if (top > previousTop + 1) lines.push(word[0]);
+      else lines[lines.length - 1] += " " + word[0];
+      previousTop = top;
+    }
+    if (lines.length < 2) return;
+
+    const parts = lines.map((line, i) => {
+      const part = template.cloneNode(true) as HTMLElement;
+      part.firstElementChild!.textContent = line;
+      part.style.setProperty("--step", String(i));
+      return part;
+    });
+    heading.replaceChildren(...parts);
+    // Return wrapping to the browser after the entrance or an early resize.
+    function restore() {
+      window.removeEventListener("resize", restore);
+      (template.firstElementChild as HTMLElement).style.animation = "none";
+      heading.replaceChildren(template);
+    }
+    parts[parts.length - 1].addEventListener("animationend", restore, { once: true });
+    window.addEventListener("resize", restore, { once: true });
+  }
+  revealTitle();
+
+  // Long quotes can exceed the browser's native line-balancing limit.
+  const figure = document.querySelector<HTMLElement>(".testimonial figure");
+  if (figure) {
+    const quote = figure.querySelector("blockquote")!;
+    function balanceQuote() {
+      quote.style.removeProperty("max-width");
+      const height = quote.offsetHeight;
+      let high = quote.offsetWidth;
+      let low = Math.floor(high / 2);
+      while (high - low > 2) {
+        const width = Math.ceil((low + high) / 2);
+        quote.style.maxWidth = width + "px";
+        if (quote.offsetHeight > height) low = width;
+        else high = width;
+      }
+      quote.style.maxWidth = high + "px";
+    }
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let lines = 1;
+    let progress = 0;
+    let lastFrame = 0;
+
+    function targetProgress() {
+      const { top, height } = quote.getBoundingClientRect();
+      const distance = Math.max(height + innerHeight * 0.1, innerHeight * 0.45);
+      return Math.max(0, Math.min(1, (innerHeight * 0.85 - top) / distance));
+    }
+
+    function paint(time: number) {
+      frame = 0;
+      if (motion.matches) {
+        quote.removeAttribute("data-revealing");
+        return;
+      }
+      const target = targetProgress();
+      // Smooth wheel and touch input consistently across refresh rates.
+      const elapsed = lastFrame ? Math.min(time - lastFrame, 50) : 16;
+      lastFrame = time;
+      if (Math.abs(target - progress) > 0.001) {
+        progress += (target - progress) * (1 - Math.exp(-elapsed / 220));
+        schedule();
+      } else {
+        progress = target;
+        lastFrame = 0;
+      }
+      quote.toggleAttribute("data-revealing", progress < 1);
+      if (progress === 1) return;
+      const position = progress * lines;
+      quote.style.setProperty("--row", String(Math.floor(position)));
+      quote.style.setProperty("--edge", (position % 1) * 140 - 20 + "%");
+    }
+
+    function schedule() {
+      if (!frame && !motion.matches) frame = requestAnimationFrame(paint);
+    }
+
+    function layout() {
+      balanceQuote();
+      lines = Math.round(quote.offsetHeight / parseFloat(getComputedStyle(quote).lineHeight));
+      progress = targetProgress();
+      schedule();
+    }
+
+    document.fonts.ready.then(() => {
+      layout();
+      let resizeFrame = 0;
+      window.addEventListener("resize", () => {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(layout);
+      });
+      window.addEventListener("scroll", schedule, { passive: true });
+      motion.addEventListener("change", layout);
+    });
+  }
+
+  const button = document.querySelector<HTMLButtonElement>(".share button")!;
+  const status = document.querySelector<HTMLElement>(".share [role=status]")!;
+  const project = { title: button.dataset.title, url: button.dataset.url! };
+  const nativeShare = typeof navigator.share === "function" &&
+    (navigator.canShare?.(project) ?? true);
+  button.hidden = false;
+  if (!nativeShare) button.setAttribute("aria-label", "Copy project link");
+  button.title = button.getAttribute("aria-label")!;
+  let reset: number;
+  button.addEventListener("click", async () => {
+    if (nativeShare) {
+      try {
+        await navigator.share(project);
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(project.url);
+      status.textContent = "Link copied";
+      clearTimeout(reset);
+      reset = window.setTimeout(() => (status.textContent = ""), 2500);
+    } catch {
+      window.prompt("Copy this project link", project.url);
+    }
+  });
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(
+    '.share a[target="_blank"]',
+  )) {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
       event.preventDefault();
       const left = Math.round(window.screenX + (window.outerWidth - 640) / 2);
       const top = Math.round(window.screenY + (window.outerHeight - 480) / 2);
-      window.open(link.href, "_blank", `noopener,noreferrer,popup,width=640,height=480,left=${left},top=${top}`);
+      window.open(
+        link.href,
+        "_blank",
+        `noopener,noreferrer,popup,width=640,height=480,left=${left},top=${top}`,
+      );
     });
   }
 </script>
 <style>
   @layer components {
-    .project { font: 500 1rem/1.7 var(--text-main-font-family); color: var(--dark-700); }
-    .project :global(:is(h1, h2, h3, p)) { text-box: normal; }
-    .overview, .adjacent, .testimonial-space {
-      width: min(calc(100% - 80px), var(--max-width-main));
-      margin-inline: auto;
-    }
     .overview {
-      display: grid;
-      grid-template-columns: minmax(0, 586px) 2px minmax(0, 440px);
+      padding-bottom: 48px;
+    }
+    .summary {
+      gap: var(--site-gutter);
+    }
+    .summary h1,
+    .project-cta :global(.copy h2) {
+      font-size: clamp(2.25rem, 10.5vw, var(--h1));
+    }
+    @media (min-width: 1101px) {
+      .summary h1,
+      .project-cta :global(.copy h2) {
+        font-size: min(var(--h1), 4.95vw);
+      }
+    }
+    .copy {
+      max-width: 29em;
+    }
+    .copy :global(p),
+    blockquote :global(p),
+    .adjacent a {
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .copy :global(p[data-entrance="playing"]:not(:focus-within)) {
+        animation-name: project-copy-in;
+      }
+      @keyframes project-copy-in {
+        from {
+          opacity: 0;
+          translate: 0 20px;
+        }
+      }
+    }
+    .copy :global(p + p) {
+      margin-top: 1em;
+    }
+    aside {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px var(--site-gutter);
       justify-content: space-between;
-      column-gap: 60px;
-      padding-block: 56px 60px;
+      --line-rule: var(--rule-dark);
+      border-top: var(--border-width) solid transparent;
+      margin-top: 64px;
+      padding-top: 24px;
     }
-    .summary, .overview aside { align-self: center; }
-    .overview > * { --enter-x: -20px; --enter-y: 0px; }
-    .rule { background: var(--light-200); --enter-delay: 100ms; }
-    .overview aside { --enter-delay: 200ms; }
-    h1, h2 { color: var(--dark-900); }
-    h1 { font: 800 4.3rem/1 var(--primary-family); letter-spacing: -.02em; text-wrap: balance; }
-    .overview .copy { margin-top: 20px; text-wrap: balance; }
-    .copy :global(p) { text-wrap: balance; }
-    .copy :global(p + p) { margin-top: .9rem; }
-    .services:has(> :global(p)) + hr { margin-top: 20px; }
-    .copy :global(a) { color: var(--brand-500); text-decoration: none; }
-    .copy :global(a:is(:hover, :focus-visible)) { color: var(--dark-900); }
-    h2, h3 { text-transform: uppercase; }
-    h2 { font: 800 1rem/1 var(--primary-family); letter-spacing: .2em; margin-bottom: 12px; }
-    .services :global(ul) { list-style: none; margin: 0; padding: 0; }
-    .services :global(li) { padding-left: 16px; position: relative; margin-bottom: 4px; }
-    .services :global(li::before) {
-      content: ""; position: absolute; top: 50%; left: 0; translate: 0 -50%;
-      width: 6px; height: 6px; border-radius: 50%; background: var(--brand-gradient);
+    .eyebrow {
+      color: var(--light-300);
+      margin-bottom: 12px;
     }
-    hr { border: 0; border-top: 1.5px solid var(--light-200); margin: 24px 0 22px; }
-    h3 { font: 500 10px/17px var(--primary-family); letter-spacing: 2px; color: #64585ba1; }
-    .share { display: flex; gap: 10px; margin-top: 6px; }
-    .share a {
-      width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-      background: var(--light-300); color: var(--dark-900);
+    .services :global(ul) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 24px;
+      overflow: clip;
     }
-    .share a:is(:hover, :focus-visible) { background: var(--brand-500); color: white; }
-    .share span { width: 14px; height: 14px; background: currentColor; mask: var(--icon) center/contain no-repeat; }
-    .gallery { max-width: var(--max-width-main); margin: auto; }
-    .project-image { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
-    .featured { --enter-delay: 600ms; }
-    .project-row { padding-block: 20px; }
-    .project-row img { --enter-delay: 400ms; }
+    .services :global(li) {
+      position: relative;
+      font-size: 1rem;
+    }
+    /* A separator in the gap is clipped at the start of each wrapped row. */
+    .services :global(li + li)::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -14px;
+      top: calc(0.5lh - 2px);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgb(255 255 255 / 50%);
+    }
+    @media (min-width: 620px) and (max-width: 1100px) {
+      .services :global(ul:has(li:nth-child(4))) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .share [role="status"] {
+      position: absolute;
+      top: calc(100% + 6px);
+    }
+    .share {
+      position: relative;
+      display: flex;
+      gap: 10px;
+    }
+    .share :is(a, button:not([hidden])) {
+      color: var(--brand-text);
+      display: grid;
+      place-items: center;
+      background: var(--dark-800);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+    }
+    .share span {
+      width: 18px;
+      height: 18px;
+      background: var(--brand-text);
+      mask: var(--icon) center/contain no-repeat;
+    }
+    .share :is(a, button):is(:hover, :focus-visible),
+    .adjacent a:is(:hover, :focus-visible) {
+      background: var(--brand-500);
+    }
+    .gallery {
+      background: var(--light-200);
+    }
     .story {
-      max-width: 700px; margin: auto; padding: 40px 20px 60px; text-align: center;
-      color: var(--dark-900); font-size: 1.3rem; line-height: 1.8; text-wrap: balance; --enter-delay: 200ms;
+      padding: var(--section-space-medium) var(--site-margin);
+      max-width: calc(1064px + 2 * var(--site-margin));
+      margin: auto;
+      text-align: center;
+      font-size: clamp(22px, 1.95vw, 26px);
+      line-height: 1.4;
     }
-    .project-row + .project-row { padding-top: 0; }
-    .testimonial-space { padding-block: 60px 80px; }
-    .testimonial-frame { height: 82px; border: 1px solid var(--light-300); border-radius: 12px; margin-block: 10px; }
-    .navigation-band { padding-block: 40px; background: var(--light-200); }
-    .adjacent { display: flex; justify-content: space-between; gap: 20px; }
-    .adjacent a { text-decoration: none; color: var(--dark-900); font: 700 1.5rem/27.2px var(--primary-family); }
-    .adjacent a:is(:hover, :focus-visible) { color: var(--brand-500); }
+    .testimonial {
+      text-align: center;
+      background: var(--light-300);
+    }
+    .testimonial h2 {
+      color: var(--dark-900);
+      margin-bottom: 24px;
+    }
+    figure {
+      display: grid;
+      justify-items: center;
+      gap: 32px;
+      margin: auto;
+      max-width: 900px;
+    }
+    figure :global(figcaption) {
+      text-align: left;
+    }
+    blockquote {
+      font: 500 clamp(24px, 2.2vw, 32px)/1.25 var(--text-main-font-family);
+      letter-spacing: -0.03em;
+    }
+    @media screen and (prefers-reduced-motion: no-preference) {
+      /* Keep completed lines opaque and sweep a soft edge across one line. */
+      blockquote[data-revealing] {
+        --line-top: calc(var(--row) * 1lh);
+        mask-image:
+          linear-gradient(black var(--line-top), transparent var(--line-top)),
+          linear-gradient(to right, black calc(var(--edge) - 20%), transparent calc(var(--edge) + 20%)),
+          linear-gradient(rgb(0 0 0 / 24%) 0 100%);
+        mask-size: 100% 100%, 100% 1lh, 100% 100%;
+        mask-position: 0 0, 0 var(--line-top), 0 0;
+        mask-repeat: no-repeat;
+      }
+    }
+    .adjacent {
+      display: grid;
+      gap: 1px;
+      background: var(--dark-700);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .adjacent a {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px var(--site-margin);
+      min-height: 128px;
+      background: var(--dark-800);
+      color: var(--light-200);
+      font: 700 1.5rem/1.2 var(--primary-family);
+      text-decoration: none;
+    }
+    .adjacent a[rel="next"] {
+      grid-column: -2 / -1;
+      text-align: right;
+    }
     .adjacent small {
-      display: flex; align-items: center; gap: 6px; text-transform: uppercase;
-      color: var(--dark-700); font-size: .8rem; letter-spacing: .3em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: 600 0.8125rem/1.5 var(--mono-family);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
-    .adjacent [rel="next"] { margin-left: auto; text-align: right; }
-    .adjacent [rel="next"] small { justify-content: flex-end; }
-    .adjacent small::before, .adjacent small::after { width: 20px; height: 20px; }
-    .adjacent [rel="prev"] small::before { content: ""; background: url("/wp-content/uploads/2024/11/Arrow-Prev.svg") center/contain no-repeat; }
-    .adjacent [rel="next"] small::after { content: ""; background: url("/wp-content/uploads/2024/11/Arrow-Next.svg") center/contain no-repeat; }
-    .project-cta { display: flow-root; margin-top: 80px; }
-    @media (max-width: 1366px) { .project-image { border-radius: 0; } }
-    @media (max-width: 1024px) {
-      .overview { grid-template-columns: 1fr; gap: 32px; padding-block: 36px 40px; }
-      .rule { height: 2px; }
-      .navigation-band { padding-block: 60px; }
-      .adjacent { flex-direction: column; }
+    .adjacent small :global(svg) {
+      width: 16px;
+      height: auto;
     }
-    @media (max-width: 767px) {
-      .overview, .adjacent, .testimonial-space { width: calc(100% - 40px); }
-      .overview { gap: 24px; padding-block: 21px 22px; }
-      .rule { display: none; }
-      h1 { font-size: 2.5rem; }
-      .overview .copy { margin-top: 12px; }
-      h2 { font-size: .875rem; margin-bottom: 10px; }
-      .story { padding-block: 20px 40px; font-size: 1.05rem; }
-      .testimonial-space { padding-block: 20px 40px; }
-      .testimonial-frame { height: 62px; }
-      .navigation-band { padding-block: 40px; }
-      .adjacent a { font-size: 1.2rem; }
-      .adjacent small { font-size: .875rem; }
-      .project-cta { margin-top: 20px; }
+    [rel="next"] small {
+      flex-direction: row-reverse;
+    }
+    @media (max-width: 640px) {
+      .copy {
+        font-size: 1.1875rem;
+      }
+      .copy :global(p) {
+        text-wrap: pretty;
+      }
+    }
+    @media (max-width: 900px) {
+      .adjacent {
+        grid-template-columns: 1fr;
+      }
     }
   }
 </style>

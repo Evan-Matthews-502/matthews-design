@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  portraitSize?: number;
+  item: {
+    image: { src: string; alt: string; width: number; height: number };
+    name: string;
+    company: string;
+  };
+}
+const { item, portraitSize = 48 } = Astro.props;
+const portraits = import.meta.glob<ImageMetadata>("/src/assets/testimonials/*.webp", {
+  eager: true,
+  import: "default",
+});
+const portrait = portraits[item.image.src];
+---
+
+<figcaption style={`--portrait-size: ${portraitSize}px`}>
+  {portrait ? (
+    <Image src={portrait} width={portraitSize} height={portraitSize} densities={[1, 2, 3]} alt="" loading="lazy" />
+  ) : (
+    <img {...{ ...item.image, alt: "" }} loading="lazy" />
+  )}
+  <span>
+    <strong>{item.name}</strong>
+    {item.company}
+  </span>
+</figcaption>
+<style>
+  @layer components {
+    figcaption {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: 600 0.875rem/20px var(--mono-family);
+      letter-spacing: -0.02em;
+      color: rgb(22 17 18 / 70%);
+    }
+    img {
+      flex: none;
+      width: var(--portrait-size);
+      height: var(--portrait-size);
+      border-radius: 50%;
+    }
+    strong {
+      display: block;
+      font: 700 1rem/20px var(--text-main-font-family);
+      letter-spacing: 0;
+      color: var(--dark-900);
+    }
+  }
+</style>

@@ -1,80 +1,209 @@
 ---
-import EntranceReveal from "@/components/EntranceReveal.astro";
 import Site from "@/layouts/Site.astro";
+import TitleLine from "@/components/TitleLine.astro";
 import seo from "@/data/pages-seo.json";
-import Callout from "@/components/Callout.astro";
 import "@/styles/company-pages.css";
 ---
 
 <Site seo={seo["/about/"]}>
   <div class="company-page about">
-    <section class="about-hero">
-      <div class="hero-copy">
-        <h1 class="heading" data-reveal>About Us</h1>
-        <div class="prose" data-reveal style="--enter-delay: 200ms"><p>If you’re tired of websites that don’t pull their weight, you’re in good company.</p></div>
+    <section class="company-hero panel-grid page-band grain">
+      <h1><TitleLine>About Us</TitleLine></h1>
+      <div class="prose" data-copy-group>
+        <p>
+          If you’re tired of websites that don’t pull their weight, you’re in
+          good company.
+        </p>
       </div>
     </section>
-    <section class="split purpose" id="why-we-exist" aria-labelledby="purpose-heading">
-      <div class="group">
-        <img src="/wp-content/uploads/2024/12/Why-We-Exist.webp" alt="The stone tower of the Matthews Design office on Bardstown Road" width="1199" height="1420" srcset="/wp-content/uploads/2024/12/Why-We-Exist.webp 1199w, /wp-content/uploads/2024/12/Why-We-Exist-768x910.webp 768w" sizes="(max-width: 767px) 100vw, (max-width: 1366px) 64vw, 900px" loading="lazy" />
+    <section
+      class="panel-grid split purpose"
+      id="why-we-exist"
+      aria-labelledby="purpose-heading"
+    >
+      <div class="group" data-reveal="photo">
+        <img
+          src="/wp-content/uploads/2024/12/Why-We-Exist.webp"
+          alt="The stone tower of the Matthews Design office on Bardstown Road"
+          width="1199"
+          height="1420"
+          srcset="/wp-content/uploads/2024/12/Why-We-Exist.webp 1199w, /wp-content/uploads/2024/12/Why-We-Exist-768x910.webp 768w"
+          sizes="(max-width:1100px) 100vw, 50vw"
+          fetchpriority="high"
+        />
+        <div class="image-note" data-copy-group>
+          <p>
+            The dead websites aren’t buried here, this is actually our office
+            building on Bardstown Rd!
+          </p>
+        </div>
       </div>
-      <div class="group" data-reveal="left" style="--enter-delay: 400ms">
-        <h2 class="heading" id="purpose-heading"><span class="accent-text">Why we exist</span></h2>
-        <div class="prose"><p><em>To put to death</em> ☠️ <em>lazy websites that don’t work</em></p></div>
-        <hr />
-        <div class="prose"><p>The fact and the ugly truth is that there is an epidemic of websites that don’t do their job.</p><p>These websites look sloppy, don’t communicate effectively, don’t show up on Google, and turn prospects away- leaving money on the table and stunting business growth.</p><p>If they were a paid employee of the business, they would be fired. They shouldn’t exist. They should die.</p></div>
-        <div class="image-note">
-          <span><img src="/wp-content/uploads/2024/12/Arrow-Icon.svg" alt="" width="72" height="12" /></span>
-          <p>The dead websites aren’t buried here, this is actually our office building on Bardstown Rd!</p>
+      <div class="group">
+        <h2 id="purpose-heading" data-reveal><TitleLine><span class="accent-text">Why we exist</span></TitleLine></h2>
+        <div class="prose" data-copy-group>
+          <p>
+            <em>To put to death</em> ☠️ <em>lazy websites that don’t work</em>
+          </p>
+        </div>
+
+        <div class="prose" data-copy-group>
+          <p>
+            The fact and the ugly truth is that there is an epidemic of websites
+            that don’t do their job.
+          </p>
+          <p>
+            These websites look sloppy, don’t communicate effectively, don’t
+            show up on Google, and turn prospects away- leaving money on the
+            table and stunting business growth.
+          </p>
+          <p>
+            If they were a paid employee of the business, they would be fired.
+            They shouldn’t exist. They should die.
+          </p>
         </div>
       </div>
     </section>
-    <section class="split reverse">
-      <div class="group">
-        <img src="/wp-content/uploads/2024/12/Matthews-Design-we-build-hard-working-websites-you-can-depend-on.webp" alt="" width="1199" height="908" srcset="/wp-content/uploads/2024/12/Matthews-Design-we-build-hard-working-websites-you-can-depend-on.webp 1199w, /wp-content/uploads/2024/12/Matthews-Design-we-build-hard-working-websites-you-can-depend-on-768x582.webp 768w" sizes="(max-width: 767px) 100vw, (max-width: 1366px) 64vw, 900px" loading="lazy" />
+    <section class="panel-grid split reverse">
+      <div class="group" data-reveal="photo">
+        <img
+          src="/wp-content/uploads/2024/12/Matthews-Design-we-build-hard-working-websites-you-can-depend-on.webp"
+          alt=""
+          width="1199"
+          height="908"
+          srcset="/wp-content/uploads/2024/12/Matthews-Design-we-build-hard-working-websites-you-can-depend-on.webp 1199w, /wp-content/uploads/2024/12/Matthews-Design-we-build-hard-working-websites-you-can-depend-on-768x582.webp 768w"
+          sizes="(max-width:1100px) 100vw, 50vw"
+          loading="lazy"
+        />
       </div>
-      <div class="group" data-reveal="left" style="--enter-delay: 400ms">
-        <h2 class="heading"><span class="accent-text">What we do</span></h2>
-        <div class="prose"><p>We build hard working websites you can depend on</p></div>
-        <hr />
-        <div class="prose"><p>The websites we build for our clients are the kind of hard working employee any business would dream of hiring. They show up day after day and look good, grab attention, communicate effectively, and consistently generate new business. (And they don’t need lunch breaks, sick days, or vacations!)</p></div>
+      <div class="group">
+        <h2 data-reveal><TitleLine><span class="accent-text">What we do</span></TitleLine></h2>
+        <div class="prose" data-copy-group>
+          <p>We build hard working websites you can depend on</p>
+        </div>
+
+        <div class="prose" data-copy-group>
+          <p>
+            The websites we build for our clients are the kind of hard working
+            employee any business would dream of hiring. They show up day after
+            day and look good, grab attention, communicate effectively, and
+            consistently generate new business. (And they don’t need lunch
+            breaks, sick days, or vacations!)
+          </p>
+        </div>
       </div>
     </section>
-    <section class="process-band">
-      <h2 class="heading">How we do it</h2>
-      <h2 class="heading">We believe a hardworking website starts with a solid foundation. Here’s how we make it happen:</h2>
-      <div class="step" data-reveal="left" style="--enter-delay: 0ms">
-        <div class="heading"><span class="accent-text">01</span></div>
-        <h3 class="heading">Clarify Your Message</h3>
-        <div class="prose"><p>We start by understanding your business and crafting a message that resonates with your audience. No fluff, just clear, effective communication.</p></div>
+    <section class="process-band page-band">
+      <div class="panel-grid">
+        <h2 data-reveal><TitleLine>How we do it</TitleLine></h2>
+        <p data-reveal="copy">
+          We believe a hardworking website starts with a solid foundation.
+          Here’s how we make it happen:
+        </p>
       </div>
-      <div class="step" data-reveal="left" style="--enter-delay: 200ms">
-        <div class="heading"><span class="accent-text">02</span></div>
-        <h3 class="heading">Create Compelling Content</h3>
-        <div class="prose"><p>From SEO-rich copywriting to professional photography and graphics, we handle all the details to ensure your website is engaging &amp; effective.</p></div>
-      </div>
-      <div class="step" data-reveal="left" style="--enter-delay: 400ms">
-        <div class="heading"><span class="accent-text">03</span></div>
-        <h3 class="heading">Design and Build</h3>
-        <div class="prose"><p>With the content in place, we design and develop a website that not only looks amazing but performs flawlessly across devices and platforms.</p></div>
+      <div class="steps">
+        <div class="step">
+          <div>
+            <small data-reveal><TitleLine>01</TitleLine></small>
+          </div>
+          <h3>Clarify Your Message</h3>
+          <div class="prose" data-copy-group>
+            <p>
+              We start by understanding your business and crafting a message
+              that resonates with your audience. No fluff, just clear, effective
+              communication.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <small data-reveal><TitleLine>02</TitleLine></small>
+          </div>
+          <h3>Create Compelling Content</h3>
+          <div class="prose" data-copy-group>
+            <p>
+              From SEO-rich copywriting to professional photography and
+              graphics, we handle all the details to ensure your website is
+              engaging &amp; effective.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <small data-reveal><TitleLine>03</TitleLine></small>
+          </div>
+          <h3>Design and Build</h3>
+          <div class="prose" data-copy-group>
+            <p>
+              With the content in place, we design and develop a website that
+              not only looks amazing but performs flawlessly across devices and
+              platforms.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
     <section class="team">
-      <h2 class="heading" data-reveal="left">Behind every great website is <span class="accent-text">a great team</span></h2>
-      <div class="prose" data-reveal="left" style="--enter-delay: 100ms"><p>Our small but mighty team of in-house designers and developers brings a wealth of expertise in strategy, copywriting, design, and development to create websites that are as effective as they are beautiful. More importantly, we thrive on collaboration and solving business challenges through design.</p><p>When you work with us, you’re not just hiring a web design company—you’re partnering with a team that shares your passion and commitment to success.</p></div>
-      <img data-reveal style="--enter-delay: 400ms" src="/wp-content/uploads/2024/12/Website-Design-Company-in-Louisville-KY-1.webp" alt="Team of web designers and developers in Louisville, KY" width="2560" height="1664" srcset="/wp-content/uploads/2024/12/Website-Design-Company-in-Louisville-KY-1.webp 2560w, /wp-content/uploads/2024/12/Website-Design-Company-in-Louisville-KY-1-768x499.webp 768w, /wp-content/uploads/2024/12/Website-Design-Company-in-Louisville-KY-1-1536x998.webp 1536w" sizes="(max-width: 767px) 100vw, (max-width: 1366px) 64vw, 900px" loading="lazy" />
+      <div class="panel-grid page-band">
+        <h2 data-reveal><TitleLine>Behind every great website is</TitleLine>{" "}
+          <TitleLine accent>a great team</TitleLine></h2>
+        <div class="prose" data-copy-group>
+          <p>
+            Our small but mighty team of in-house designers and developers
+            brings a wealth of expertise in strategy, copywriting, design, and
+            development to create websites that are as effective as they are
+            beautiful. More importantly, we thrive on collaboration and solving
+            business challenges through design.
+          </p>
+          <p>
+            When you work with us, you’re not just hiring a web design
+            company—you’re partnering with a team that shares your passion and
+            commitment to success.
+          </p>
+        </div>
+      </div>
+      <div class="photo-frame" data-reveal="photo">
+        <img
+          src="/wp-content/uploads/2024/12/Website-Design-Company-in-Louisville-KY-1.webp"
+          alt="Team of web designers and developers in Louisville, KY"
+          width="2560"
+          height="1664"
+          srcset="/wp-content/uploads/2024/12/Website-Design-Company-in-Louisville-KY-1.webp 2560w, /wp-content/uploads/2024/12/Website-Design-Company-in-Louisville-KY-1-768x499.webp 768w, /wp-content/uploads/2024/12/Website-Design-Company-in-Louisville-KY-1-1536x998.webp 1536w"
+          sizes="100vw"
+          loading="lazy"
+        />
+      </div>
     </section>
-    <section class="split">
-      <div class="group">
-        <img src="/wp-content/uploads/2024/12/Matthews-Design-Founder-Evan-Matthews.webp" alt="" width="1200" height="1200" srcset="/wp-content/uploads/2024/12/Matthews-Design-Founder-Evan-Matthews.webp 1200w, /wp-content/uploads/2024/12/Matthews-Design-Founder-Evan-Matthews-768x768.webp 768w" sizes="(max-width: 767px) 100vw, (max-width: 1366px) 64vw, 900px" loading="lazy" />
+    <section class="panel-grid split founder">
+      <div class="group" data-reveal="photo">
+        <img
+          src="/wp-content/uploads/2024/12/Matthews-Design-Founder-Evan-Matthews.webp"
+          alt="Evan Matthews, founder of Matthews Design"
+          width="1200"
+          height="1200"
+          srcset="/wp-content/uploads/2024/12/Matthews-Design-Founder-Evan-Matthews.webp 1200w, /wp-content/uploads/2024/12/Matthews-Design-Founder-Evan-Matthews-768x768.webp 768w"
+          sizes="(max-width:1100px) 100vw, 50vw"
+          loading="lazy"
+        />
       </div>
       <div class="group">
-        <h2 class="heading">A word from our <span class="accent-text">founder</span></h2>
-        <hr />
-        <div class="prose"><p>Hi, I’m Evan Matthews, founder of Matthews Design.</p><p>I started this company because I believe that great design, when aligned with clear business goals, has the power to transform not just businesses but the lives of the people they serve.</p><p>Too often, I’ve seen businesses held back by websites that fail to represent them or deliver results. That’s why we focus on creating websites that not only look great but also communicate effectively and drive meaningful growth.</p><p>We’d be honored to help you achieve the same success.</p></div>
+        <h2 data-reveal><TitleLine>A word from our <span class="accent-text">founder</span></TitleLine></h2>
+
+        <div class="prose" data-copy-group>
+          <p>Hi, I’m Evan Matthews, founder of Matthews Design.</p>
+          <p>
+            I started this company because I believe that great design, when
+            aligned with clear business goals, has the power to transform not
+            just businesses but the lives of the people they serve.
+          </p>
+          <p>
+            Too often, I’ve seen businesses held back by websites that fail to
+            represent them or deliver results. That’s why we focus on creating
+            websites that not only look great but also communicate effectively
+            and drive meaningful growth.
+          </p>
+          <p>We’d be honored to help you achieve the same success.</p>
+        </div>
       </div>
     </section>
-    <Callout />
   </div>
-  <EntranceReveal />
 </Site>

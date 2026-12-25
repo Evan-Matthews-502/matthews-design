@@ -1,0 +1,82 @@
+---
+interface Props {
+  title: string;
+  open?: boolean;
+  ruleDelay?: number;
+}
+const { title, open = false, ruleDelay } = Astro.props;
+---
+
+<details open={open} style={ruleDelay === undefined ? undefined : `--rule-delay: ${ruleDelay}ms`}>
+  <summary>
+    {title}
+    <span class="toggle-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="answer">
+    <slot />
+  </div>
+</details>
+<style>
+  @layer components {
+    details {
+      border-top: var(--rule);
+    }
+    :global([data-reveal="rules"]) details {
+      border-top-color: transparent;
+    }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 17px 0;
+      cursor: pointer;
+      font: 700 1.25rem/1.3 var(--primary-family);
+      letter-spacing: -0.01em;
+      transition: color var(--link-transition);
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary:hover {
+      color: var(--brand-500);
+    }
+    .toggle-icon,
+    .toggle-icon::before {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--brand-500);
+      flex: none;
+    }
+    .toggle-icon::before {
+      content: "";
+      transform: rotate(90deg);
+      transition: transform 0.27s;
+    }
+    details[open] .toggle-icon::before {
+      transform: rotate(0);
+    }
+    .answer {
+      padding: 2px min(40px, 8vw) 22px 0;
+      font-size: 1.0625rem;
+      line-height: 27px;
+    }
+    .answer :global(p + p) {
+      margin-top: 12px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      details::details-content {
+        display: grid;
+        grid-template-rows: minmax(0, 0fr);
+        overflow: clip;
+        transition:
+          grid-template-rows 320ms ease,
+          content-visibility 320ms allow-discrete;
+      }
+      details[open]::details-content {
+        grid-template-rows: minmax(0, 1fr);
+      }
+    }
+  }
+</style>
