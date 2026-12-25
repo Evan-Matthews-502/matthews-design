@@ -130,6 +130,14 @@ import work from "@/data/work.json";
     .text-style-h1 {
       max-width: 100%;
       margin: auto 0 16px -0.04em;
+      /* WebKit can re-trim the middle line when its entrance animation ends. */
+      text-box: normal;
+    }
+    .text-style-h1 :global(.title-line:first-child > span) {
+      text-box: trim-start cap alphabetic;
+    }
+    .text-style-h1 :global(.title-line:last-child > span) {
+      text-box: trim-end cap alphabetic;
     }
     .lead {
       text-box: normal;
