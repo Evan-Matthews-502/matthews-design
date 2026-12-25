@@ -287,6 +287,17 @@ import work from "@/data/work.json";
       }
     }
     @media (max-width: 899px) {
+      /* Stack slides in one cell so the tallest image sets a stable height. */
+      a {
+        position: static;
+        grid-area: 1 / 1;
+      }
+      .project-frame {
+        flex: 1 0 auto;
+      }
+      .project-frame img {
+        height: auto;
+      }
       .intro {
         padding-top: 36px;
       }

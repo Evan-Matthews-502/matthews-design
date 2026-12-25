@@ -292,7 +292,11 @@ const { label, reviewCount, projects = false } = Astro.props;
     }
     @media (max-width: 899px) {
       [data-projects] {
-        min-height: clamp(260px, 100svh - 510px, 70vw + 84px);
+        min-height: 0;
+      }
+      [data-projects] .track {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
       }
       [data-projects] .controls {
         left: auto;
@@ -306,9 +310,6 @@ const { label, reviewCount, projects = false } = Astro.props;
       }
     }
     @media (max-width: 899px) and (max-height: 780px) {
-      [data-projects] {
-        min-height: clamp(208px, 100svh - 460px, 70vw + 68px);
-      }
       [data-projects] .controls {
         bottom: 82px;
       }
