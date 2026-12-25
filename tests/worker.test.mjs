@@ -21,3 +21,14 @@ test("staging headers cover assets, errors, API and redirects only on staging", 
     }
   }
 });
+
+test("staging serves the expected Git revision", {
+  skip: !process.env.EXPECTED_STAGING_SHA && "Set EXPECTED_STAGING_SHA after deployment",
+}, async () => {
+  const response = await fetch("https://staging.matthewsdesign.co/", {
+    method: "HEAD", redirect: "manual",
+  });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("x-staging-revision"), process.env.EXPECTED_STAGING_SHA);
+  assert.match(response.headers.get("x-robots-tag") ?? "", /\bnoindex\b/);
+});
