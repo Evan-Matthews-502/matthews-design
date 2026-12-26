@@ -70,8 +70,7 @@ import seo from "@/data/pages-seo.json";
         <p id="when"></p>
         <p>Your meeting is pending Evan’s approval. Watch your inbox for confirmation.</p>
       </div>
-      <p id="help">Can’t find a time? <a href="/contact/">Request a meeting</a> or{" "}
-        <a href="https://tidycal.com/evan/meet">open TidyCal</a>.</p>
+      <p id="help">Can’t find a time? <a href="/contact/">Send us a message</a> or call <a href="tel:+15025418338">(502) 541-8338</a>.</p>
     </div>
   </Section>
 </Site>
@@ -145,6 +144,7 @@ import seo from "@/data/pages-seo.json";
     #schedule #times :global(button) { background: var(--light-200); border: none; border-radius: var(--radius-small); }
     #schedule #times :global(button:is(:hover,:focus-visible)) { background: var(--brand-500); }
     #help { margin-top: 1.5rem; text-align: center; }
+    #help a[href^="tel:"] { white-space: nowrap; }
     #notice:not(:empty) { margin-bottom: 1rem; }
     #problem { color: var(--brand-shadow); }
     #problem:empty { display: none; }
