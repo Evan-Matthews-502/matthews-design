@@ -1,20 +1,42 @@
 ---
 import Site from "@/layouts/Site.astro";
-import Section from "@/components/Section.astro";
 import seo from "@/data/pages-seo.json";
 ---
 <Site seo={seo["/book/"]}>
-  <Section paddingTop="small" gap="5" class="scheduler" aria-labelledby="scheduler-title">
+  <section class="scheduler" aria-labelledby="scheduler-title">
+    <div class="overview">
+      <div class="host">
+        <img src="/wp-content/uploads/2024/12/Evan-Matthews-Matthews-Design-768x767.webp"
+          alt="" width="56" height="56" />
+        Evan Matthews
+      </div>
+      <h1 id="scheduler-title">Website Discussion with Matthews Design</h1>
+      <div class="facts">
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l5 2"/></svg>
+          30 minutes
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 6 7L20 5"/></svg>
+          Approval required
+        </span>
+      </div>
+      <p>Meet virtually with Evan Matthews to discuss your website project, goals, timeline, budget, and who’s involved.</p>
+      <div id="more-info">
+        <p>If we’re a good fit, we’ll follow up with a proposal outlining the scope, timeline, and budget for your website.</p>
+        <p><em>You can invite others after booking.</em></p>
+      </div>
+      <button id="expand" hidden aria-expanded="false" aria-controls="more-info">Show more</button>
+    </div>
     <div id="schedule">
-      <header>
-        <div>
-          <p class="eyebrow">Evan Matthews &nbsp; / &nbsp; 30 minutes</p>
-          <h1 id="scheduler-title">Let’s talk about your website.</h1>
-        </div>
-      </header>
-      <p class="approval">Choose a time to request a call. Evan will review your request before the meeting is confirmed.</p>
       <p role="status" id="notice"></p>
       <div id="picker" hidden>
+        <div class="timezone">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          <span id="zone"></span>
+        </div>
         <div class="calendar">
           <div class="month">
             <button id="previous" aria-label="Previous month">←</button>
@@ -22,13 +44,12 @@ import seo from "@/data/pages-seo.json";
             <button id="next" aria-label="Next month">→</button>
           </div>
           <div class="week" aria-hidden="true">
-            {["Su","Mo","Tu","We","Th","Fr","Sa"].map(d => <span>{d}</span>)}
+            {["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => <span>{d}</span>)}
           </div>
           <div id="days"></div>
         </div>
         <div class="times">
           <h2 id="date" tabindex="-1"></h2>
-          <p id="zone"></p>
           <div id="times"></div>
         </div>
       </div>
@@ -51,26 +72,51 @@ import seo from "@/data/pages-seo.json";
       <p id="help">Can’t find a time? <a href="/contact/">Request a meeting</a> or
         <a href="https://tidycal.com/evan/meet">open TidyCal</a>.</p>
     </div>
-  </Section>
+  </section>
 </Site>
 <script>
   import "@/scripts/schedule";
 </script>
 <style>
   @layer components {
-    :global(.scheduler) { background: var(--light-200); color: var(--dark-900); }
-    #schedule { width: min(100%, 62rem); margin: auto; font-size: 1.0625rem; }
-    #schedule [hidden] { display: none; }
-    .month { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .approval { margin: 1rem 0 1.75rem; }
-    .eyebrow, .week { font: 500 .875rem var(--mono-family); color: var(--brand-500); text-transform: uppercase; }
-    h1 { font-size: var(--h2-split); margin-top: .7rem; }
-    h2 { font-size: 1.5rem; letter-spacing: -.03em; scroll-margin-top: calc(var(--nav-height) + 2rem); }
-    #picker, form, #success {
-      background: var(--light-100); border-radius: var(--radius-main);
-      padding: clamp(1rem, 4vw, 3rem); display: grid; gap: 1.5rem;
+    .scheduler {
+      --split: 40%;
+      --gap: .75rem;
+      display: grid;
+      grid-template-columns: var(--split) minmax(0, 1fr);
+      align-items: center;
+      background: linear-gradient(to right, var(--light-100) var(--split), var(--light-200) var(--split));
+      color: var(--dark-900);
+      font-size: 1.0625rem;
     }
-    #picker { grid-template-columns: 1.2fr 1fr; gap: clamp(1rem, 4vw, 3rem); }
+    .overview {
+      max-width: 34rem;
+      margin-left: auto;
+      padding: 3rem clamp(1.5rem, 3vw, 3.5rem);
+    }
+    .host, .facts, .facts span, .timezone { display: flex; align-items: center; }
+    .host { gap: .8rem; font-weight: 700; font-size: 1.1875rem; }
+    .host img { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; }
+    h1 { font-size: clamp(1.75rem, 2.5vw, 2.5rem); line-height: 1.06; margin-block: 1.5rem 1.15rem; text-wrap: balance; }
+    .facts { flex-wrap: wrap; gap: .45rem; margin-bottom: 1.5rem; }
+    .facts span { gap: .45rem; padding: .45rem .7rem; background: var(--light-200); border-radius: var(--radius-small); font-size: .95rem; }
+    svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+    .facts svg, .timezone, #expand { color: var(--brand-500); }
+    #more-info p { margin-top: 1.25rem; }
+    #expand { margin: .75rem auto 0; min-height: 44px; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    #expand:not([hidden]) { display: block; }
+    #schedule { width: min(100%, 52rem); padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem); }
+    #schedule [hidden] { display: none; }
+    .month { display: flex; align-items: center; justify-content: space-between; gap: .35rem; }
+    .week { font: 500 .8125rem var(--mono-family); color: var(--dark-700); text-transform: uppercase; }
+    h2 { font-size: 1.25rem; letter-spacing: -.03em; scroll-margin-top: calc(var(--nav-height) + 2rem); text-wrap: balance; }
+    .calendar, .times, .timezone, form, #success {
+      background: var(--light-100); border-radius: var(--radius-main);
+      padding: clamp(1rem, 1.6vw, 1.65rem); min-width: 0;
+    }
+    form, #success { display: grid; gap: 1.5rem; }
+    #picker { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(11rem, 1fr); gap: var(--gap); }
+    .timezone { grid-column: 1/-1; gap: .6rem; padding-block: 1rem; }
     #schedule :global(button) {
       font: inherit; font-weight: 700; padding: .55rem .95rem; min-height: 44px;
       color: var(--brand-shadow); border: 1px solid var(--light-300); border-radius: var(--radius-round);
@@ -80,7 +126,7 @@ import seo from "@/data/pages-seo.json";
     .month button { min-width: 44px; }
     .week, #days { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; text-align: center; }
     .week { margin-block: 1.4rem .65rem; }
-    #schedule #days :global(button) { padding: 0; aspect-ratio: 1; min-height: 0; border: none; }
+    #schedule #days :global(button) { padding: 0; border-radius: var(--radius-small); aspect-ratio: 1; min-height: 0; border: none; }
     #schedule #days :global(button[aria-pressed=false]) { background: var(--light-200); }
     #schedule :global(button[aria-pressed=true]), #schedule #confirm {
       background: var(--brand-500); color: white; border-color: transparent;
@@ -91,10 +137,13 @@ import seo from "@/data/pages-seo.json";
     #schedule #confirm:disabled { cursor: wait; opacity: .75; }
     #notice[aria-busy=true] { min-height: 23rem; display: grid; place-content: center; }
     #schedule :global(button:focus-visible) { outline: 2px solid var(--dark-900); outline-offset: 2px; }
-    .times { border-left: var(--rule); padding-left: clamp(1rem, 4vw, 3rem); min-width: 0; }
+    .times { text-align: center; }
+    #date { display: grid; place-content: center; min-height: 44px; }
     #zone, #help { font-size: 1rem; }
-    #zone { margin: .35rem 0 1rem; overflow-wrap: anywhere; }
-    #times { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,7rem),1fr)); gap: .55rem; max-height: 21rem; overflow: auto; padding: .25rem; }
+    #zone { overflow-wrap: anywhere; }
+    #times { display: grid; gap: .45rem; max-height: calc(19.25rem + 3.2rem); overflow: auto; padding: .25rem; margin-top: 1rem; }
+    #schedule #times :global(button) { background: var(--light-200); border: none; border-radius: var(--radius-small); }
+    #schedule #times :global(button:is(:hover,:focus-visible)) { background: var(--brand-500); }
     #help { margin-top: 1.5rem; text-align: center; }
     #notice:not(:empty) { margin-bottom: 1rem; }
     #problem { color: var(--brand-shadow); }
@@ -108,12 +157,26 @@ import seo from "@/data/pages-seo.json";
       font: inherit; font-weight: 500; color: inherit; background: white; width: 100%; min-width: 0;
       padding: .7rem; border: 1px solid var(--sand-dark); border-radius: var(--radius-small);
     }
+    @media (width < 64rem) {
+      .scheduler { grid-template-columns: 1fr; background: var(--light-200); padding: var(--gap); gap: var(--gap); }
+      .overview, #schedule { width: min(100%, 43rem); min-width: 0; max-width: none; margin: auto; }
+      .overview { background: var(--light-100); padding: 1.25rem; border-radius: var(--radius-main); }
+      #schedule { padding: 0 0 1.5rem; }
+    }
     @media (width < 48rem) {
-      #picker, .fields { grid-template-columns: 1fr; }
-      .times { padding: 1.25rem 0 0; border: none; border-top: var(--rule); }
-      #times { max-height: none; }
+      .scheduler { --gap: .6rem; font-size: 1rem; }
+      .overview, #schedule { width: min(100%, 31rem); }
+      .overview { padding: 1rem; }
+      .host { font-size: 1.0625rem; }
+      .host img { width: 44px; height: 44px; }
+      h1 { font-size: 1.45rem; margin-block: 1rem; }
+      .facts { gap: .3rem; margin-bottom: 1rem; }
+      .facts span { font-size: .875rem; padding: .4rem .45rem; gap: .3rem; }
+      #picker, .fields { grid-template-columns: minmax(0, 1fr); }
+      #times { max-height: none; grid-template-columns: repeat(2, minmax(0,1fr)); }
       #schedule :global(button) { padding-inline: .65rem; }
-      h2 { font-size: 1.25rem; }
+      .week { font-size: .72rem; }
+      #help { padding-inline: 1rem; text-wrap: balance; }
     }
   }
 </style>

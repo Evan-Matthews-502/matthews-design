@@ -3,10 +3,23 @@ type Availability = { starts: string[]; questions: Question[] };
 
 const el = (id: string) => document.getElementById(id)!;
 const button = (id: string) => el(id) as HTMLButtonElement;
+const compact = matchMedia("(width < 64rem)");
+const expand = el("expand");
+function showOverview(expanded: boolean) {
+  expand.hidden = !compact.matches;
+  expand.setAttribute("aria-expanded", String(expanded));
+  expand.textContent = expanded ? "Show less" : "Show more";
+  el("more-info").hidden = !expanded;
+}
+expand.onclick = () => showOverview(expand.getAttribute("aria-expanded") !== "true");
+compact.onchange = () => showOverview(!compact.matches);
+showOverview(!compact.matches);
+
 const picker = el("picker");
 const form = el("details") as HTMLFormElement;
 const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-const zone = timezone.replaceAll("_", " ").replaceAll("/", " / ");
+const zone = timezone.split("/").at(-1)!.replaceAll("_", " ");
+const zoneLabel = new Intl.DateTimeFormat("en-US", { timeZoneName: "short" });
 const dayLabel = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" });
 const timeLabel = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
 const monthLabel = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" });
@@ -26,7 +39,8 @@ function choice(label: string, action: (button: HTMLButtonElement) => void) {
 
 function showTimes() {
   el("date").textContent = activeDay ? dayLabel.format(activeDay) : "No times this month";
-  el("zone").textContent = "Times in " + zone;
+  const abbreviation = zoneLabel.formatToParts(activeDay || Date.now()).find(part => part.type === "timeZoneName")?.value;
+  el("zone").textContent = "Times in " + zone + (abbreviation && abbreviation !== zone ? " (" + abbreviation + ")" : "");
   el("times").replaceChildren(...(byDay.get(activeDay) || []).map(start =>
     choice(timeLabel.format(new Date(start)), () => {
       selected = start;
