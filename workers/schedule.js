@@ -29,11 +29,14 @@ export default async function schedule(request, env) {
   const post = request.method === "POST";
   if (!post && request.method !== "GET") return reply(405);
   if (url.search) return reply(400);
-  if (!env.TIDYCAL_TOKEN) return reply(503);
+  // Dashboard pastes can include line breaks. Never log the credential or provider response.
+  const token = env.TIDYCAL_TOKEN?.replace(/\s/g, "");
+  if (!token) return reply(503);
   if (post && request.headers.get("Origin") !== url.origin) return reply(403);
   if (post && request.headers.get("Content-Type")?.split(";")[0] !== "application/json") return reply(415);
   if (post && Number(request.headers.get("Content-Length") ?? Infinity) > 32000) return reply(413);
 
+  let step = "rate_limit";
   try {
     const ip = request.headers.get("CF-Connecting-IP") || "local";
     const key = (post ? "booking:" : "slots:") + ip;
@@ -41,7 +44,8 @@ export default async function schedule(request, env) {
     const body = post ? await request.json().catch(() => null) : null;
     if (post && !validDetails(body)) return reply(422);
 
-    const get = path => api(env.TIDYCAL_TOKEN, path);
+    step = "settings";
+    const get = path => api(token, path);
     const path = "/" + meetingId;
     // Fail closed if the booking type changes or auto-confirmation is enabled.
     if (post) {
@@ -49,6 +53,7 @@ export default async function schedule(request, env) {
       if (meeting?.approval_required !== true || meeting.url_slug !== "meet" ||
           meeting.duration_minutes !== 30 || meeting.disabled_at || Number(meeting.price) !== 0) return reply(503);
     }
+    step = "availability";
     const now = Date.now();
     const from = post ? Date.parse(body.start) : now;
     const range = new URLSearchParams({
@@ -74,11 +79,14 @@ export default async function schedule(request, env) {
       if (answer && ["radio", "dropdown"].includes(q.question_type) && !q.question_answers.includes(answer)) return reply(422);
       if (answer) booking_questions.push({ booking_type_question_id: q.id, answer });
     }
-    const booking = await api(env.TIDYCAL_TOKEN, path + "/bookings", {
+    step = "request";
+    const booking = await api(token, path + "/bookings", {
       starts_at, name: body.name.trim(), email: body.email, timezone: body.timezone, booking_questions,
     });
     return booking?.id && !booking.approved_at ? reply(201, { requested: true }) : reply(503);
   } catch (error) {
-    return reply([409, 422, 429].includes(error) ? error : 503);
+    if ([409, 422, 429].includes(error)) return reply(error);
+    console.error({ event: "schedule_failed", step, reason: typeof error === "number" ? error : error?.name });
+    return reply(503);
   }
 }

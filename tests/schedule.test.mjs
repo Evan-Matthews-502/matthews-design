@@ -6,7 +6,7 @@ const origin = "https://staging.matthewsdesign.co";
 const start = new Date(Date.now() + 86400000).toISOString();
 const details = { start, timezone: "America/New_York", name: "Example", email: "test@example.org",
   answers: [{ id: 42, value: "Phone" }] };
-const env = { TIDYCAL_TOKEN: "mock", SUBMISSIONS: { limit: async () => ({ success: true }) } };
+const env = { TIDYCAL_TOKEN: "mo\nck", SUBMISSIONS: { limit: async () => ({ success: true }) } };
 
 function send(type, data, bindings = env, source = origin) {
   const body = JSON.stringify(data);
