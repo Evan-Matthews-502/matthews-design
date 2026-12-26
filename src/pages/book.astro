@@ -95,9 +95,13 @@ import seo from "@/data/pages-seo.json";
     }
     .overview, #schedule { min-width: 0; }
     @media (width >= 64rem) {
-      .overview { padding-inline-end: .5rem; }
+      :global(.section.scheduler) {
+        --divider-inset: .5rem;
+        padding-block: calc(var(--site-gutter) / 2 + var(--divider-inset));
+      }
+      .overview { padding-block: 1.25rem; padding-inline-end: var(--divider-inset); }
       .overview:has(+ #schedule #details:not([hidden])) { align-self: start; }
-      #schedule { padding-inline-start: .5rem; }
+      #schedule { padding-inline-start: var(--divider-inset); }
     }
     .host, .facts, .facts span, .timezone { display: flex; align-items: center; }
     .host { margin-bottom: 1.15rem; gap: .625rem; font-weight: 500; font-size: 1rem; }
