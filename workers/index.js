@@ -1,3 +1,4 @@
+import schedule from "./schedule.js";
 import contact from "./contact/index.js";
 
 const exact = new Map([
@@ -12,6 +13,7 @@ const exact = new Map([
 ]);
 
 async function route(request, env, url) {
+  if (url.pathname === "/api/schedule") return schedule(request, env);
   if (url.pathname === "/api/contact") return contact.fetch(request, env);
   const path = url.pathname.toLowerCase().replace(/\/$/, "");
   if (path === "/category/uncategorized") return new Response("Gone", { status: 410 });

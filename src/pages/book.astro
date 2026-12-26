@@ -1,39 +1,119 @@
 ---
-import SchedulingPage from "@/components/SchedulingPage.astro";
+import Site from "@/layouts/Site.astro";
+import Section from "@/components/Section.astro";
+import seo from "@/data/pages-seo.json";
 ---
-<SchedulingPage mode="book">
-  <script>
-    import { iframeResizer } from "iframe-resizer";
-
-    // The booking form is a fixed dialog outside the calendar's normal flow.
-    const minimum = 500;
-    let previous = 0;
-    let remeasure: number;
-    iframeResizer({
-      checkOrigin: true,
-      minHeight: minimum,
-      heightCalculationMethod: "lowestElement",
-      onResized({ iframe, height: reported }) {
-        const height = Number(reported);
-        clearTimeout(remeasure);
-        // TidyCal's fixed branding follows the frame's bottom edge. Leave a
-        // one-pixel difference so the resizer detects when only that edge remains.
-        const edge = height === previous - 1;
-        previous = height;
-        if (edge && height > minimum) {
-          // Let the dialog finish closing before measuring the calendar again.
-          remeasure = window.setTimeout(() => {
-            previous = 0;
-            iframe.style.height = minimum + "px";
-            // Wait for the smaller viewport to reach the cross-origin frame.
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-              iframe.contentWindow?.postMessage("[iFrameSizer]resize", "https://tidycal.com");
-            }));
-          }, 350);
-        } else {
-          iframe.style.height = Math.max(minimum, height - 1) + "px";
-        }
-      },
-    }, "#booking-calendar");
-  </script>
-</SchedulingPage>
+<Site seo={seo["/book/"]}>
+  <Section paddingTop="small" gap="5" class="scheduler" aria-labelledby="scheduler-title">
+    <div id="schedule">
+      <header>
+        <div>
+          <p class="eyebrow">Evan Matthews &nbsp; / &nbsp; 30 minutes</p>
+          <h1 id="scheduler-title">Let’s talk about your website.</h1>
+        </div>
+      </header>
+      <p class="approval">Choose a time to request a call. Evan will review your request before the meeting is confirmed.</p>
+      <p role="status" id="notice"></p>
+      <div id="picker" hidden>
+        <div class="calendar">
+          <div class="month">
+            <button id="previous" aria-label="Previous month">←</button>
+            <h2 id="month" aria-live="polite"></h2>
+            <button id="next" aria-label="Next month">→</button>
+          </div>
+          <div class="week" aria-hidden="true">
+            {["Su","Mo","Tu","We","Th","Fr","Sa"].map(d => <span>{d}</span>)}
+          </div>
+          <div id="days"></div>
+        </div>
+        <div class="times">
+          <h2 id="date" tabindex="-1"></h2>
+          <p id="zone"></p>
+          <div id="times"></div>
+        </div>
+      </div>
+      <form hidden id="details" method="post">
+        <button type="button" id="back">← Change time</button>
+        <h2 id="summary" tabindex="-1"></h2>
+        <div class="fields">
+          <label>Your name<input name="name" autocomplete="name" required maxlength="191" /></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="191" /></label>
+        </div>
+        <div class="fields" id="questions"></div>
+        <p role="alert" id="problem"></p>
+        <button id="confirm">Request meeting</button>
+      </form>
+      <div id="success" hidden>
+        <h2 tabindex="-1" id="done">Request received.</h2>
+        <p id="when"></p>
+        <p>Your meeting is pending Evan’s approval. Watch your inbox for confirmation.</p>
+      </div>
+      <p id="help">Can’t find a time? <a href="/contact/">Request a meeting</a> or
+        <a href="https://tidycal.com/evan/meet">open TidyCal</a>.</p>
+    </div>
+  </Section>
+</Site>
+<script>
+  import "@/scripts/schedule";
+</script>
+<style>
+  @layer components {
+    :global(.scheduler) { background: var(--light-200); color: var(--dark-900); }
+    #schedule { width: min(100%, 62rem); margin: auto; font-size: 1.0625rem; }
+    #schedule [hidden] { display: none; }
+    .month { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .approval { margin: 1rem 0 1.75rem; }
+    .eyebrow, .week { font: 500 .875rem var(--mono-family); color: var(--brand-500); text-transform: uppercase; }
+    h1 { font-size: var(--h2-split); margin-top: .7rem; }
+    h2 { font-size: 1.5rem; letter-spacing: -.03em; scroll-margin-top: calc(var(--nav-height) + 2rem); }
+    #picker, form, #success {
+      background: var(--light-100); border-radius: var(--radius-main);
+      padding: clamp(1rem, 4vw, 3rem); display: grid; gap: 1.5rem;
+    }
+    #picker { grid-template-columns: 1.2fr 1fr; gap: clamp(1rem, 4vw, 3rem); }
+    #schedule :global(button) {
+      font: inherit; font-weight: 700; padding: .55rem .95rem; min-height: 44px;
+      color: var(--brand-shadow); border: 1px solid var(--light-300); border-radius: var(--radius-round);
+      background: transparent; cursor: pointer;
+    }
+    #schedule :global(button:disabled) { color: #817a79; cursor: default; border-color: transparent; }
+    .month button { min-width: 44px; }
+    .week, #days { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; text-align: center; }
+    .week { margin-block: 1.4rem .65rem; }
+    #schedule #days :global(button) { padding: 0; aspect-ratio: 1; min-height: 0; border: none; }
+    #schedule #days :global(button[aria-pressed=false]) { background: var(--light-200); }
+    #schedule :global(button[aria-pressed=true]), #schedule #confirm {
+      background: var(--brand-500); color: white; border-color: transparent;
+    }
+    #schedule :global(button:enabled:is(:hover,:focus-visible)),
+    #schedule #days :global(button:enabled:is(:hover,:focus-visible)),
+    #schedule #confirm:enabled:is(:hover,:focus-visible) { color: white; background: var(--dark-800); }
+    #schedule #confirm:disabled { cursor: wait; opacity: .75; }
+    #notice[aria-busy=true] { min-height: 23rem; display: grid; place-content: center; }
+    #schedule :global(button:focus-visible) { outline: 2px solid var(--dark-900); outline-offset: 2px; }
+    .times { border-left: var(--rule); padding-left: clamp(1rem, 4vw, 3rem); min-width: 0; }
+    #zone, #help { font-size: 1rem; }
+    #zone { margin: .35rem 0 1rem; overflow-wrap: anywhere; }
+    #times { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,7rem),1fr)); gap: .55rem; max-height: 21rem; overflow: auto; padding: .25rem; }
+    #help { margin-top: 1.5rem; text-align: center; }
+    #notice:not(:empty) { margin-bottom: 1rem; }
+    #problem { color: var(--brand-shadow); }
+    #problem:empty { display: none; }
+    #back, #confirm { justify-self: start; }
+    #schedule #confirm { padding: 1rem 1.8rem; }
+    .fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; }
+    .fields :global(label) { display: grid; gap: .4rem; align-content: end; font-weight: 700; min-width: 0; }
+    .fields :global(label:has(textarea)) { grid-column: 1/-1; }
+    .fields :global(:is(input,select,textarea)) {
+      font: inherit; font-weight: 500; color: inherit; background: white; width: 100%; min-width: 0;
+      padding: .7rem; border: 1px solid var(--sand-dark); border-radius: var(--radius-small);
+    }
+    @media (width < 48rem) {
+      #picker, .fields { grid-template-columns: 1fr; }
+      .times { padding: 1.25rem 0 0; border: none; border-top: var(--rule); }
+      #times { max-height: none; }
+      #schedule :global(button) { padding-inline: .65rem; }
+      h2 { font-size: 1.25rem; }
+    }
+  }
+</style>

@@ -2,7 +2,13 @@
 
 `astro.config.mjs` sets the production site URL to `https://matthewsdesign.co`. The project has no adapter or deploy script. Astro builds the published WordPress pages, the work archive and its two pagination URLs, and all 23 project detail pages. The site navigation uses local routes.
 
-The contact form posts to the same-origin Cloudflare Worker at `/api/contact`. Its configuration is in `workers/contact/wrangler.jsonc`. The Worker validates all six fields, rate-limits submissions, saves inquiries in the private INQUIRIES KV binding, and sends a notification through the EMAIL binding. If notification fails, the Worker logs the saved inquiry ID. Before an authorized release, bind the production namespace, enable Email Sending for matthewsdesign.co, and verify mail delivery on staging. For a local preview with simulated storage and email, run `npm run preview:contact`. The booking and meeting pages use TidyCal, and the Privacy Policy and Terms of Service use Termageddon’s live embeds.
+The contact form posts to the same-origin Cloudflare Worker at `/api/contact`. Its configuration is in `workers/contact/wrangler.jsonc`. The Worker validates all six fields, rate-limits submissions, saves inquiries in the private INQUIRIES KV binding, and sends a notification through the EMAIL binding. If notification fails, the Worker logs the saved inquiry ID. Before an authorized release, bind the production namespace, enable Email Sending for matthewsdesign.co, and verify mail delivery on staging. For a local preview with simulated storage and email, run `npm run preview:contact`. The Privacy Policy and Terms of Service use Termageddon’s live embeds.
+
+## Scheduling
+
+The native calendar at `/book/` uses the same Worker at `/api/schedule`. Set `TIDYCAL_TOKEN` as an encrypted runtime secret on the target Worker. Keep it out of Astro, build variables and version control. The Worker accepts only the 30-minute website discussion at `evan/meet` and checks that approval is still required before submitting. The separate `/meet/` page retains its existing embed. Questions and openings come from TidyCal. A static preview without the Worker shows the fallback links. Run `node --test tests/schedule.test.mjs` for simulated bookings.
+
+Staging uses the real TidyCal account. Verify slots with GET requests. Submitting creates a real request for Evan’s approval and can trigger email. For an approved live test, verify the calendar event, invitation, meeting location and any reminders.
 
 ## Prepare an authorized release
 

@@ -1,21 +1,15 @@
 ---
 import Site from "@/layouts/Site.astro";
 import seo from "@/data/pages-seo.json";
-interface Props { mode: "book" | "meet" }
-const { mode } = Astro.props;
-const path = mode === "book" ? "evan/meet" : "evan";
 ---
-<Site seo={seo[`/${mode}/`]}>
+<Site seo={seo["/meet/"]}>
   <section class="scheduler" aria-labelledby="scheduler-title">
     <h1 class="sr-only" id="scheduler-title">Schedule a meeting</h1>
     <p class="loading" role="status">
       Please wait while the scheduler loads. Not loading?{" "}
-      <a href={`https://tidycal.com/${path}`}>Click here</a>.
+      <a href="https://tidycal.com/evan">Click here</a>.
     </p>
-    {mode === "book" ? (
-      <iframe id="booking-calendar" class="tidycal-embed" title="Schedule a meeting with Evan Matthews"
-        src={`https://tidycal.com/${path}?embed=1`} height="500" allow="payment"></iframe>
-    ) : <div class="tidycal-embed" data-path={path}></div>}
+    <div class="tidycal-embed" data-path="evan"></div>
     <script is:inline>
       // The embed replaces its placeholder before the calendar responds.
       window.addEventListener("message", function showCalendar(event) {
@@ -49,9 +43,7 @@ const path = mode === "book" ? "evan/meet" : "evan";
         observer.observe(frame);
       });
     </script>
-    <slot>
-      <script is:inline async src="https://asset-tidycal.b-cdn.net/js/embed.js"></script>
-    </slot>
+    <script is:inline async src="https://asset-tidycal.b-cdn.net/js/embed.js"></script>
   </section>
 </Site>
 <style>
