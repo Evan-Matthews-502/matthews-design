@@ -8,7 +8,7 @@ import seo from "@/data/pages-seo.json";
     <div class="overview">
       <div class="host">
         <img src="/wp-content/uploads/2024/01/Evan-Matthews-6-1-1.png"
-          alt="" width="56" height="56" />
+          alt="" width="42" height="42" />
         Evan Matthews
       </div>
       <h1 id="scheduler-title">Website Discussion with Matthews Design</h1>
@@ -22,9 +22,9 @@ import seo from "@/data/pages-seo.json";
           Approval required
         </span>
       </div>
-      <p>Meet virtually with Evan Matthews to discuss your website project, goals, timeline, budget, and who’s involved.</p>
+      <p>Meet with Evan Matthews, owner of Matthews Design, to discuss your website goals, budget, launch timeline, and key stakeholders.</p>
       <div id="more-info">
-        <p>If we’re a good fit, we’ll follow up with a proposal outlining the scope, timeline, and budget for your website.</p>
+        <p>If the project is a good fit, Matthews Design usually sends a detailed proposal within 1–2 days of the meeting.</p>
         <p><em>You can invite others after booking.</em></p>
       </div>
       <button id="expand" hidden aria-expanded="false" aria-controls="more-info">Show more</button>
@@ -94,12 +94,17 @@ import seo from "@/data/pages-seo.json";
       gap: var(--site-gutter);
     }
     .overview, #schedule { min-width: 0; }
+    @media (width >= 64rem) {
+      .overview { padding-inline-end: .5rem; }
+      .overview:has(+ #schedule #details:not([hidden])) { align-self: start; }
+      #schedule { padding-inline-start: .5rem; }
+    }
     .host, .facts, .facts span, .timezone { display: flex; align-items: center; }
-    .host { gap: .8rem; font-weight: 700; font-size: 1.1875rem; }
-    .host img { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; }
-    h1 { font-size: clamp(1.75rem, 2.5vw, 2.5rem); line-height: 1.06; margin-block: 1.5rem 1.15rem; text-wrap: balance; }
+    .host { margin-bottom: 1.15rem; gap: .625rem; font-weight: 500; font-size: 1rem; }
+    .host img { width: 42px; height: 42px; flex: none; border-radius: 50%; object-fit: cover; }
+    h1 { font-size: clamp(1.75rem, 2.5vw, 2.5rem); line-height: 1.06; margin-bottom: 1.5rem; text-wrap: balance; }
     .facts { flex-wrap: wrap; gap: .45rem; margin-bottom: 1.5rem; }
-    .facts span { gap: .45rem; padding: .45rem .7rem; background: var(--light-200); border-radius: var(--radius-small); font-size: .95rem; }
+    .facts span { gap: .45rem; padding: .45rem .7rem; background: var(--light-200); border-radius: var(--radius-small); font: 500 .875rem/1.5 var(--mono-family); }
     svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
     .facts svg, .timezone, #expand { color: var(--brand-500); }
     #more-info p { margin-top: 1.25rem; }
@@ -163,18 +168,21 @@ import seo from "@/data/pages-seo.json";
       .overview { background: var(--light-100); padding: 1.25rem; border-radius: var(--radius-main); }
     }
     @media (width < 48rem) {
-      :global(.section.scheduler) { --gap: .6rem; font-size: 1rem; }
+      :global(.section.scheduler) { padding-block: var(--site-margin); --gap: .6rem; font-size: 1rem; }
       .overview { padding: 1rem; }
-      .host { font-size: 1.0625rem; }
-      .host img { width: 44px; height: 44px; }
-      h1 { font-size: 1.45rem; margin-block: 1rem; }
+      .host { margin-bottom: 1rem; font-size: .9375rem; }
+      .host img { width: 36px; height: 36px; }
+      h1 { font-size: 1.45rem; margin-bottom: 1rem; }
       .facts { gap: .3rem; margin-bottom: 1rem; }
-      .facts span { font-size: .875rem; padding: .4rem .45rem; gap: .3rem; }
+      .facts span { font-size: .8125rem; padding: .4rem .45rem; gap: .3rem; }
       #picker, .fields { grid-template-columns: minmax(0, 1fr); }
       #times { max-height: none; grid-template-columns: repeat(2, minmax(0,1fr)); }
       #schedule :global(button) { padding-inline: .65rem; }
       .week { font-size: .72rem; }
       #help { padding-inline: 1rem; text-wrap: balance; }
+    }
+    @media (width < 23rem) {
+      .facts span { font-size: .75rem; padding-inline: .3rem; gap: .2rem; }
     }
   }
 </style>
