@@ -352,7 +352,11 @@ footer a > span {
   height: 64px;
   border-radius: 50%;
 }
-.thanks strong {
+.thanks .lead strong {
+  font-weight: 700;
+  color: var(--light-100);
+}
+.thanks figcaption strong {
   font: 700 1rem/20px var(--text-main-font-family);
 }
 

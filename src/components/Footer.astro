@@ -279,6 +279,15 @@ const location = "https://maps.app.goo.gl/ua9ZMW3mXP77ziFG9";
     .social a:hover {
       background: var(--brand-500);
     }
+    @media (width > 1100px) {
+      .links {
+        padding-bottom: 64px;
+      }
+      .map {
+        aspect-ratio: 610 / 423;
+        min-height: 170px;
+      }
+    }
     @media (max-width: 1100px) {
       .row {
         grid-template-columns: repeat(2, minmax(0, 1fr));

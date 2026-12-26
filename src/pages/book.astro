@@ -22,22 +22,11 @@ import seo from "@/data/pages-seo.json";
           Approval required
         </span>
       </div>
-      <p>Meet with Evan Matthews, owner of Matthews Design, to discuss your website goals, budget, launch timeline, and key stakeholders.</p>
-      <div id="more-info">
-        <p>If the project is a good fit, Matthews Design usually sends a detailed proposal within 1–2 days of the meeting.</p>
-        <p><em>You can invite others after booking.</em></p>
-      </div>
-      <button id="expand" hidden aria-expanded="false" aria-controls="more-info">Show more</button>
+      <p>Meet with owner Evan Matthews to discuss your website goals, budget, and launch timeline. If the project is a good fit, Matthews Design typically sends a detailed proposal within 1–2 days of the meeting.<br /><br />You can invite others after booking.</p>
     </div>
     <div id="schedule">
       <p role="status" id="notice"></p>
       <div id="picker" hidden>
-        <div class="timezone">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
-          </svg>
-          <span id="zone"></span>
-        </div>
         <div class="calendar">
           <div class="month">
             <button id="previous" aria-label="Previous month">←</button>
@@ -50,8 +39,25 @@ import seo from "@/data/pages-seo.json";
           <div id="days"></div>
         </div>
         <div class="times">
-          <h2 id="date" tabindex="-1"></h2>
-          <div id="times"></div>
+          <h2 id="date" tabindex="-1" aria-describedby="zone"></h2>
+          <button id="timezone" type="button" popovertarget="zone-menu" aria-haspopup="dialog" aria-label="Choose time zone">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+            </svg>
+            <span id="zone"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="zone-menu" popover role="dialog" aria-label="Choose time zone">
+            <label class="zone-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input id="zone-search" type="text" role="combobox" aria-label="Search time zones"
+                aria-controls="zone-options" aria-expanded="true" aria-autocomplete="list"
+                placeholder="Search city or region" autocomplete="off" spellcheck="false" />
+            </label>
+            <div id="zone-options" role="listbox" aria-label="Time zones"></div>
+            <p id="zone-empty" role="status" hidden>No matching time zones</p>
+          </div>
+          <div class="time-list"><div id="times"></div></div>
         </div>
       </div>
       <form hidden id="details" method="post">
@@ -63,13 +69,8 @@ import seo from "@/data/pages-seo.json";
         </div>
         <div class="fields" id="questions"></div>
         <p role="alert" id="problem"></p>
-        <button id="confirm">Request meeting</button>
+        <button id="confirm">{import.meta.env.DEV ? "Preview request" : "Request meeting"}</button>
       </form>
-      <div id="success" hidden>
-        <h2 tabindex="-1" id="done">Request received.</h2>
-        <p id="when"></p>
-        <p>Your meeting is pending Evan’s approval. Watch your inbox for confirmation.</p>
-      </div>
       <p id="help">Can’t find a time? <a href="/contact/">Send us a message</a> or call <a href="tel:+15025418338">(502) 541-8338</a>.</p>
     </div>
   </Section>
@@ -103,35 +104,34 @@ import seo from "@/data/pages-seo.json";
       .overview:has(+ #schedule #details:not([hidden])) { align-self: start; }
       #schedule { padding-inline-start: var(--divider-inset); }
     }
-    .host, .facts, .facts span, .timezone { display: flex; align-items: center; }
+    .host, .facts, .facts span { display: flex; align-items: center; }
     .host { margin-bottom: 1.15rem; gap: .625rem; font-weight: 500; font-size: 1rem; }
     .host img { width: 42px; height: 42px; flex: none; border-radius: 50%; object-fit: cover; }
     h1 { font-size: clamp(1.75rem, 2.5vw, 2.5rem); line-height: 1.06; margin-bottom: 1.5rem; text-wrap: balance; }
     .facts { flex-wrap: wrap; gap: .45rem; margin-bottom: 1.5rem; }
     .facts span { gap: .45rem; padding: .45rem .7rem; background: var(--light-200); border-radius: var(--radius-small); font: 500 .875rem/1.5 var(--mono-family); }
     svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-    .facts svg, .timezone, #expand { color: var(--brand-500); }
-    #more-info p { margin-top: 1.25rem; }
-    #expand { margin: .75rem auto 0; min-height: 44px; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
-    #expand:not([hidden]) { display: block; }
+    .facts svg { color: var(--brand-500); }
     #schedule [hidden] { display: none; }
     .month { display: flex; align-items: center; justify-content: space-between; gap: .35rem; }
     .week { font: 500 .8125rem var(--mono-family); color: var(--dark-700); text-transform: uppercase; }
     h2 { font-size: 1.25rem; letter-spacing: -.03em; scroll-margin-top: calc(var(--nav-height) + 2rem); text-wrap: balance; }
-    .calendar, .times, .timezone, form, #success {
+    .calendar, .times, form {
       background: var(--light-100); border-radius: var(--radius-main);
       padding: clamp(1rem, 1.6vw, 1.65rem); min-width: 0;
     }
-    form, #success { display: grid; gap: 1.5rem; }
+    form { display: grid; gap: 1.5rem; }
     #picker { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(11rem, 1fr); gap: var(--gap); }
-    .timezone { grid-column: 1/-1; gap: .6rem; padding-block: 1rem; }
     #schedule :global(button) {
       font: inherit; font-weight: 700; padding: .55rem .95rem; min-height: 44px;
       color: var(--brand-shadow); border: 1px solid var(--light-300); border-radius: var(--radius-round);
       background: transparent; cursor: pointer;
     }
     #schedule :global(button:disabled) { color: #817a79; cursor: default; border-color: transparent; }
-    .month button { min-width: 44px; }
+    #schedule .month button {
+      display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+      border-radius: 50%; padding: 0; line-height: 1;
+    }
     .week, #days { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; text-align: center; }
     .week { margin-block: 1.4rem .65rem; }
     #schedule #days :global(button) { padding: 0; border-radius: var(--radius-small); aspect-ratio: 1; min-height: 0; border: none; }
@@ -144,12 +144,85 @@ import seo from "@/data/pages-seo.json";
     #schedule #confirm:enabled:is(:hover,:focus-visible) { color: white; background: var(--dark-800); }
     #schedule #confirm:disabled { cursor: wait; opacity: .75; }
     #notice[aria-busy=true] { min-height: 23rem; display: grid; place-content: center; }
-    #schedule :global(button:focus-visible) { outline: 2px solid var(--dark-900); outline-offset: 2px; }
+    #schedule :global(:is(button, a, select, input, textarea):focus-visible) {
+      outline: 1px solid var(--brand-500); outline-offset: 2px; box-shadow: none;
+    }
+    #schedule #zone-search:focus-visible { outline: none; }
+    #schedule :global(:is(select, input, textarea):focus) { border-color: var(--brand-500); }
+    @media (prefers-reduced-motion: no-preference) {
+      #schedule :global(:is(button, [role=option], select, input, textarea)) {
+        transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease,
+          text-decoration-color 160ms ease, opacity 160ms ease, transform 120ms ease;
+      }
+      #schedule :global(button:enabled:active) { transform: scale(.98); }
+      #timezone svg:last-child { transition: transform 180ms ease; }
+      #zone-menu:popover-open { animation: zone-open 150ms ease-out; }
+      @keyframes zone-open { from { opacity: 0; transform: translateY(-3px); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #help a { transition: none; }
+    }
     .times { text-align: center; }
-    #date { display: grid; place-content: center; min-height: 44px; }
-    #zone, #help { font-size: 1rem; }
-    #zone { overflow-wrap: anywhere; }
-    #times { display: grid; gap: .45rem; max-height: calc(19.25rem + 3.2rem); overflow: auto; padding: .25rem; margin-top: 1rem; }
+    #date { line-height: 1.1; padding-block: 11px 7px; }
+    #help { font-size: 1rem; }
+    #schedule #timezone {
+      display: flex; align-items: center; justify-content: center; margin-inline: auto;
+      gap: .35rem; font-size: .875rem; line-height: 1.35; min-height: 2rem; font-weight: 500;
+      padding: .25rem .45rem; border: none; color: var(--brand-500); max-width: 100%;
+    }
+    #schedule #timezone:is(:hover, :focus-visible, [aria-expanded=true]) {
+      background: transparent; color: var(--brand-shadow);
+    }
+    #timezone svg { flex: none; }
+    #timezone[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
+    #zone-menu {
+      position: fixed; inset: auto; margin: 0; padding: .5rem; text-align: left;
+      width: min(20rem, 100vw - 1.5rem); max-height: min(20rem, 45dvh, var(--room, 100dvh));
+      background: var(--light-100); color: var(--dark-900); border: 1px solid var(--rule-color);
+      border-radius: var(--radius-main); box-shadow: 0 8px 30px rgb(22 17 18 / 16%);
+    }
+    #zone-menu:popover-open { display: flex; flex-direction: column; gap: .375rem; }
+    .zone-search {
+      display: flex; align-items: center; gap: .5rem; padding: .6rem .7rem;
+      background: var(--light-100); border: 1px solid var(--sand-dark); border-radius: var(--radius-small); color: var(--brand-500);
+    }
+    .zone-search:focus-within { border-color: var(--brand-500); }
+    #zone-search { font: inherit; font-size: 1rem; min-width: 0; flex: 1; background: none; color: var(--dark-900); border: 0; outline: none; }
+    #zone-options { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+    #zone-options :global([role=option]), #zone-empty {
+      display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+      padding: .6rem .75rem; border-radius: var(--radius-small); font-size: .9375rem; cursor: pointer;
+    }
+    #zone-options :global([aria-selected=true]) { font-weight: 700; color: var(--brand-500); }
+    #zone-options :global([role=option] span:first-child) { overflow-wrap: anywhere; }
+    #zone-options :global(.zone-offset) {
+      flex: none; white-space: nowrap; font: 500 .8125rem var(--mono-family);
+    }
+    #zone-options :global([aria-selected=true] .zone-offset)::before { content: "✓ "; }
+    #zone-options :global([role=option]:is(:hover, .active)) { background: var(--light-200); }
+    #zone-empty { cursor: default; }
+    @media (forced-colors: none) {
+      #questions :global(select) {
+        appearance: none; padding-right: 2.75rem;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%232a2526' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-position: right .875rem center; background-size: 1.25rem; background-repeat: no-repeat;
+      }
+    }
+    #zone { overflow-wrap: anywhere; text-wrap: balance; }
+    .time-list { position: relative; margin-top: 1rem; }
+    #times { display: grid; gap: .45rem; overflow: auto; padding: .25rem; }
+    @media (width >= 48rem) {
+      /* Leave the start of the eighth time visible below seven complete slots. */
+      #times { max-height: 24rem; scroll-padding-block: .25rem 2.5rem; }
+      .time-list::after {
+        content: ""; position: absolute; inset: auto 0 0; height: 2.5rem; pointer-events: none;
+        background: linear-gradient(to bottom, transparent, var(--light-100)); opacity: 0;
+      }
+      .time-list.has-more::after { opacity: 1; }
+      @media (prefers-reduced-motion: no-preference) {
+        .time-list::after { transition: opacity 150ms ease; }
+      }
+    }
     #schedule #times :global(button) { background: var(--light-200); border: none; border-radius: var(--radius-small); }
     #schedule #times :global(button:is(:hover,:focus-visible)) { background: var(--brand-500); }
     #help { margin-top: 1.5rem; text-align: center; }
@@ -180,7 +253,7 @@ import seo from "@/data/pages-seo.json";
       .facts { gap: .3rem; margin-bottom: 1rem; }
       .facts span { font-size: .8125rem; padding: .4rem .45rem; gap: .3rem; }
       #picker, .fields { grid-template-columns: minmax(0, 1fr); }
-      #times { max-height: none; grid-template-columns: repeat(2, minmax(0,1fr)); }
+      #times { grid-template-columns: repeat(2, minmax(0,1fr)); }
       #schedule :global(button) { padding-inline: .65rem; }
       .week { font-size: .72rem; }
       #help { padding-inline: 1rem; text-wrap: balance; }

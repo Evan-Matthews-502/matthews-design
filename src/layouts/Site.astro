@@ -95,6 +95,7 @@ const nav = [
         Book a Call
       </a>
     </header>
+    <a class="mobile-call" href="tel:+15025418338" aria-label="Call Matthews Design at (502) 541-8338"></a>
     <script>
       const header = document.querySelector("header")!;
       // The intro precedes its heading in document order. Standalone headings also work.
@@ -193,6 +194,7 @@ const nav = [
       font: 500 1.125rem/20px var(--mono-family);
       letter-spacing: -0.02em;
     }
+    .mobile-call,
     .menu-toggle {
       display: none;
     }
@@ -382,7 +384,26 @@ const nav = [
         margin-top: 8px;
         padding-block: 15px;
       }
-      nav .action::before {
+      .mobile-call {
+        position: fixed;
+        z-index: 4;
+        right: calc(16px + env(safe-area-inset-right, 0px));
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--brand-500);
+        color: var(--brand-text);
+        font-size: 22px;
+        box-shadow: 0 3px 12px rgb(0 0 0 / 25%);
+      }
+      header:has(.menu-toggle[aria-expanded="true"]) + .mobile-call {
+        display: none;
+      }
+      nav .action::before,
+      .mobile-call::before {
         content: "";
         width: 1em;
         height: 1em;

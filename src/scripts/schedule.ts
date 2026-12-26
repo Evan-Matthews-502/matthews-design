@@ -3,32 +3,153 @@ type Availability = { starts: string[]; questions: Question[] };
 
 const el = (id: string) => document.getElementById(id)!;
 const button = (id: string) => el(id) as HTMLButtonElement;
-const compact = matchMedia("(width < 64rem)");
-const expand = el("expand");
-function showOverview(expanded: boolean) {
-  expand.hidden = !compact.matches;
-  expand.setAttribute("aria-expanded", String(expanded));
-  expand.textContent = expanded ? "Show less" : "Show more";
-  el("more-info").hidden = !expanded;
-}
-expand.onclick = () => showOverview(expand.getAttribute("aria-expanded") !== "true");
-compact.onchange = () => showOverview(!compact.matches);
-showOverview(!compact.matches);
-
 const picker = el("picker");
 const form = el("details") as HTMLFormElement;
-const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-const zone = timezone.split("/").at(-1)!.replaceAll("_", " ");
-const zoneLabel = new Intl.DateTimeFormat("en-US", { timeZoneName: "short" });
+const zonePicker = button("timezone");
+const detected = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+zonePicker.value = detected;
+const menu = el("zone-menu");
+const search = el("zone-search") as HTMLInputElement;
+const options = el("zone-options");
+const zones = new Set([detected, "UTC", ...Intl.supportedValuesOf("timeZone")]);
+let activeOption = -1;
+
+function highlight(index: number) {
+  options.children[activeOption]?.classList.remove("active");
+  activeOption = index;
+  const item = options.children[index];
+  if (!item) return search.removeAttribute("aria-activedescendant");
+  item.classList.add("active");
+  search.setAttribute("aria-activedescendant", item.id);
+  item.scrollIntoView({ block: "nearest" });
+}
+
+const offsets = new Map<string, string>();
+function updateOffsets() {
+  // Use the same instant as the first time offered on the selected day.
+  const instant = new Date(byDay.get(activeDay)?.[0] ?? Date.now());
+  for (const timeZone of zones) {
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "longOffset" }).formatToParts(instant);
+    const offset = parts.find(part => part.type === "timeZoneName")?.value.replace(/^GMT/, "");
+    offsets.set(timeZone, offset || "+00:00");
+  }
+}
+
+function filterZones() {
+  const query = search.value.trim().toLowerCase().replaceAll("_", " ");
+  const ids = [zonePicker.value, ...Array.from(zones).filter(id => id !== zonePicker.value)];
+  const matches = ids.filter(id => id.replaceAll("_", " ").toLowerCase().includes(query) || offsets.get(id)?.includes(query));
+  options.replaceChildren(...matches.map((id, index) => {
+    const item = document.createElement("div");
+    item.id = "zone-option-" + index;
+    item.setAttribute("role", "option");
+    item.setAttribute("aria-selected", String(id === zonePicker.value));
+    const name = document.createElement("span");
+    name.textContent = id.replaceAll("_", " ").replaceAll("/", " / ");
+    const offset = document.createElement("span");
+    offset.className = "zone-offset";
+    offset.textContent = offsets.get(id)!;
+    item.append(name, offset);
+    item.onclick = () => {
+      zonePicker.value = id;
+      menu.hidePopover();
+      changeZone();
+      zonePicker.focus({ preventScroll: true });
+    };
+    return item;
+  }));
+  el("zone-empty").hidden = !!matches.length;
+  options.scrollTop = 0;
+  highlight(matches.length ? 0 : -1);
+}
+
+function placeMenu() {
+  const trigger = zonePicker.getBoundingClientRect();
+  const viewport = window.visualViewport;
+  const top = viewport?.offsetTop ?? 0;
+  const bottom = top + (viewport?.height ?? innerHeight);
+  const above = trigger.top - top > bottom - trigger.bottom && bottom - trigger.bottom < 336;
+  menu.style.setProperty("--room", Math.max(100, (above ? trigger.top - top : bottom - trigger.bottom) - 20) + "px");
+  menu.style.left = Math.max(12, Math.min(innerWidth - menu.offsetWidth - 12,
+    trigger.left + (trigger.width - menu.offsetWidth) / 2)) + "px";
+  menu.style.top = above ? "auto" : trigger.bottom + 6 + "px";
+  menu.style.bottom = above ? innerHeight - trigger.top + 6 + "px" : "auto";
+}
+
+menu.addEventListener("toggle", () => {
+  const open = menu.matches(":popover-open");
+  zonePicker.setAttribute("aria-expanded", String(open));
+  if (open) {
+    search.value = "";
+    placeMenu();
+    updateOffsets();
+    filterZones();
+    search.focus({ preventScroll: true });
+    window.addEventListener("resize", placeMenu);
+    window.addEventListener("scroll", placeMenu);
+    window.visualViewport?.addEventListener("resize", placeMenu);
+  } else {
+    window.removeEventListener("resize", placeMenu);
+    window.removeEventListener("scroll", placeMenu);
+    window.visualViewport?.removeEventListener("resize", placeMenu);
+  }
+});
+search.oninput = filterZones;
+search.onkeydown = event => {
+  if (event.key === "Tab") return menu.hidePopover();
+  if (event.key === "Enter") {
+    event.preventDefault();
+    (options.children[activeOption] as HTMLElement | undefined)?.click();
+  }
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    const delta = event.key === "ArrowDown" ? 1 : -1;
+    highlight(Math.min(options.childElementCount - 1, Math.max(0, activeOption + delta)));
+  }
+};
+
 const dayLabel = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" });
-const timeLabel = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
 const monthLabel = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" });
-const dayKey = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+function formatters(timeZone: string) {
+  return {
+    date: new Intl.DateTimeFormat("en-US", { timeZone, year: "numeric", month: "numeric", day: "numeric" }),
+    time: new Intl.DateTimeFormat("en-US", { timeZone, hour: "numeric", minute: "2-digit" }),
+    zone: new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "short" }),
+  };
+}
+let labels = formatters(detected);
 let selected = "";
 let activeDay = 0;
 let month = new Date();
 let loading: AbortController;
 const byDay = new Map<number, string[]>();
+
+// Keep UTC slot values intact. Only the calendar date and time labels change.
+function groupSlots(starts: string[], preferred?: string) {
+  labels = formatters(zonePicker.value);
+  byDay.clear();
+  for (const start of starts) {
+    const parts = Object.fromEntries(labels.date.formatToParts(new Date(start)).map(p => [p.type, p.value]));
+    const key = +new Date(+parts.year, +parts.month - 1, +parts.day);
+    if (!byDay.has(key)) byDay.set(key, []);
+    byDay.get(key)!.push(start);
+    if (preferred === start) activeDay = key;
+  }
+}
+
+function changeZone() {
+  const starts = [...byDay.values()].flat();
+  if (!starts.length) return;
+  groupSlots(starts, byDay.get(activeDay)?.[0] ?? starts[0]);
+  month = new Date(activeDay);
+  calendar();
+}
+
+function zoneName(date: Date) {
+  const city = zonePicker.value.split("/").at(-1)!.replaceAll("_", " ");
+  const abbreviation = labels.zone.formatToParts(date).find(p => p.type === "timeZoneName")?.value;
+  return city + (abbreviation && abbreviation !== city ? " (" + abbreviation + ")" : "");
+}
 
 function choice(label: string, action: (button: HTMLButtonElement) => void) {
   const item = document.createElement("button");
@@ -37,21 +158,34 @@ function choice(label: string, action: (button: HTMLButtonElement) => void) {
   return item;
 }
 
+const times = el("times");
+function updateTimeFade() {
+  const remaining = times.scrollHeight - times.clientHeight - times.scrollTop;
+  times.parentElement!.classList.toggle("has-more", remaining > 1);
+}
+times.addEventListener("scroll", updateTimeFade, { passive: true });
+new ResizeObserver(updateTimeFade).observe(times);
+
 function showTimes() {
   el("date").textContent = activeDay ? dayLabel.format(activeDay) : "No times this month";
-  const abbreviation = zoneLabel.formatToParts(activeDay || Date.now()).find(part => part.type === "timeZoneName")?.value;
-  el("zone").textContent = "Times in " + zone + (abbreviation && abbreviation !== zone ? " (" + abbreviation + ")" : "");
-  el("times").replaceChildren(...(byDay.get(activeDay) || []).map(start =>
-    choice(timeLabel.format(new Date(start)), () => {
+  const slots = byDay.get(activeDay) ?? [];
+  el("zone").textContent = zoneName(new Date(slots[0] ?? Date.now()));
+  zonePicker.setAttribute("aria-label", "Time zone, " + el("zone").textContent);
+  times.replaceChildren(...slots.map(start =>
+    choice(labels.time.format(new Date(start)), () => {
       selected = start;
       picker.hidden = true;
       form.hidden = false;
       el("problem").textContent = el("notice").textContent = "";
-      el("summary").textContent = dayLabel.format(activeDay) + " at " + timeLabel.format(new Date(start))
-        + " · 30 min · " + zone;
-      el("summary").focus();
+      el("summary").textContent = dayLabel.format(activeDay) + " at " + labels.time.format(new Date(start))
+        + " · 30 min · " + zoneName(new Date(start));
+      const stacked = matchMedia("(width < 64rem)").matches;
+      el("summary").focus({ preventScroll: stacked });
+      if (stacked) form.scrollIntoView({ block: "start" });
     })
   ));
+  times.scrollTop = 0;
+  updateTimeFade();
 }
 
 function calendar(offset = 0) {
@@ -122,12 +256,7 @@ async function load(message = "") {
     if (!response.ok) throw Error();
     const data: Availability = await response.json();
     if (controller.signal.aborted) return;
-    byDay.clear();
-    for (const start of data.starts.sort()) {
-      const key = dayKey(new Date(start));
-      if (!byDay.has(key)) byDay.set(key, []);
-      byDay.get(key)!.push(start);
-    }
+    groupSlots(data.starts.sort());
     if (!byDay.size) {
       el("notice").textContent = "There are no openings in the next 60 days.";
       return;
@@ -165,9 +294,11 @@ form.onsubmit = async event => {
   confirm.textContent = "Sending…";
   el("problem").textContent = "";
   try {
-    const response = await fetch("/api/schedule", {
+    const response = import.meta.env.DEV
+      ? Response.json({ requested: true }, { status: 201 })
+      : await fetch("/api/schedule", {
       method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(30000),
-      body: JSON.stringify({ start: selected, timezone, name: fields.get("name"), email: fields.get("email"), answers }),
+      body: JSON.stringify({ start: selected, timezone: zonePicker.value, name: fields.get("name"), email: fields.get("email"), answers }),
     });
     if (response.status === 409) {
       await load("That time is no longer available. Please choose another time.");
@@ -175,19 +306,16 @@ form.onsubmit = async event => {
       el("problem").textContent = "Please check your email, phone number and answers.";
     } else if (response.status === 429) {
       el("problem").textContent = "Please wait a minute before trying again.";
-    } else if (response.status === 201 && (await response.json()).requested) {
+    } else if (response.status === 201 && (await response.json()).requested === true) {
+      window.location.replace("/success/");
       form.hidden = true;
-      el("success").hidden = false;
-      el("help").hidden = true;
-      el("when").textContent = el("summary").textContent;
-      el("done").focus();
       form.reset();
     } else throw Error();
   } catch {
     el("problem").textContent = "We couldn’t verify your request. Check your inbox before trying again or contact us below.";
   } finally {
     controls.forEach(control => control.disabled = false);
-    confirm.textContent = "Request meeting";
+    confirm.textContent = import.meta.env.DEV ? "Preview request" : "Request meeting";
   }
 };
 

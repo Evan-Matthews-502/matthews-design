@@ -1,68 +1,74 @@
 [
   {
-    "id": 5304,
-    "slug": "bird-insulation",
-    "title": "Bird Family HVAC & Insulation",
+    "id": 834,
+    "slug": "socal-autostyle",
+    "title": "SoCal Autostyle",
     "featured": {
-      "width": "2880",
-      "height": "1920",
-      "alt": "Bird Family HVAC website shown on mobile with Atlanta HVAC service options.",
-      "src": "/wp-content/uploads/2026/08/Bird-Insulation-1.webp",
-      "srcset": "/wp-content/uploads/2026/08/Bird-Insulation-1.webp 2880w, /wp-content/uploads/2026/08/Bird-Insulation-1-768x512.webp 768w, /wp-content/uploads/2026/08/Bird-Insulation-1-1536x1024.webp 1536w"
+      "width": "3840",
+      "height": "2560",
+      "alt": "Web design mockup of the SoCal Autostyle homepage. Features a rugged photo of a Ford truck tearing through the desert sand.",
+      "src": "/wp-content/uploads/2024/12/SoCal-Autostyle-1.webp",
+      "srcset": "/wp-content/uploads/2024/12/SoCal-Autostyle-1.webp 3840w, /wp-content/uploads/2024/12/SoCal-Autostyle-1-768x512.webp 768w, /wp-content/uploads/2024/12/SoCal-Autostyle-1-1536x1024.webp 1536w"
     },
-    "intro_text": "<p>Bird Family HVAC &amp; Insulation is a family-owned Atlanta-area company helping homeowners improve the comfort, efficiency, and performance of their homes. After originally working with Bird Insulation on their website in 2020, we had the opportunity to partner with them again as founder Bob Bird prepared for retirement, the next generation stepped in, and the company expanded into HVAC services under a new name.</p>",
-    "services": "<ul>\n<li>Website Design &amp; Development</li>\n<li>Brand Identity Development</li>\n<li>Content Strategy &amp; Copywriting</li>\n<li>Search Engine Optimization</li>\n</ul>",
-    "testimonial": null,
-    "categories": [],
+    "intro_text": "<p>SoCal Autostyle, the go-to destination for aftermarket automotive upgrades and repairs, sought our expertise for a new website. Their existing website was due for a major overhaul, and we were more than excited to&nbsp;rev&nbsp;it&nbsp;up.</p>",
+    "services": "<ul>\n<li>Website Design &amp; Development</li>\n<li>Zapier Integration</li>\n</ul>",
+    "testimonial": 4642,
+    "categories": [
+      "website"
+    ],
     "tags": [
       "featured"
     ],
     "project_text_images": [
       {
-        "project_text": "<p>The transition from Bird Insulation to Bird Family HVAC &amp; Insulation called for more than a few page additions. With a new logo and an entirely new service line, we helped establish a visual direction for the next chapter of the company. We helped shape up their existing bird mascot and paired it with a fresh color palette and supporting fonts that brought personality to the brand while honoring the family&nbsp;business&nbsp;behind&nbsp;it.</p>",
+        "project_text": "<p>We crafted the site with an adventurous, masculine aesthetic, spotlighting their extensive range of services for trucks, Jeeps, cars, and SUVs. The goal was to captivate auto enthusiasts and inspire them to elevate their vehicles to the&nbsp;next&nbsp;level.</p>",
         "project_image": {
-          "width": "2880",
-          "height": "1920",
-          "alt": "Bird Family HVAC brand styles featuring colors, typography, icons, and bird mascot.",
-          "src": "/wp-content/uploads/2026/08/Bird-Insulation-2.webp",
-          "srcset": "/wp-content/uploads/2026/08/Bird-Insulation-2.webp 2880w, /wp-content/uploads/2026/08/Bird-Insulation-2-768x512.webp 768w, /wp-content/uploads/2026/08/Bird-Insulation-2-1536x1024.webp 1536w"
+          "width": "3840",
+          "height": "2560",
+          "alt": "SoCal Autostyle service pages with yellow accents and vehicle photography",
+          "src": "/wp-content/uploads/2024/12/SoCal-Autostyle-5.webp",
+          "srcset": "/wp-content/uploads/2024/12/SoCal-Autostyle-5.webp 3840w, /wp-content/uploads/2024/12/SoCal-Autostyle-5-768x512.webp 768w, /wp-content/uploads/2024/12/SoCal-Autostyle-5-1536x1024.webp 1536w"
         }
       },
       {
-        "project_text": "<p>With the new brand direction established, we restructured the website around Bird Family’s expanded offering. We organized insulation and HVAC into clear service categories and identified the core services with the greatest SEO opportunity. From there, we wrote search-optimized content and created dedicated landing pages designed to help reach homeowners searching for those services throughout the&nbsp;Atlanta&nbsp;area.</p>",
+        "project_text": "<p>We strategically optimized the website for search engines, enhancing SoCal Autostyle’s visibility to potential customers. As a result, the site quickly achieved tens of thousands of organic search impressions on Google, driving thousands of unique visitors each month.</p>",
         "project_image": {
-          "width": "2880",
-          "height": "1920",
-          "alt": "Bird Family HVAC custom website design showcasing HVAC and insulation services.",
-          "src": "/wp-content/uploads/2026/08/Bird-Insulation-3.webp",
-          "srcset": "/wp-content/uploads/2026/08/Bird-Insulation-3.webp 2880w, /wp-content/uploads/2026/08/Bird-Insulation-3-768x512.webp 768w, /wp-content/uploads/2026/08/Bird-Insulation-3-1536x1024.webp 1536w"
+          "width": "3840",
+          "height": "2560",
+          "alt": "Black and yellow automotive service and gallery layouts",
+          "src": "/wp-content/uploads/2024/12/SoCal-Autostyle-2.webp",
+          "srcset": "/wp-content/uploads/2024/12/SoCal-Autostyle-2.webp 3840w, /wp-content/uploads/2024/12/SoCal-Autostyle-2-768x512.webp 768w, /wp-content/uploads/2024/12/SoCal-Autostyle-2-1536x1024.webp 1536w"
         }
       },
       {
-        "project_text": "<p>We designed and developed the new website to turn that increased search visibility into real opportunities for the business. Key service pages feature prominent lead forms near the top, along with click-to-call actions throughout the site. This gives homeowners the flexibility to speak with someone immediately or request a callback when they’re busy, browsing after hours, or simply prefer to be&nbsp;contacted&nbsp;later.</p>",
+        "project_text": "<p>We integrated appointment request forms and online scheduling across the site, making it effortless for users to book services in just a few clicks. As a result, hundreds of service requests now pour in every month.</p>",
         "project_image": {
-          "width": "2880",
-          "height": "1920",
-          "alt": "Bird Family HVAC homepage featuring services, reviews, service areas, and FAQs.",
-          "src": "/wp-content/uploads/2026/08/Bird-Insulation-4.webp",
-          "srcset": "/wp-content/uploads/2026/08/Bird-Insulation-4.webp 2880w, /wp-content/uploads/2026/08/Bird-Insulation-4-768x512.webp 768w, /wp-content/uploads/2026/08/Bird-Insulation-4-1536x1024.webp 1536w"
+          "width": "3840",
+          "height": "2560",
+          "alt": "Mobile service details and inquiry form",
+          "src": "/wp-content/uploads/2024/12/SoCal-Autostyle-3.webp",
+          "srcset": "/wp-content/uploads/2024/12/SoCal-Autostyle-3.webp 3840w, /wp-content/uploads/2024/12/SoCal-Autostyle-3-768x512.webp 768w, /wp-content/uploads/2024/12/SoCal-Autostyle-3-1536x1024.webp 1536w"
         }
       },
       {
-        "project_text": "<p>The finished website marks the beginning of the transition of the family business into its next generation. Bird Family HVAC &amp; Insulation now has a modern brand and hardworking website that reflects its expanded capabilities while building on the reputation the Bird family has established over decades, giving the company a strong foundation for its next chapter of growth.</p>",
+        "project_text": "<p>The new website has become the driving force behind SoCal Autostyle’s success, helping them attract a growing customer base that continues to propel their business forward.</p>",
         "project_image": {
-          "width": "2880",
-          "height": "1920",
-          "alt": "Bird Family attic insulation service page for Atlanta homeowners.",
-          "src": "/wp-content/uploads/2026/08/Bird-Insulation-5.webp",
-          "srcset": "/wp-content/uploads/2026/08/Bird-Insulation-5.webp 2880w, /wp-content/uploads/2026/08/Bird-Insulation-5-768x512.webp 768w, /wp-content/uploads/2026/08/Bird-Insulation-5-1536x1024.webp 1536w"
+          "width": "3840",
+          "height": "2560",
+          "alt": "SoCal Autostyle homepage on a desktop monitor",
+          "src": "/wp-content/uploads/2024/12/SoCal-Autostyle-6.webp",
+          "srcset": "/wp-content/uploads/2024/12/SoCal-Autostyle-6.webp 3840w, /wp-content/uploads/2024/12/SoCal-Autostyle-6-768x512.webp 768w, /wp-content/uploads/2024/12/SoCal-Autostyle-6-1536x1024.webp 1536w"
         }
       }
     ],
     "navigation": [
       {
         "rel": "prev",
-        "slug": "tbl-home-security-automation"
+        "slug": "coast-arcade"
+      },
+      {
+        "rel": "next",
+        "slug": "venture-first"
       }
     ]
   },
@@ -354,75 +360,69 @@
     ]
   },
   {
-    "id": 834,
-    "slug": "socal-autostyle",
-    "title": "SoCal Autostyle",
+    "id": 5304,
+    "slug": "bird-insulation",
+    "title": "Bird Family HVAC & Insulation",
     "featured": {
-      "width": "3840",
-      "height": "2560",
-      "alt": "Web design mockup of the SoCal Autostyle homepage. Features a rugged photo of a Ford truck tearing through the desert sand.",
-      "src": "/wp-content/uploads/2024/12/SoCal-Autostyle-1.webp",
-      "srcset": "/wp-content/uploads/2024/12/SoCal-Autostyle-1.webp 3840w, /wp-content/uploads/2024/12/SoCal-Autostyle-1-768x512.webp 768w, /wp-content/uploads/2024/12/SoCal-Autostyle-1-1536x1024.webp 1536w"
+      "width": "2880",
+      "height": "1920",
+      "alt": "Bird Family HVAC website shown on mobile with Atlanta HVAC service options.",
+      "src": "/wp-content/uploads/2026/08/Bird-Insulation-1.webp",
+      "srcset": "/wp-content/uploads/2026/08/Bird-Insulation-1.webp 2880w, /wp-content/uploads/2026/08/Bird-Insulation-1-768x512.webp 768w, /wp-content/uploads/2026/08/Bird-Insulation-1-1536x1024.webp 1536w"
     },
-    "intro_text": "<p>SoCal Autostyle, the go-to destination for aftermarket automotive upgrades and repairs, sought our expertise for a new website. Their existing website was due for a major overhaul, and we were more than excited to&nbsp;rev&nbsp;it&nbsp;up.</p>",
-    "services": "<ul>\n<li>Website Design &amp; Development</li>\n<li>Zapier Integration</li>\n</ul>",
-    "testimonial": 4642,
-    "categories": [
-      "website"
-    ],
+    "intro_text": "<p>Bird Family HVAC &amp; Insulation is a family-owned Atlanta-area company helping homeowners improve the comfort, efficiency, and performance of their homes. After originally working with Bird Insulation on their website in 2020, we had the opportunity to partner with them again as founder Bob Bird prepared for retirement, the next generation stepped in, and the company expanded into HVAC services under a new name.</p>",
+    "services": "<ul>\n<li>Website Design &amp; Development</li>\n<li>Brand Identity Development</li>\n<li>Content Strategy &amp; Copywriting</li>\n<li>Search Engine Optimization</li>\n</ul>",
+    "testimonial": null,
+    "categories": [],
     "tags": [
       "featured"
     ],
     "project_text_images": [
       {
-        "project_text": "<p>We crafted the site with an adventurous, masculine aesthetic, spotlighting their extensive range of services for trucks, Jeeps, cars, and SUVs. The goal was to captivate auto enthusiasts and inspire them to elevate their vehicles to the&nbsp;next&nbsp;level.</p>",
+        "project_text": "<p>The transition from Bird Insulation to Bird Family HVAC &amp; Insulation called for more than a few page additions. With a new logo and an entirely new service line, we helped establish a visual direction for the next chapter of the company. We helped shape up their existing bird mascot and paired it with a fresh color palette and supporting fonts that brought personality to the brand while honoring the family&nbsp;business&nbsp;behind&nbsp;it.</p>",
         "project_image": {
-          "width": "3840",
-          "height": "2560",
-          "alt": "SoCal Autostyle service pages with yellow accents and vehicle photography",
-          "src": "/wp-content/uploads/2024/12/SoCal-Autostyle-5.webp",
-          "srcset": "/wp-content/uploads/2024/12/SoCal-Autostyle-5.webp 3840w, /wp-content/uploads/2024/12/SoCal-Autostyle-5-768x512.webp 768w, /wp-content/uploads/2024/12/SoCal-Autostyle-5-1536x1024.webp 1536w"
+          "width": "2880",
+          "height": "1920",
+          "alt": "Bird Family HVAC brand styles featuring colors, typography, icons, and bird mascot.",
+          "src": "/wp-content/uploads/2026/08/Bird-Insulation-2.webp",
+          "srcset": "/wp-content/uploads/2026/08/Bird-Insulation-2.webp 2880w, /wp-content/uploads/2026/08/Bird-Insulation-2-768x512.webp 768w, /wp-content/uploads/2026/08/Bird-Insulation-2-1536x1024.webp 1536w"
         }
       },
       {
-        "project_text": "<p>We strategically optimized the website for search engines, enhancing SoCal Autostyle’s visibility to potential customers. As a result, the site quickly achieved tens of thousands of organic search impressions on Google, driving thousands of unique visitors each month.</p>",
+        "project_text": "<p>With the new brand direction established, we restructured the website around Bird Family’s expanded offering. We organized insulation and HVAC into clear service categories and identified the core services with the greatest SEO opportunity. From there, we wrote search-optimized content and created dedicated landing pages designed to help reach homeowners searching for those services throughout the&nbsp;Atlanta&nbsp;area.</p>",
         "project_image": {
-          "width": "3840",
-          "height": "2560",
-          "alt": "Black and yellow automotive service and gallery layouts",
-          "src": "/wp-content/uploads/2024/12/SoCal-Autostyle-2.webp",
-          "srcset": "/wp-content/uploads/2024/12/SoCal-Autostyle-2.webp 3840w, /wp-content/uploads/2024/12/SoCal-Autostyle-2-768x512.webp 768w, /wp-content/uploads/2024/12/SoCal-Autostyle-2-1536x1024.webp 1536w"
+          "width": "2880",
+          "height": "1920",
+          "alt": "Bird Family HVAC custom website design showcasing HVAC and insulation services.",
+          "src": "/wp-content/uploads/2026/08/Bird-Insulation-3.webp",
+          "srcset": "/wp-content/uploads/2026/08/Bird-Insulation-3.webp 2880w, /wp-content/uploads/2026/08/Bird-Insulation-3-768x512.webp 768w, /wp-content/uploads/2026/08/Bird-Insulation-3-1536x1024.webp 1536w"
         }
       },
       {
-        "project_text": "<p>We integrated appointment request forms and online scheduling across the site, making it effortless for users to book services in just a few clicks. As a result, hundreds of service requests now pour in every month.</p>",
+        "project_text": "<p>We designed and developed the new website to turn that increased search visibility into real opportunities for the business. Key service pages feature prominent lead forms near the top, along with click-to-call actions throughout the site. This gives homeowners the flexibility to speak with someone immediately or request a callback when they’re busy, browsing after hours, or simply prefer to be&nbsp;contacted&nbsp;later.</p>",
         "project_image": {
-          "width": "3840",
-          "height": "2560",
-          "alt": "Mobile service details and inquiry form",
-          "src": "/wp-content/uploads/2024/12/SoCal-Autostyle-3.webp",
-          "srcset": "/wp-content/uploads/2024/12/SoCal-Autostyle-3.webp 3840w, /wp-content/uploads/2024/12/SoCal-Autostyle-3-768x512.webp 768w, /wp-content/uploads/2024/12/SoCal-Autostyle-3-1536x1024.webp 1536w"
+          "width": "2880",
+          "height": "1920",
+          "alt": "Bird Family HVAC homepage featuring services, reviews, service areas, and FAQs.",
+          "src": "/wp-content/uploads/2026/08/Bird-Insulation-4.webp",
+          "srcset": "/wp-content/uploads/2026/08/Bird-Insulation-4.webp 2880w, /wp-content/uploads/2026/08/Bird-Insulation-4-768x512.webp 768w, /wp-content/uploads/2026/08/Bird-Insulation-4-1536x1024.webp 1536w"
         }
       },
       {
-        "project_text": "<p>The new website has become the driving force behind SoCal Autostyle’s success, helping them attract a growing customer base that continues to propel their business forward.</p>",
+        "project_text": "<p>The finished website marks the beginning of the transition of the family business into its next generation. Bird Family HVAC &amp; Insulation now has a modern brand and hardworking website that reflects its expanded capabilities while building on the reputation the Bird family has established over decades, giving the company a strong foundation for its next chapter of growth.</p>",
         "project_image": {
-          "width": "3840",
-          "height": "2560",
-          "alt": "SoCal Autostyle homepage on a desktop monitor",
-          "src": "/wp-content/uploads/2024/12/SoCal-Autostyle-6.webp",
-          "srcset": "/wp-content/uploads/2024/12/SoCal-Autostyle-6.webp 3840w, /wp-content/uploads/2024/12/SoCal-Autostyle-6-768x512.webp 768w, /wp-content/uploads/2024/12/SoCal-Autostyle-6-1536x1024.webp 1536w"
+          "width": "2880",
+          "height": "1920",
+          "alt": "Bird Family attic insulation service page for Atlanta homeowners.",
+          "src": "/wp-content/uploads/2026/08/Bird-Insulation-5.webp",
+          "srcset": "/wp-content/uploads/2026/08/Bird-Insulation-5.webp 2880w, /wp-content/uploads/2026/08/Bird-Insulation-5-768x512.webp 768w, /wp-content/uploads/2026/08/Bird-Insulation-5-1536x1024.webp 1536w"
         }
       }
     ],
     "navigation": [
       {
         "rel": "prev",
-        "slug": "coast-arcade"
-      },
-      {
-        "rel": "next",
-        "slug": "venture-first"
+        "slug": "tbl-home-security-automation"
       }
     ]
   },
