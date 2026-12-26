@@ -7,9 +7,9 @@ import seo from "@/data/pages-seo.json";
 
 <Site seo={seo["/web-hosting-terms/"]}>
   <article>
-    <div class="grain page-band">
+    <div class="grain page-band hero-band">
       <h1><TitleLine>Web Hosting Terms</TitleLine></h1>
-      <p class="lead" data-reveal="copy">Last Updated 1.20.2023</p>
+      <p class="lead hero-lead" data-reveal="copy">Last Updated 1.20.2023</p>
     </div>
     <div class="terms page-band" data-copy-group>
       <p>
@@ -714,9 +714,16 @@ import seo from "@/data/pages-seo.json";
     }
     h1 {
       font-size: clamp(40px, 4.4vw, 68px);
-      margin-bottom: 24px;
+      margin-bottom: var(--hero-copy-gap);
+    }
+    .hero-band .hero-lead {
+      margin-inline: 0;
+    }
+    .hero-band {
+      padding-inline: max(var(--site-margin), (100% - 660px) / 2);
     }
     .terms {
+      padding-top: var(--hero-space);
       display: grid;
       grid-template-columns: minmax(0, 660px);
       justify-content: center;

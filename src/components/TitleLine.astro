@@ -15,6 +15,17 @@ const { accent } = Astro.props;
     .title-line > span {
       display: block;
     }
+    /* WebKit can trim middle lines again when their transforms finish.
+       Apply the heading's trim directly to its two outer edges. */
+    :global(:is(h1, h2, .text-style-h1):has(> .title-line:nth-child(3))) {
+      text-box: normal;
+      & > .title-line:first-child > span {
+        text-box: trim-start cap alphabetic;
+      }
+      & > .title-line:last-child > span {
+        text-box: trim-end cap alphabetic;
+      }
+    }
     @media screen and (prefers-reduced-motion: no-preference) {
       :global(:is(h1, .text-style-h1, [data-entrance="playing"])) > .title-line > span {
         animation: line-rise var(--line-duration, 1050ms) var(--ease-heading)

@@ -37,7 +37,7 @@ const seo = {
     <div class:list={["newsletter-layout", { split: Astro.slots.has("comparison") }]}>
       <div class="newsletter-intro">
         <h1><TitleLine><slot name="title" /></TitleLine></h1>
-        <p data-reveal="copy">{description}</p>
+        <p class="lead hero-lead" data-reveal="copy">{description}</p>
         <slot />
       </div>
       <slot name="comparison" />
@@ -50,7 +50,7 @@ const seo = {
     .newsletter-intro {
       display: grid;
       justify-items: center;
-      gap: 20px;
+      gap: var(--hero-copy-gap);
       min-width: 0;
     }
     .split {
@@ -63,7 +63,7 @@ const seo = {
       justify-items: center;
     }
     .split .newsletter-intro {
-      gap: 1rem;
+      gap: var(--hero-copy-gap);
       width: 100%;
       justify-items: start;
       text-align: left;

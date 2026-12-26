@@ -1,6 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import footerMap from "@/assets/maps/footer-map.jpg";
 import ring from "@/assets/brand/badge-ring.svg";
 import mark from "@/assets/brand/mark-m.svg";
 import upcity from "@/assets/brand/upcity.png";
@@ -51,9 +50,9 @@ const location = "https://maps.app.goo.gl/ua9ZMW3mXP77ziFG9";
       <h2>Hours</h2>
       <dl>
         <dt>Mon - Fri</dt>
-        <dd>9:00 - 6:00*</dd>
+        <dd>9:00 - 6:00<span>*</span></dd>
         <dt>Saturday</dt>
-        <dd>9:00 - 3:00**</dd>
+        <dd>9:00 - 3:00<span>**</span></dd>
         <dt>Sunday</dt>
         <dd>Closed</dd>
       </dl>
@@ -71,16 +70,15 @@ const location = "https://maps.app.goo.gl/ua9ZMW3mXP77ziFG9";
       <a href="/contact/"><span>Contact</span></a>
       <a href="/book/"><span>Book a Call</span></a>
     </div>
-    <a class="map-link" href={location}>
-      <Image src={footerMap} alt="Open Matthews Design at 1415 Bardstown Rd in Google Maps" loading="lazy" />
-    </a>
-    <iframe
-      title="Matthews Design at 1415 Bardstown Rd, Louisville, KY on Google Maps"
-      src="https://maps.google.com/maps?q=Matthews%20Design%201415%20Bardstown%20Rd%20Ste%2018%20Louisville%2C%20KY%2040204&t=m&z=11&output=embed&iwloc=near"
-      loading="lazy"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen
-    ></iframe>
+    <div class="map">
+      <iframe
+        title="Matthews Design at 1415 Bardstown Rd, Louisville, KY on Google Maps"
+        src="https://maps.google.com/maps?q=Matthews%20Design%201415%20Bardstown%20Rd%20Ste%2018%20Louisville%2C%20KY%2040204&t=m&z=11&output=embed&iwloc=near"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
   </div>
   <div class="row awards">
     <Image src={upcity} alt={data.badges[0].alt} width={184} />
@@ -182,32 +180,22 @@ const location = "https://maps.app.goo.gl/ua9ZMW3mXP77ziFG9";
     .links {
       padding: 64px 0 var(--section-space-medium);
     }
-    .links iframe {
-      width: 100%;
+    .map {
+      position: relative;
       aspect-ratio: 610 / 498;
       min-height: 200px;
+      width: 100%;
       align-self: start;
-      border: 0;
+      overflow: hidden;
       border-radius: var(--radius-main);
       filter: grayscale(1);
     }
-    .links a.map-link {
-      display: none;
-    }
-    /* High-DPI mobile emulation can paint only part of the embedded map. */
-    @media (max-width: 767px) {
-      .links iframe {
-        display: none;
-      }
-      .links a.map-link {
-        display: block;
-        width: 100%;
-      }
-      .map-link img {
-        width: 100%;
-        height: auto;
-        border-radius: var(--radius-main);
-      }
+    .map iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
     h2 {
       font: 700 0.8125rem/20px var(--text-main-font-family);
@@ -229,13 +217,14 @@ const location = "https://maps.app.goo.gl/ua9ZMW3mXP77ziFG9";
       grid-template-columns: auto 1fr;
       gap: 2px 14px;
     }
-    dt {
+    dt,
+    dd span,
+    small {
       color: rgb(255 255 255 / 67%);
     }
     small {
       display: block;
       margin-top: 10px;
-      color: var(--light-300);
       line-height: 1.4;
     }
     .links div:last-of-type a + a {
@@ -318,13 +307,45 @@ const location = "https://maps.app.goo.gl/ua9ZMW3mXP77ziFG9";
       }
     }
     @media (max-width: 767px) {
+      footer {
+        --footer-gap: 32px;
+        padding-bottom: var(--footer-gap);
+      }
+      .identity,
+      .links {
+        padding-block: var(--footer-gap);
+      }
+      .identity,
+      .links,
+      .awards {
+        row-gap: var(--footer-gap);
+      }
+      .email {
+        margin-bottom: var(--footer-gap);
+      }
+      .awards {
+        padding-bottom: var(--footer-gap);
+      }
+      .legal {
+        padding-top: var(--footer-gap);
+      }
       .badge {
         width: 140px;
       }
     }
     @media (max-width: 560px) {
-      .identity {
-        row-gap: 44px;
+      .map {
+        aspect-ratio: 610 / 332;
+        min-height: 160px;
+      }
+      .legal {
+        row-gap: 0;
+      }
+      .legal > span {
+        margin-bottom: 8px;
+      }
+      .social {
+        margin-top: var(--footer-gap);
       }
       .row:not(.awards) {
         grid-template-columns: minmax(0, 1fr);

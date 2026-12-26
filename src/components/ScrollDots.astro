@@ -1,4 +1,5 @@
 ---
+import PaginationDot from "./PaginationDot.astro";
 interface Props {
   count: number;
   item: string;
@@ -6,15 +7,16 @@ interface Props {
 const { count, item } = Astro.props;
 ---
 
-<md-scroll-dots role="group" aria-label={`Choose a ${item}`}>
+<md-scroll-dots class="pagination-dots" role="group" aria-label={`Choose a ${item}`}>
   {Array.from({ length: count }, (_, i) => (
     <button type="button" aria-label={`Show ${item} ${i + 1} of ${count}`}
-      aria-current={i === 0 ? "true" : undefined}></button>
+      aria-current={i === 0 ? "true" : undefined}>
+      <PaginationDot />
+    </button>
   ))}
 </md-scroll-dots>
 
 <script>
-  // The preceding scroll-snap track owns the position, including touch swipes.
   class ScrollDots extends HTMLElement {
     events?: AbortController;
     connectedCallback() {
@@ -24,27 +26,115 @@ const { count, item } = Astro.props;
       const motion = matchMedia("(prefers-reduced-motion: reduce)");
       this.events = new AbortController();
       const options = { signal: this.events.signal };
-      buttons.forEach((button, i) => {
-        button.addEventListener("click", () => {
-          track.scrollTo({
-            left: slides[i].offsetLeft - slides[0].offsetLeft,
-            behavior: motion.matches ? "instant" : "smooth",
-          });
-        }, options);
-      });
-      const update = () => {
-        const step = slides[1].offsetLeft - slides[0].offsetLeft;
-        if (!step) return;
-        const active = Math.round(track.scrollLeft / step);
-        buttons.forEach((button, i) => {
-          slides[i].toggleAttribute("data-inactive", i !== active);
-          if (i === active) button.setAttribute("aria-current", "true");
-          else button.removeAttribute("aria-current");
+      const mobile = matchMedia("(max-width: 767px)");
+      const reviews = track.closest("md-carousel") !== null;
+      const wrap = (i: number) => (i + slides.length) % slides.length;
+      let current = 0;
+      let drag: PointerEvent | undefined;
+      let resize: Animation | undefined;
+      let moving: Animation[] = [];
+      const timing = { duration: 320, easing: "cubic-bezier(.25,.1,.25,1)" };
+
+      // Stack the originals and show only the two sides of a swipe, including
+      // the last/first pair. No cloned content or scroll reset at the seam.
+      const render = () => {
+        slides.forEach((slide, i) => {
+          slide.toggleAttribute("data-inactive", mobile.matches && i !== current);
+          slide.style.removeProperty("translate");
+          slide.style.removeProperty("visibility");
+          if (i === current) buttons[i].setAttribute("aria-current", "true");
+          else buttons[i].removeAttribute("aria-current");
         });
       };
-      track.addEventListener("scroll", update, options);
-      window.addEventListener("resize", update, options);
-      update();
+      const stop = () => {
+        moving.forEach((animation) => animation.cancel());
+        moving = [];
+      };
+      const show = (target: number, direction: number) => {
+        const outgoing = slides[current];
+        const incoming = slides[target];
+        const distance = track.clientWidth;
+        const offset = outgoing.getBoundingClientRect().left - track.getBoundingClientRect().left;
+        const from = track.getBoundingClientRect().height;
+        stop();
+        resize?.cancel();
+        current = target;
+        render();
+        if (motion.matches) return;
+        const animate = (slide: HTMLElement, start: number, end: number) => {
+          moving.push(slide.animate({
+            translate: [start + "px", end + "px"],
+            visibility: ["visible", "visible"],
+          }, timing));
+        };
+        const shift = direction * distance;
+        animate(outgoing, offset, outgoing === incoming ? 0 : -shift);
+        if (outgoing !== incoming) animate(incoming, offset + shift, 0);
+        if (reviews) {
+          const to = track.getBoundingClientRect().height;
+          if (from !== to) {
+            resize = track.animate({ height: [from + "px", to + "px"] }, timing);
+          }
+        }
+      };
+      track.addEventListener("pointerdown", (event) => {
+        if (!mobile.matches || !event.isPrimary || event.button !== 0) return;
+        drag = event;
+        track.setPointerCapture(event.pointerId);
+      }, options);
+      track.addEventListener("pointermove", (event) => {
+        if (!drag || drag.pointerId !== event.pointerId) return;
+        const dx = event.clientX - drag.clientX;
+        if (Math.abs(dx) <= Math.abs(event.clientY - drag.clientY)) return;
+        stop();
+        const width = track.clientWidth;
+        const offset = Math.max(-width, Math.min(dx, width));
+        const next = wrap(current - Math.sign(dx));
+        slides.forEach((slide, i) => {
+          if (i === current || i === next) {
+            slide.style.visibility = "visible";
+            slide.style.translate = (i === current ? offset : offset - Math.sign(dx) * width) + "px";
+          } else {
+            slide.style.removeProperty("visibility");
+          }
+        });
+      }, options);
+      const settle = (event: PointerEvent) => {
+        if (!drag || drag.pointerId !== event.pointerId) return;
+        const dx = drag.clientX - event.clientX;
+        const threshold = event.timeStamp - drag.timeStamp < 250 ? 24 : track.clientWidth * 0.2;
+        const advance = event.type === "pointerup" &&
+          Math.abs(dx) > Math.max(threshold, Math.abs(drag.clientY - event.clientY));
+        drag = undefined;
+        if (!advance && !slides[current].style.translate) return;
+        const direction = Math.sign(dx);
+        show(advance ? wrap(current + direction) : current, direction);
+      };
+      track.addEventListener("pointerup", settle, options);
+      track.addEventListener("pointercancel", settle, options);
+      track.addEventListener("keydown", (event) => {
+        if (!mobile.matches || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const direction = event.key === "ArrowLeft" ? -1 : 1;
+        show(wrap(current + direction), direction);
+      }, options);
+      buttons.forEach((button, i) => {
+        button.addEventListener("click", () => {
+          if (current === i) return;
+          show(i, wrap(i - current) <= slides.length / 2 ? 1 : -1);
+        }, options);
+      });
+      const layout = () => {
+        drag = undefined;
+        stop();
+        resize?.cancel();
+        track.toggleAttribute("data-swipe-track", mobile.matches);
+        render();
+        track.scrollLeft = 0;
+      };
+      mobile.addEventListener("change", layout, options);
+      layout();
     }
     disconnectedCallback() {
       this.events?.abort();
@@ -55,6 +145,12 @@ const { count, item } = Astro.props;
 
 <style>
   @layer components {
+    :global([data-swipe-track] > *) {
+      grid-area: 1 / 1;
+    }
+    :global([data-swipe-track] > *[data-inactive]) {
+      visibility: hidden;
+    }
     md-scroll-dots {
       display: none;
     }
@@ -63,24 +159,6 @@ const { count, item } = Astro.props;
         display: flex;
         justify-content: center;
         margin-top: 12px;
-      }
-      button {
-        width: 24px;
-        height: 44px;
-        display: grid;
-        place-items: center;
-        color: var(--dark-800);
-      }
-      button::before {
-        content: "";
-        width: 10px;
-        height: 10px;
-        border: 1.5px solid currentColor;
-        border-radius: 50%;
-      }
-      button[aria-current]::before {
-        background: var(--brand-500);
-        border-color: var(--brand-500);
       }
     }
   }

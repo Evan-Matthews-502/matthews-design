@@ -287,7 +287,18 @@ footer a > span {
   font-weight: 400;
   line-height: 1.45;
   text-wrap: balance;
-  color: rgb(242 237 236 / 80%);
+  color: var(--lead-color);
+}
+.hero-band {
+  padding-block: var(--hero-space);
+  row-gap: var(--hero-copy-gap);
+}
+.lead.hero-lead {
+  font-family: var(--text-main-font-family);
+  font-size: var(--hero-lead-size);
+  letter-spacing: normal;
+  text-box: normal;
+  max-width: min(100%, 480px);
 }
 .eyebrow {
   font: 600 0.8125rem/1.54 var(--mono-family);
@@ -326,11 +337,8 @@ footer a > span {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--site-gutter);
+  gap: var(--hero-copy-gap);
   text-align: center;
-}
-.thanks p {
-  max-width: 520px;
 }
 .thanks figure {
   display: flex;
@@ -346,4 +354,20 @@ footer a > span {
 }
 .thanks strong {
   font: 700 1rem/20px var(--text-main-font-family);
+}
+
+.pagination-dots > button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dot-color, var(--dark-800));
+  fill: none;
+}
+.pagination-dots > button[aria-current] {
+  color: var(--dot-active-color, var(--brand-500));
+  fill: currentColor;
 }

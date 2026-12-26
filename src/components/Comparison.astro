@@ -315,9 +315,6 @@ const rows = Array.from({ length: data.table.length / 3 }, (_, i) =>
       thead th {
         min-height: 58px;
       }
-      thead th:last-child {
-        background: var(--light-300);
-      }
       tbody td {
         background: var(--light-100);
       }
@@ -337,13 +334,16 @@ const rows = Array.from({ length: data.table.length / 3 }, (_, i) =>
         color: #1e7149;
       }
       section .note {
-        font-size: 0.875rem;
         font-style: italic;
         margin: 32px auto 0;
         max-width: 34ch;
         text-wrap: balance;
         line-height: 1.7;
       }
+    }
+    thead th:last-child {
+      background: var(--dark-800);
+      color: var(--light-200);
     }
     @media screen and (prefers-reduced-motion: no-preference) {
       @keyframes compare-in {

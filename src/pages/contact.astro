@@ -14,7 +14,7 @@ const fields = [
 ---
 
 <Site seo={seo["/contact/"]}>
-  <div class="page-band grain">
+  <div class="page-band grain hero-band">
     <h1><TitleLine>Contact Us</TitleLine></h1>
   </div>
   <section class="contact-page panel-grid">
@@ -145,7 +145,7 @@ const fields = [
       background: var(--light-200);
     }
     .contact-page > div {
-      padding: var(--section-space-medium) var(--site-gutter)
+      padding: var(--hero-space) var(--site-gutter)
         var(--section-space-medium) var(--site-margin);
     }
     .contact-page > div > p {
@@ -255,6 +255,11 @@ const fields = [
       width: 100%;
       height: clamp(360px, 33.333vw, 640px);
       border: 0;
+    }
+    @media (width > 1100px) {
+      aside {
+        padding-top: var(--hero-space);
+      }
     }
     @media (max-width: 1100px) {
       aside,

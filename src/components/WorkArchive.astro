@@ -2,6 +2,7 @@
 import mark from "@/assets/brand/m-watermark.svg";
 import Site from "@/layouts/Site.astro";
 import TitleLine from "@/components/TitleLine.astro";
+import NavArrow from "@/components/NavArrow.astro";
 import work from "@/data/work.json";
 import workSeo from "@/data/work-seo.json";
 interface Props {
@@ -11,15 +12,14 @@ interface Props {
 
 <Site seo={workSeo[Astro.props.path]}>
   <section class="work-archive">
-    <div class="intro grain page-band">
-      <img src={mark.src} alt="" />
+    <div class="intro grain page-band hero-band">
       <h1><TitleLine>Our Work</TitleLine></h1>
-      <p class="lead" data-reveal="copy">Here’s just a taste of what we can&nbsp;do.</p>
+      <p class="lead hero-lead" data-reveal="copy">Here’s just a taste of what we can&nbsp;do.</p>
     </div>
     <div class="cards">
       {work.map((project, i) => (
         <a href={`/work/${project.slug}/`}>
-          <span class="photo-frame" data-reveal="photo">
+          <span class="photo-frame">
             <img
               class="thumbnail"
               {...{ ...project.featured, alt: "" }}
@@ -28,9 +28,9 @@ interface Props {
               loading={i < 3 ? "eager" : "lazy"}
             />
           </span>
-          <h2 data-reveal="copy">
+          <h2>
             <span>{project.title}</span>
-            <img src="/icons/project-arrow.svg" alt="" width="24" height="22" />
+            <span class="project-arrow"><NavArrow /></span>
           </h2>
         </a>
       ))}
@@ -42,15 +42,43 @@ interface Props {
     </div>
   </section>
 </Site>
+<script>
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  if (motion.matches && "IntersectionObserver" in window) {
+    const cards = document.querySelectorAll<HTMLElement>(".work-archive .cards > *");
+    const observer = new IntersectionObserver((entries) => {
+      // Cards are observed in grid order. Start a fresh stagger for each visible batch.
+      let order = 0;
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || !(target instanceof HTMLElement)) continue;
+        observer.unobserve(target);
+        target.style.setProperty("--card-delay", order++ * 120 + "ms");
+        target.removeAttribute("data-pending");
+      }
+    });
+    for (const card of cards) {
+      card.setAttribute("data-pending", "");
+      observer.observe(card);
+      card.addEventListener("focus", () => {
+        observer.unobserve(card);
+        card.removeAttribute("data-pending");
+        card.style.transition = "none";
+      }, { once: true });
+    }
+    motion.addEventListener("change", () => {
+      observer.disconnect();
+      for (const card of cards) card.removeAttribute("data-pending");
+    }, { once: true });
+  }
+</script>
 <style>
   @layer components {
     .intro {
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: var(--site-gutter);
+      gap: var(--hero-copy-gap);
     }
-    .intro img,
     .mark img {
       position: absolute;
       filter: brightness(0) invert(1);
@@ -83,12 +111,10 @@ interface Props {
       content: "";
       position: absolute;
       inset: 50% 0 0;
-      background: linear-gradient(
-        to top,
-        rgb(22 17 18 / 90%),
-        rgb(22 17 18 / 75%) 25%,
-        transparent
-      );
+      background: linear-gradient(to top, #000000cf, transparent);
+    }
+    a:hover {
+      text-decoration: none;
     }
     a:focus-visible {
       z-index: 2;
@@ -96,10 +122,6 @@ interface Props {
     }
     .photo-frame {
       display: block;
-    }
-    a:is(:hover, :focus-visible) h2[data-reveal] {
-      animation: none;
-      opacity: 1;
     }
     .thumbnail {
       aspect-ratio: 3/2;
@@ -117,22 +139,33 @@ interface Props {
       font-size: clamp(19px, 1.875vw, 30px);
       letter-spacing: -0.02em;
       color: var(--brand-text);
-      transition: background-color 0.35s;
     }
-    h2 img {
+    .project-arrow {
+      display: grid;
+      place-items: center;
       width: 48px;
       height: 48px;
-      padding: 12px;
-      object-fit: contain;
       border: var(--rule-dark);
       border-radius: var(--radius-small);
-      filter: brightness(0) invert(1);
       flex: none;
+      transition: background-color var(--link-transition), border-color var(--link-transition);
     }
-    a:is(:hover, :focus-visible) h2 {
+    a:focus-visible h2 > span:first-child {
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+    a:is(:hover, :focus-visible) .project-arrow {
       background: var(--brand-500);
+      border-color: var(--brand-500);
     }
     @media (prefers-reduced-motion: no-preference) {
+      .cards > * {
+        transition: opacity 520ms ease-out var(--card-delay, 0ms);
+      }
+      .cards > [data-pending] {
+        opacity: 0;
+        transition: none;
+      }
       .thumbnail {
         transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
       }
@@ -140,7 +173,21 @@ interface Props {
         scale: 1.035;
       }
     }
+    @media (max-width: 767px) {
+      .project-arrow {
+        width: 40px;
+        height: 40px;
+      }
+      .project-arrow :global(svg) {
+        width: 20px;
+        height: auto;
+      }
+    }
     @media (max-width: 560px) {
+      h2 {
+        font-size: clamp(1.25rem, 5.5vw, 1.5rem);
+        text-wrap: balance;
+      }
       .cards {
         grid-template-columns: 1fr;
       }

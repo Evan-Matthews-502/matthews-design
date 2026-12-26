@@ -11,6 +11,6 @@ Astro processes imports under src. Files in public are copied as supplied. Size 
 
 ## Favicon for direct media visits
 
-The homepage head uses icon links from `src/data/home-seo.json` pointing to production PNGs. A visitor opening a PDF or image directly never receives that head. For root fallback support, place a genuine ICO file at **`public/favicon.ico`**, served at **`/favicon.ico`**. That file is currently absent. Keep explicit HTML icon links for normal pages. A root SVG, touch icon or manifest can supplement the ICO.
+Site.astro serves the explicit page icons from local WordPress upload paths. Direct PDF and image visits do not receive that head. Keep `public/favicon.ico` at the root for browser fallback. It contains the existing 150px brand PNG in an ICO container. Refresh it with the matching artwork when changing the page icons.
 
 On the target origin, request `/favicon.ico` directly and verify a 200 response with icon bytes and an appropriate image content type. Open a legacy image and the PDF in fresh tabs. Root discovery and tab display depend on the browser and its media viewer. A root icon enables discovery without guaranteeing display.

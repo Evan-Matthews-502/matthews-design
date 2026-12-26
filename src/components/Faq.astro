@@ -7,15 +7,10 @@ const ruleStagger = 65;
 ---
 
 <section id="faqs" class="panel-grid page-band">
-  <div class="intro">
-    <h2 data-reveal>
-      <TitleLine>Answers to the most common</TitleLine>{" "}
-      <TitleLine accent>web design-related questions</TitleLine>
-    </h2>
-    <p class="followup">
-      Still have questions? <a href="/contact/">Contact Us</a>.
-    </p>
-  </div>
+  <h2 data-reveal>
+    <TitleLine><span>Answers to the</span>{" "}<span>most common</span></TitleLine>{" "}
+    <TitleLine accent><span>web design-related</span>{" "}<span>questions</span></TitleLine>
+  </h2>
   <div class="questions" data-reveal="rules" style={`--rule-delay: ${data.faqs.length * ruleStagger}ms`}>
     {data.faqs.map((item, index) => (
       <Disclosure title={item.question} ruleDelay={index * ruleStagger}>
@@ -23,21 +18,112 @@ const ruleStagger = 65;
       </Disclosure>
     ))}
   </div>
+  <p class="followup">
+    Still have questions? <a href="/contact/">Contact Us</a>.
+  </p>
 </section>
+<script>
+  const mobile = matchMedia("(max-width: 767px) and (prefers-reduced-motion: no-preference)");
+  for (const details of document.querySelectorAll<HTMLDetailsElement>("#faqs details")) {
+    const summary = details.querySelector("summary")!;
+    const answer = details.querySelector<HTMLElement>(".answer")!;
+    let animation: Animation | undefined;
+
+    // WebKit hides native details content before its closing transition finishes.
+    summary.addEventListener("click", (event) => {
+      if (!mobile.matches) return;
+      event.preventDefault();
+      if (animation) {
+        details.toggleAttribute("data-closing");
+        animation.reverse();
+        return;
+      }
+      const opening = !details.open;
+      details.toggleAttribute("data-closing", !opening);
+      details.open = true;
+      animation = answer.animate(
+        {
+          height: ["0px", answer.offsetHeight + "px"],
+          paddingBlock: ["0px", getComputedStyle(answer).paddingBlock],
+        },
+        { duration: 320, easing: "ease-in-out", direction: opening ? "normal" : "reverse" }
+      );
+      animation.onfinish = () => {
+        details.open = !details.hasAttribute("data-closing");
+        details.removeAttribute("data-closing");
+        animation = undefined;
+      };
+    });
+  }
+</script>
 <style>
   @layer components {
     section {
       background: var(--light-200);
-      gap: 40px 80px;
+      --faq-gap: 40px;
+      gap: var(--faq-gap) 80px;
     }
-    .intro {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 32px;
+    @media (max-width: 767px) {
+      section {
+        padding-bottom: var(--faq-gap);
+      }
     }
-    h2 .accent-text {
-      display: block;
+    @media (width > 1100px) {
+      section {
+        grid-template-rows: 1fr auto;
+        row-gap: 32px;
+      }
+      .questions {
+        grid-column: 2;
+        grid-row: 1 / -1;
+      }
+      h2 {
+        align-self: start;
+      }
+    }
+    h2 {
+      container-type: inline-size;
+      text-box: normal;
+    }
+    h2 :global(.title-line:first-child > span) {
+      text-box: trim-start cap alphabetic;
+    }
+    h2 :global(.title-line:last-child > span) {
+      text-box: trim-end cap alphabetic;
+    }
+    /* Split each phrase only when it no longer fits in Aeonik. */
+    @container (width < 13.2em) {
+      h2 :global(.title-line:first-child > span > span:first-child) {
+        text-box: trim-start cap alphabetic;
+      }
+      h2 :global(.title-line:nth-child(2)) {
+        --step: 2;
+      }
+      h2 :global(.title-line:first-child > span) {
+        display: contents;
+      }
+      h2 :global(.title-line:first-child > span > span) {
+        display: block;
+        animation: inherit;
+      }
+      h2 :global(.title-line:first-child > span > span):last-child {
+        animation-delay: var(--line-stagger);
+      }
+    }
+    @container (width < 13.02em) {
+      h2 :global(.title-line:last-child > span > span:last-child) {
+        text-box: trim-end cap alphabetic;
+      }
+      h2 :global(.title-line:nth-child(2) > span) {
+        display: contents;
+      }
+      h2 :global(.title-line:nth-child(2) > span > span) {
+        display: block;
+        animation: inherit;
+      }
+      h2 :global(.title-line:nth-child(2) > span > span):last-child {
+        animation-delay: calc(3 * var(--line-stagger));
+      }
     }
     .followup a {
       font-weight: 700;
@@ -59,12 +145,30 @@ const ruleStagger = 65;
         animation: rule-draw 900ms var(--ease-reveal) var(--rule-delay) backwards;
       }
     }
+    @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+      #faqs :global(details::details-content) {
+        transition: none;
+      }
+      #faqs :global([data-closing] .toggle-icon::before) {
+        transform: rotate(90deg);
+      }
+      #faqs :global(.answer) {
+        overflow: clip;
+      }
+    }
     .answer-copy {
       font-size: 1rem;
       line-height: 1.7;
     }
     .questions .answer-copy :global(p + p) {
       margin-top: 1rem;
+    }
+    @media (hover: none) {
+      section#faqs :global(p a[href]) {
+        background-image: none;
+        text-decoration: underline var(--base-line) 1px;
+        text-underline-offset: 0.16em;
+      }
     }
     .answer-copy :global(.aside) {
       padding: 0.5rem 0.625rem;

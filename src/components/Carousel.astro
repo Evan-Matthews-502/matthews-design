@@ -1,16 +1,17 @@
 ---
+import PaginationDot from "./PaginationDot.astro";
 import NavArrow from "@/components/NavArrow.astro";
 import ScrollDots from "./ScrollDots.astro";
 interface Props {
   reviewCount?: number;
   label: string;
-  projects?: boolean;
+  projects?: string[];
 }
-const { label, reviewCount, projects = false } = Astro.props;
+const { label, reviewCount, projects } = Astro.props;
 ---
 
 <md-carousel
-  data-projects={projects || undefined}
+  data-projects={projects && true}
   role="region"
   aria-roledescription="carousel"
   aria-label={label}
@@ -34,6 +35,16 @@ const { label, reviewCount, projects = false } = Astro.props;
       <NavArrow />
     </button>
     {projects && (
+      <div class="project-dots pagination-dots" role="group" aria-label="Choose a project">
+        {projects.map((title, i) => (
+          <button type="button" aria-label={`Show project ${i + 1} of ${projects.length}: ${title}`}
+            aria-current={i === 0 ? "true" : undefined}>
+            <PaginationDot />
+          </button>
+        ))}
+      </div>
+    )}
+    {projects && (
       <button class="pause" aria-label="Pause featured projects"></button>
     )}
   </div>
@@ -50,6 +61,8 @@ const { label, reviewCount, projects = false } = Astro.props;
         return;
       }
       const pause = this.querySelector<HTMLButtonElement>(".pause");
+      const dots = this.querySelectorAll<HTMLButtonElement>(".project-dots button");
+      const hover = matchMedia("(hover: hover) and (pointer: fine)");
       const motion = matchMedia("(prefers-reduced-motion:reduce)");
       const events = new AbortController();
       const options = { signal: events.signal };
@@ -72,21 +85,28 @@ const { label, reviewCount, projects = false } = Astro.props;
           visible &&
           !document.hidden &&
           !paused &&
-          !this.matches(":hover,:focus-within")
+          !(hover.matches && this.matches(":hover"))
         )
           timer = window.setTimeout(() => move(1, true), 5000);
       };
-      function move(step: number, automatic = false) {
+      const move = (step: number, automatic = false) => {
         if (pause) {
           const focused = slides[index].matches(":focus");
+          const dotFocused = this.querySelector(".project-dots :focus-visible");
           index = (index + step + slides.length) % slides.length;
           slides.forEach((slide, i) => {
             slide.inert = i !== index;
             slide.toggleAttribute("data-current", i === index);
-            if (i === index) slide.removeAttribute("aria-hidden");
-            else slide.setAttribute("aria-hidden", "true");
+            if (i === index) {
+              slide.removeAttribute("aria-hidden");
+              dots[i].setAttribute("aria-current", "true");
+            } else {
+              slide.setAttribute("aria-hidden", "true");
+              dots[i].removeAttribute("aria-current");
+            }
           });
           if (focused) slides[index].focus({ preventScroll: true });
+          else if (dotFocused) dots[index].focus({ preventScroll: true });
           else if (!automatic)
             announcement.textContent = slides[index].innerText;
           sync();
@@ -113,7 +133,7 @@ const { label, reviewCount, projects = false } = Astro.props;
             behavior: motion.matches ? "instant" : "smooth",
           });
         }
-      }
+      };
       this.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((b) =>
         b.addEventListener(
           "click",
@@ -137,6 +157,34 @@ const { label, reviewCount, projects = false } = Astro.props;
       });
       if (pause) {
         observer.observe(this);
+        dots.forEach((dot, i) => {
+          dot.addEventListener("click", () => move(i - index), options);
+        });
+        const stacked = matchMedia("(max-width: 899px)");
+        let start: PointerEvent | undefined;
+        let swiped = false;
+        track.addEventListener("pointerdown", (event) => {
+          swiped = false;
+          if (!stacked.matches || event.pointerType === "mouse") return;
+          start = event.isPrimary ? event : undefined;
+          clearTimeout(timer);
+        }, options);
+        const finish = (event: PointerEvent) => {
+          if (start && start.pointerId === event.pointerId && event.type === "pointerup") {
+            const dx = event.clientX - start.clientX;
+            const dy = event.clientY - start.clientY;
+            swiped = Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy);
+            if (swiped) move(dx < 0 ? 1 : -1);
+          }
+          start = undefined;
+          sync();
+        };
+        track.addEventListener("pointerup", finish, options);
+        track.addEventListener("pointercancel", finish, options);
+        // A completed swipe can still dispatch a click on the project link.
+        track.addEventListener("click", (event) => {
+          if (swiped && event.detail) event.preventDefault();
+        }, options);
         // Stop on keyboard entry without reversing the first pointer click on Pause.
         this.addEventListener("focusin", (event) => {
           if (event.relatedTarget instanceof Node && this.contains(event.relatedTarget)) return;
@@ -209,7 +257,7 @@ const { label, reviewCount, projects = false } = Astro.props;
       right: 0;
       bottom: calc(100% + 56px);
     }
-    button {
+    .controls > button {
       display: grid;
       place-items: center;
       width: 52px;
@@ -223,14 +271,15 @@ const { label, reviewCount, projects = false } = Astro.props;
         color var(--link-transition),
         scale 0.2s;
     }
-    button:first-child {
+    .controls > button:first-child {
       border-radius: var(--radius-small) 0 0 var(--radius-small);
     }
-    button:nth-child(2) {
+    .controls > button:nth-child(2) {
       border-radius: 0 var(--radius-small) var(--radius-small) 0;
       border-left: none;
     }
     [data-projects] {
+      --project-bar-height: 84px;
       min-height: min(clamp(560px, 46vw, 860px), 100svh - var(--nav-height));
       background: var(--dark-800);
     }
@@ -239,12 +288,12 @@ const { label, reviewCount, projects = false } = Astro.props;
       left: 38px;
       right: auto;
     }
-    [data-projects] button {
+    [data-projects] .controls > button {
       background: var(--dark-800);
       color: var(--light-200);
       border-color: var(--dark-700);
     }
-    .controls button:is(:hover, :focus-visible) {
+    .controls > button:is(:hover, :focus-visible) {
       background: var(--brand-500);
       color: var(--brand-text);
     }
@@ -276,7 +325,10 @@ const { label, reviewCount, projects = false } = Astro.props;
     [data-projects] .controls:focus-within .pause {
       transition: none;
     }
-    @media (hover: hover) and (pointer: fine) {
+    .project-dots {
+      display: none;
+    }
+    @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
       [data-projects]:not(:hover, :focus-within) .pause {
         opacity: 0;
       }
@@ -297,21 +349,49 @@ const { label, reviewCount, projects = false } = Astro.props;
       [data-projects] .track {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
+        touch-action: pan-y pinch-zoom;
       }
       [data-projects] .controls {
-        left: auto;
-        right: var(--site-margin);
+        inset: auto 0 var(--project-bar-height);
+        justify-content: center;
+        pointer-events: none;
+      }
+      [data-projects] [data-step] {
+        display: none;
+      }
+      .project-dots {
+        --dot-color: white;
+        --dot-active-color: white;
+        display: flex;
+        align-items: center;
+        position: relative;
+        pointer-events: auto;
+      }
+      .project-dots::before {
+        content: "";
+        position: absolute;
+        inset: 11px 0;
+        border-radius: 20px;
+        background: rgb(22 17 18 / 65%);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+      }
+      .project-dots button {
+        position: relative;
       }
       [data-projects] .controls .pause {
-        order: -1;
-        margin: 0 4px 0 0;
-        background: var(--dark-800);
-        border-radius: var(--radius-small);
+        pointer-events: auto;
+        position: absolute;
+        right: 4px;
+        background: radial-gradient(circle, rgb(22 17 18 / 75%) 14px, transparent 15px);
+      }
+      .pause::before {
+        scale: 0.6;
       }
     }
     @media (max-width: 899px) and (max-height: 780px) {
-      [data-projects] .controls {
-        bottom: 82px;
+      [data-projects] {
+        --project-bar-height: 68px;
       }
     }
     @media (max-width: 900px) {
@@ -322,6 +402,13 @@ const { label, reviewCount, projects = false } = Astro.props;
     @media (max-width: 767px) {
       md-carousel:not([data-projects]) .track {
         grid-auto-columns: 100%;
+        &[data-swipe-track] {
+          overflow: clip;
+          touch-action: pan-y pinch-zoom;
+          scroll-snap-type: none;
+        }
+        grid-auto-rows: max-content;
+        overflow-y: hidden;
       }
       md-carousel:not([data-projects]) .controls {
         display: none;

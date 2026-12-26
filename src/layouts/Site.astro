@@ -81,12 +81,14 @@ const nav = [
       <nav id="nav-menu" aria-label="Main">
         {nav.map(([label, path]) => (
           <a
+            class="nav-link"
             href={path}
             aria-current={Astro.url.pathname === path ? "page" : undefined}
           >
             {label}
           </a>
         ))}
+        <a class="action" href="tel:+15025418338">(502) 541-8338</a>
       </nav>
       <a class="book" href="/book/">
         <CalendarIcon />
@@ -95,7 +97,8 @@ const nav = [
     </header>
     <script>
       const header = document.querySelector("header")!;
-      const hero = document.querySelector("[data-home-hero]");
+      // The intro precedes its heading in document order. Standalone headings also work.
+      const hero = document.querySelector("main :is([data-home-hero], .hero-band, .newsletter-intro, h1)");
       let heroObserver: IntersectionObserver | undefined;
       new ResizeObserver(() => {
         const height = header.offsetHeight;
@@ -103,7 +106,7 @@ const nav = [
         if (!hero) return;
         heroObserver?.disconnect();
         heroObserver = new IntersectionObserver(([entry]) => {
-          header.toggleAttribute("data-past-hero", !entry.isIntersecting);
+          header.toggleAttribute("data-past-hero", entry.boundingClientRect.bottom <= height);
         }, { rootMargin: `-${height}px 0px 0px` });
         heroObserver.observe(hero);
       }).observe(header);
@@ -193,7 +196,7 @@ const nav = [
     .menu-toggle {
       display: none;
     }
-    header a {
+    header a:where(:not(.action)) {
       text-decoration: none;
       color: inherit;
     }
@@ -205,15 +208,15 @@ const nav = [
       flex-wrap: wrap;
       gap: 4px clamp(36px, 3.333vw, 48px);
     }
-    nav a {
+    .nav-link {
       position: relative;
       isolation: isolate;
       padding: 12px 0;
     }
-    nav a[aria-current] {
+    .nav-link[aria-current] {
       color: var(--sand-dark);
     }
-    nav a::before {
+    .nav-link::before {
       content: "";
       position: absolute;
       z-index: -1;
@@ -226,7 +229,7 @@ const nav = [
         opacity 0.2s,
         transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
     }
-    nav a:is(:hover, :focus-visible)::before {
+    .nav-link:is(:hover, :focus-visible)::before {
       opacity: 1;
       transform: none;
     }
@@ -251,6 +254,9 @@ const nav = [
       }
       header > a:first-child {
         justify-self: start;
+      }
+      nav .action {
+        display: none;
       }
       .book {
         justify-self: end;
@@ -280,7 +286,17 @@ const nav = [
         min-height: 44px;
         gap: 6px;
       }
+      /* Keep the no-script navigation available without painting it during startup. */
+      @media (scripting: enabled) {
+        .menu-toggle[hidden] ~ .book {
+          margin-right: 41px; /* Reserve the toggle and gap while the module loads. */
+        }
+        .menu-toggle[hidden] + nav {
+          display: none;
+        }
+      }
       .menu-toggle:not([hidden]) {
+        margin-right: -9px; /* Offset the 9px inset between the icon and its tap target. */
         order: 1;
         display: grid;
         place-items: center;
@@ -350,14 +366,28 @@ const nav = [
         }
       }
       nav a {
+        flex: none;
+      }
+      .nav-link {
         padding-block: 16px;
         border-top: var(--rule-dark);
       }
-      nav a::before {
+      .nav-link::before {
         content: none;
       }
-      nav a:is(:hover, :focus-visible) {
+      .nav-link:is(:hover, :focus-visible) {
         color: var(--light-300);
+      }
+      nav .action {
+        margin-top: 8px;
+        padding-block: 15px;
+      }
+      nav .action::before {
+        content: "";
+        width: 1em;
+        height: 1em;
+        background: currentColor;
+        mask: url("/icons/phone-alt.svg") center / contain no-repeat;
       }
     }
   }

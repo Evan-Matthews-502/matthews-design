@@ -1,4 +1,8 @@
 @layer components {
+  @keyframes step-line {
+    from { background-position: 0px 0; }
+    to { background-position: var(--line-travel, 480px 0); }
+  }
   .company-page {
     .group:last-child {
       display: flex;
@@ -11,17 +15,15 @@
     .split.reverse .group:last-child {
       padding-inline: var(--site-margin) var(--site-gutter);
     }
+    .company-hero + .split > .group:last-child {
+      padding-top: var(--hero-space);
+      @media (width > 1100px) {
+        justify-content: flex-start;
+      }
+    }
     .company-hero {
       align-items: center;
-      gap: 24px 80px;
-    }
-    .company-hero .prose {
-      max-width: 520px;
-      color: rgb(242 237 236 / 80%);
-      font-size: 1.375rem;
-      line-height: 1.45;
-      font-weight: 400;
-      text-wrap: balance;
+      column-gap: 80px;
     }
     .split {
       background: var(--light-200);
@@ -73,6 +75,29 @@
     .purpose .group:first-child img {
       object-position: 50% 30%;
     }
+    @media (width > 1100px) {
+      .company-hero + .purpose > .group:last-child {
+        justify-content: center;
+        padding-block: 64px;
+      }
+      .purpose h2 + .prose {
+        max-width: 12em;
+      }
+      .purpose .prose + .prose {
+        max-width: 27.5em;
+      }
+      .purpose .prose + .prose p {
+        text-wrap: wrap;
+        letter-spacing: -0.01em;
+      }
+      .purpose .group:first-child {
+        min-height: min(47vw, 740px);
+      }
+      .purpose .group:first-child img {
+        object-position: center top;
+        transform-origin: center top;
+      }
+    }
     .image-note {
       position: absolute;
       inset: auto 0 0;
@@ -104,7 +129,21 @@
       position: absolute;
       top: 19px;
       inset-inline: 20px calc(-1 * var(--site-margin));
-      border-top: var(--rule-dark);
+      height: 2px;
+      background: rgb(255 255 255 / 15%);
+      @media (prefers-reduced-motion: no-preference) {
+        background: linear-gradient(
+          var(--line-direction, to right),
+          rgb(255 255 255 / 7%),
+          rgb(255 255 255 / 12%) 12.5%,
+          rgb(255 255 255 / 35%) 37.5%,
+          rgb(255 255 255 / 40%) 50%,
+          rgb(255 255 255 / 35%) 62.5%,
+          rgb(255 255 255 / 12%) 87.5%,
+          rgb(255 255 255 / 7%)
+        ) 0 0 / var(--line-size, 480px 100%);
+        animation: step-line 6s linear infinite;
+      }
     }
     .step {
       position: relative;
@@ -112,7 +151,7 @@
     .step small {
       display: inline-grid;
       place-items: center;
-      width: 52px;
+      width: 40px;
       height: 40px;
       background: var(--brand-500);
       color: var(--brand-text);
@@ -120,12 +159,22 @@
       font: 600 1.25rem/1 var(--mono-family);
     }
     @media (width > 900px) {
+      /* Align the copy even when a longer heading needs a second line. */
+      .step {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+      }
+      .step h3 span { display: block; }
       .step:nth-child(2) small { --start: 120ms; }
       .step:nth-child(3) small { --start: 240ms; }
     }
+    .step .prose {
+      color: rgb(255 255 255 / 80%);
+    }
     .step h3 {
       margin: 24px 0;
-      font-size: clamp(24px, 2.1vw, 34px);
     }
     .services-list li {
       padding: 12px 0;
@@ -214,18 +263,17 @@
     }
   }
   .capabilities {
+    .hero-lead b {
+      color: var(--light-100);
+    }
     .hero-copy {
       display: grid;
-      gap: 32px;
+      gap: var(--hero-copy-gap);
     }
     .hero-copy h2 {
-      font-size: clamp(40px, 4.3vw, 78px);
+      font-size: var(--h1);
       line-height: 0.98;
       letter-spacing: -0.04em;
-    }
-    .company-hero .prose {
-      font-size: 1.1875rem;
-      text-wrap: pretty;
     }
     .hero-copy h2 .accent-text {
       color: var(--sand-dark);
@@ -241,8 +289,14 @@
     }
   }
   @media (max-width: 1100px) {
-    .company-page.about .split.reverse .group:last-child {
+    .company-page.capabilities .company-hero + .split > .group:last-child {
+      padding-top: var(--section-space-medium);
+    }
+    .company-page.capabilities .split.reverse > .group:last-child {
       order: 0;
+    }
+    .company-page.about .split.purpose .group:last-child {
+      order: -1;
     }
     .company-page.about .team {
       display: grid;
@@ -256,22 +310,32 @@
     }
   }
   @media (max-width: 900px) {
+    .company-page .process-band > .panel-grid {
+      row-gap: 20px;
+    }
     .company-page .steps {
+      margin-top: 32px;
       grid-template-columns: 1fr;
     }
     .company-page .steps::before {
-      display: none;
+      --line-direction: to bottom;
+      --line-size: 100% 480px;
+      --line-travel: 0 480px;
+      inset: 20px auto calc(-1 * var(--section-space-medium)) 19px;
+      width: 2px;
+      height: auto;
     }
-    .company-page .step:last-child > div:first-child {
-      margin-inline-end: calc(-1 * var(--site-margin));
+    .company-page .step {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 4px 16px;
+      align-items: center;
     }
-    .company-page .step > div:first-child {
-      border-image: linear-gradient(
-          transparent 19px,
-          rgb(255 255 255 / 15%) 19px 21px,
-          transparent 21px
-        )
-        1 fill;
+    .company-page .step h3 {
+      margin: 0;
+    }
+    .company-page .step .prose {
+      grid-column: 2;
     }
   }
 }

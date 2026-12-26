@@ -56,14 +56,14 @@ const featured = homepageTestimonialIds.map((id) => {
     }
     @media (max-width: 767px) {
       h2 {
-        padding: 0 0 28px;
+        padding: 0;
         text-align: center;
       }
       figure {
         --line-rule: none;
         border-top: 0;
         align-items: center;
-        gap: 6px;
+        gap: 10px;
         scroll-snap-stop: always;
       }
       /* Only the selected review sets the height of the mobile track. */
@@ -74,7 +74,7 @@ const featured = homepageTestimonialIds.map((id) => {
       blockquote {
         text-align: center;
         flex: none;
-        margin-bottom: 10px;
+        margin-bottom: 6px;
         text-wrap: pretty;
       }
     }

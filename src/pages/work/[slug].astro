@@ -40,10 +40,11 @@ const share = [
 
 <Site seo={seo}>
   <article class="project">
-    <div class="overview grain page-band">
+    <div class="overview grain page-band hero-band">
       <div class="summary panel-grid">
+        {/* Keep browser-balanced wrapping intact throughout the title entrance. */}
         <h1><TitleLine>{project.title}</TitleLine></h1>
-        <div class="copy lead" data-copy-group set:html={project.intro_text} />
+        <div class="copy lead hero-lead" data-copy-group set:html={project.intro_text} />
       </div>
 
       <aside class="motion-rule" data-reveal="rule">
@@ -87,15 +88,15 @@ const share = [
         </div>
       </aside>
     </div>
+    <div class="photo-frame" data-reveal="photo">
+      <img
+        class="project-image featured"
+        fetchpriority="high"
+        {...project.featured}
+        sizes="100vw"
+      />
+    </div>
     <div class="gallery">
-      <div class="photo-frame" data-reveal="photo">
-        <img
-          class="project-image featured"
-          fetchpriority="high"
-          {...project.featured}
-          sizes="100vw"
-        />
-      </div>
       {project.project_text_images.map((row) => (
         <div class="project-row">
           {row.project_text && (
@@ -141,46 +142,6 @@ const share = [
   </div>
 </Site>
 <script>
-  // Reuse the title animation for each line the browser actually wrapped.
-  async function revealTitle() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const heading = document.querySelector<HTMLElement>(".summary h1")!;
-    const template = heading.querySelector<HTMLElement>(".title-line")!;
-    const text = template.firstElementChild!.firstChild as Text;
-    const style = getComputedStyle(heading);
-    await document.fonts.load(`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`);
-
-    const range = document.createRange();
-    const lines: string[] = [];
-    let previousTop = -Infinity;
-    for (const word of text.data.matchAll(/\S+/g)) {
-      range.setStart(text, word.index);
-      range.setEnd(text, word.index + word[0].length);
-      const top = range.getBoundingClientRect().top;
-      if (top > previousTop + 1) lines.push(word[0]);
-      else lines[lines.length - 1] += " " + word[0];
-      previousTop = top;
-    }
-    if (lines.length < 2) return;
-
-    const parts = lines.map((line, i) => {
-      const part = template.cloneNode(true) as HTMLElement;
-      part.firstElementChild!.textContent = line;
-      part.style.setProperty("--step", String(i));
-      return part;
-    });
-    heading.replaceChildren(...parts);
-    // Return wrapping to the browser after the entrance or an early resize.
-    function restore() {
-      window.removeEventListener("resize", restore);
-      (template.firstElementChild as HTMLElement).style.animation = "none";
-      heading.replaceChildren(template);
-    }
-    parts[parts.length - 1].addEventListener("animationend", restore, { once: true });
-    window.addEventListener("resize", restore, { once: true });
-  }
-  revealTitle();
-
   // Long quotes can exceed the browser's native line-balancing limit.
   const figure = document.querySelector<HTMLElement>(".testimonial figure");
   if (figure) {
@@ -304,11 +265,8 @@ const share = [
 </script>
 <style>
   @layer components {
-    .overview {
-      padding-bottom: 48px;
-    }
     .summary {
-      gap: var(--site-gutter);
+      gap: var(--hero-copy-gap) var(--site-gutter);
     }
     .summary h1,
     .project-cta :global(.copy h2) {
@@ -319,9 +277,6 @@ const share = [
       .project-cta :global(.copy h2) {
         font-size: min(var(--h1), 4.95vw);
       }
-    }
-    .copy {
-      max-width: 29em;
     }
     .copy :global(p),
     blockquote :global(p),
@@ -350,12 +305,24 @@ const share = [
       justify-content: space-between;
       --line-rule: var(--rule-dark);
       border-top: var(--border-width) solid transparent;
-      margin-top: 64px;
+      margin-top: var(--hero-space);
       padding-top: 24px;
+    }
+    @media (max-width: 767px) {
+      .project {
+        display: flex;
+        flex-direction: column;
+      }
+      .project > .photo-frame {
+        order: -1;
+      }
     }
     .eyebrow {
       color: var(--light-300);
       margin-bottom: 12px;
+    }
+    .services {
+      color: var(--lead-color);
     }
     .services :global(ul) {
       display: flex;
@@ -422,6 +389,16 @@ const share = [
       text-align: center;
       font-size: clamp(22px, 1.95vw, 26px);
       line-height: 1.4;
+    }
+    @media (max-width: 767px) {
+      .story {
+        padding-block: var(--hero-space);
+        font-size: 1.25rem;
+        text-align: left;
+      }
+      .story :global(p) {
+        text-wrap: pretty;
+      }
     }
     .testimonial {
       text-align: center;
@@ -493,14 +470,6 @@ const share = [
     }
     [rel="next"] small {
       flex-direction: row-reverse;
-    }
-    @media (max-width: 640px) {
-      .copy {
-        font-size: 1.1875rem;
-      }
-      .copy :global(p) {
-        text-wrap: pretty;
-      }
     }
     @media (max-width: 900px) {
       .adjacent {

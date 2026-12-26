@@ -370,7 +370,7 @@
     ]
   },
   "/capabilities/": {
-    "title": "Our Capabilities - Matthews Design",
+    "title": "Website Design, Development & SEO Services | Matthews Design",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -379,7 +379,7 @@
             "@type": "WebPage",
             "@id": "https://matthewsdesign.co/capabilities/",
             "url": "https://matthewsdesign.co/capabilities/",
-            "name": "Our Capabilities - Matthews Design",
+            "name": "Website Design, Development & SEO Services | Matthews Design",
             "isPartOf": {
               "@id": "https://matthewsdesign.co/#website"
             },
@@ -392,7 +392,7 @@
             "thumbnailUrl": "https://matthewsdesign.co/wp-content/uploads/2024/12/DSC05624-1.webp",
             "datePublished": "2024-11-29T15:49:33+00:00",
             "dateModified": "2024-12-08T15:04:54+00:00",
-            "description": "Explore our speciality. We're laser focused when it comes to web design & development, branding, SEO, and web hosting.",
+            "description": "Explore Matthews Design’s website design, development, branding, SEO and hosting services. Based in Louisville, Kentucky, serving businesses nationwide.",
             "breadcrumb": {
               "@id": "https://matthewsdesign.co/capabilities/#breadcrumb"
             },
@@ -482,7 +482,7 @@
       },
       {
         "name": "description",
-        "content": "Explore our speciality. We're laser focused when it comes to web design & development, branding, SEO, and web hosting."
+        "content": "Explore Matthews Design’s website design, development, branding, SEO and hosting services. Based in Louisville, Kentucky, serving businesses nationwide."
       },
       {
         "property": "og:locale",
@@ -494,11 +494,11 @@
       },
       {
         "property": "og:title",
-        "content": "Our Capabilities - Matthews Design"
+        "content": "Website Design, Development & SEO Services | Matthews Design"
       },
       {
         "property": "og:description",
-        "content": "Explore our speciality. We're laser focused when it comes to web design & development, branding, SEO, and web hosting."
+        "content": "Explore Matthews Design’s website design, development, branding, SEO and hosting services. Based in Louisville, Kentucky, serving businesses nationwide."
       },
       {
         "property": "og:url",

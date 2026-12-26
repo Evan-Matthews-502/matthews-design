@@ -1,6 +1,7 @@
 :root {
   --light-100: #fff;
   --light-200: #f2edec;
+  --lead-color: rgb(242 237 236 / 80%);
   --light-300: #c4bcb3;
   --dark-700: #393535;
   --dark-800: #2a2526;
@@ -25,6 +26,13 @@
   --h1: clamp(2.6875rem, 5.4vw, 6rem);
   --h2: clamp(2rem, 4.5vw, 4.5rem);
   --h2-split: clamp(1.875rem, 3.8vw, 3.9375rem);
+  /* Major thirds below the display headings. Leave two steps between
+     section and card titles, with readable floors for narrow screens. */
+  --heading-ratio: 1.25;
+  --h3: max(1.5rem, calc(var(--h2) / var(--heading-ratio) / var(--heading-ratio)));
+  --h4: calc(var(--h3) / var(--heading-ratio));
+  --h5: max(1rem, calc(var(--h4) / var(--heading-ratio)));
+  --h6: max(0.875rem, calc(var(--h5) / var(--heading-ratio)));
   --h1-letter-spacing: -0.04em;
   --h2-letter-spacing: -0.035em;
   --h1-line-height: 0.95;
@@ -32,6 +40,13 @@
   --h1-font-weight: 700;
   --h2-font-weight: 700;
   --h3-font-weight: 700;
+  --h4-font-weight: 700;
+  --h5-font-weight: 700;
+  --h6-font-weight: 700;
+  --hero-space: clamp(28px, 30svh - 150px, 108px);
+  --hero-gap: 24px;
+  --hero-copy-gap: calc(var(--hero-gap) + 16px);
+  --hero-lead-size: 1.375rem;
   --nav-height: 90px;
   --site-margin: 4.444vw;
   --site-gutter: 2.5rem;
@@ -43,6 +58,27 @@
   --photo-start-scale: 1.04;
   --ease-reveal: cubic-bezier(0.2, 0.9, 0.3, 1);
   --ease-heading: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (max-width: 1100px) {
+  :root { --hero-lead-size: 1.25rem; }
+}
+@media (max-height: 690px), (max-width: 899px) {
+  :root {
+    --hero-space: 28px;
+    --hero-gap: 16px;
+    --hero-copy-gap: calc(var(--hero-gap) + 4px);
+  }
+}
+@media (max-width: 899px) {
+  :root {
+    --hero-space: 48px;
+    --hero-lead-size: 1.1875rem;
+    @media (max-height: 780px) {
+      --hero-space: 36px;
+      --hero-lead-size: 1.0625rem;
+      --hero-gap: 12px;
+    }
+  }
 }
 @media (max-width: 767px) {
   :root {
@@ -141,7 +177,7 @@ a:hover {
   min-width: 0;
   min-height: 0;
 }
-@media screen and (prefers-reduced-motion: no-preference) {
+@media screen and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   [data-reveal="quote"][data-entrance="pending"] > * {
     opacity: 0;
   }

@@ -9,13 +9,19 @@
     const pending = new Set(items);
     for (const item of items) item.dataset.entrance = "pending";
 
-    function reveal(entries: IntersectionObserverEntry[], observer: IntersectionObserver) {
+    const mobile = matchMedia("(max-width: 767px)");
+    const hero = document.querySelector("main h1")?.closest(".grain, .newsletter-intro");
+    const heroItems = Array.from(items).filter(item =>
+      hero?.contains(item) || item.matches(".legal > h1 + hr, .project > .photo-frame")
+    );
+
+    function reveal(targets: Element[]) {
       // Only stagger items entering together, restarting for each section.
       const order = new Map<Element, number>();
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting || !(target instanceof HTMLElement) || !pending.delete(target))
+      for (const target of targets) {
+        if (!(target instanceof HTMLElement) || !pending.delete(target))
           continue;
-        observer.unobserve(target);
+        observer?.unobserve(target);
         if (target.matches(":focus-within")) {
           delete target.dataset.entrance;
           continue;
@@ -38,11 +44,15 @@
     let observer: IntersectionObserver;
     let inset = -1;
     function observe() {
+      // Mobile heroes enter together, even when the intro extends below the fold.
+      if (mobile.matches) reveal(heroItems);
       const next = Math.round(innerHeight * 0.15);
       if (inset === next) return;
       inset = next;
       observer?.disconnect();
-      observer = new IntersectionObserver(reveal, { rootMargin: `0px 0px -${inset}px` });
+      observer = new IntersectionObserver(entries => {
+        reveal(entries.filter(entry => entry.isIntersecting).map(entry => entry.target));
+      }, { rootMargin: `0px 0px -${inset}px` });
       for (const item of pending) observer.observe(item);
     }
     observe();
