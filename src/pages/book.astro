@@ -1,9 +1,10 @@
 ---
+import Section from "@/components/Section.astro";
 import Site from "@/layouts/Site.astro";
 import seo from "@/data/pages-seo.json";
 ---
 <Site seo={seo["/book/"]}>
-  <section class="scheduler" aria-labelledby="scheduler-title">
+  <Section class="scheduler" containerClass="booking-grid" aria-labelledby="scheduler-title">
     <div class="overview">
       <div class="host">
         <img src="/wp-content/uploads/2024/01/Evan-Matthews-6-1-1.png"
@@ -69,31 +70,31 @@ import seo from "@/data/pages-seo.json";
         <p id="when"></p>
         <p>Your meeting is pending Evan’s approval. Watch your inbox for confirmation.</p>
       </div>
-      <p id="help">Can’t find a time? <a href="/contact/">Request a meeting</a> or
+      <p id="help">Can’t find a time? <a href="/contact/">Request a meeting</a> or{" "}
         <a href="https://tidycal.com/evan/meet">open TidyCal</a>.</p>
     </div>
-  </section>
+  </Section>
 </Site>
 <script>
   import "@/scripts/schedule";
 </script>
 <style>
   @layer components {
-    .scheduler {
-      --split: 40%;
+    :global(.section.scheduler) {
       --gap: .75rem;
-      display: grid;
-      grid-template-columns: var(--split) minmax(0, 1fr);
-      align-items: center;
+      /* Center the background seam in the gutter of the capped 40/60 grid. */
+      --split: calc(50% - (min(var(--site-width), var(--max-width-main)) - var(--site-gutter)) / 10);
       background: linear-gradient(to right, var(--light-100) var(--split), var(--light-200) var(--split));
       color: var(--dark-900);
       font-size: 1.0625rem;
     }
-    .overview {
-      max-width: 34rem;
-      margin-left: auto;
-      padding: 3rem clamp(1.5rem, 3vw, 3.5rem);
+    :global(.scheduler > .booking-grid) {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+      gap: var(--site-gutter);
     }
+    .overview, #schedule { min-width: 0; }
     .host, .facts, .facts span, .timezone { display: flex; align-items: center; }
     .host { gap: .8rem; font-weight: 700; font-size: 1.1875rem; }
     .host img { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; }
@@ -105,7 +106,6 @@ import seo from "@/data/pages-seo.json";
     #more-info p { margin-top: 1.25rem; }
     #expand { margin: .75rem auto 0; min-height: 44px; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
     #expand:not([hidden]) { display: block; }
-    #schedule { width: min(100%, 52rem); padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem); }
     #schedule [hidden] { display: none; }
     .month { display: flex; align-items: center; justify-content: space-between; gap: .35rem; }
     .week { font: 500 .8125rem var(--mono-family); color: var(--dark-700); text-transform: uppercase; }
@@ -158,14 +158,12 @@ import seo from "@/data/pages-seo.json";
       padding: .7rem; border: 1px solid var(--sand-dark); border-radius: var(--radius-small);
     }
     @media (width < 64rem) {
-      .scheduler { grid-template-columns: 1fr; background: var(--light-200); padding: var(--gap); gap: var(--gap); }
-      .overview, #schedule { width: min(100%, 43rem); min-width: 0; max-width: none; margin: auto; }
+      :global(.section.scheduler) { background: var(--light-200); }
+      :global(.scheduler > .booking-grid) { grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
       .overview { background: var(--light-100); padding: 1.25rem; border-radius: var(--radius-main); }
-      #schedule { padding: 0 0 1.5rem; }
     }
     @media (width < 48rem) {
-      .scheduler { --gap: .6rem; font-size: 1rem; }
-      .overview, #schedule { width: min(100%, 31rem); }
+      :global(.section.scheduler) { --gap: .6rem; font-size: 1rem; }
       .overview { padding: 1rem; }
       .host { font-size: 1.0625rem; }
       .host img { width: 44px; height: 44px; }
