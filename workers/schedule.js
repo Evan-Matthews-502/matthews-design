@@ -9,7 +9,7 @@ async function api(token, path, body) {
   const result = await fetch("https://tidycal.com/api/booking-types" + path, {
     method: body ? "POST" : "GET",
     headers: { Authorization: "Bearer " + token, Accept: "application/json", "Content-Type": "application/json" },
-    body: JSON.stringify(body), redirect: "error", signal: AbortSignal.timeout(12000),
+    body: JSON.stringify(body), redirect: "manual", signal: AbortSignal.timeout(12000),
   });
   if (!result.ok) throw result.status;
   return (await result.json()).data;

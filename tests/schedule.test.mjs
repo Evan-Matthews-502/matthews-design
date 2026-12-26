@@ -19,6 +19,7 @@ function send(type, data, bindings = env, source = origin) {
 function provider(t, status = 201, approval = true) {
   const posts = [];
   t.mock.method(globalThis, "fetch", async (url, init) => {
+    assert.equal(init.redirect, "manual");
     assert.equal(init.headers.Authorization, "Bearer mock");
     if (url.endsWith("/booking-types")) return Response.json({ data: [
       { id: 472180, url_slug: "meet", duration_minutes: 30, price: "0.00", approval_required: approval },
